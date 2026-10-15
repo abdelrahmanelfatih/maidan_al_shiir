@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ميدان الشعر — نزال شعري تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="battle.css">
+</head>
+<body>
+  <div class="site-container">
+    <header class="app-header">
+      <div class="logo">
+        <h1>ميدان الشعر</h1>
+        <p class="subtitle">مناظرة شعرية فردية مع الذكاء الاصطناعي</p>
+      </div>
+      <nav class="app-nav">
+        <a href="index.html" class="nav-link">مولّد الأبيات</a>
+        <a href="battle.html" class="nav-link active">ميدان الشعر</a>
+      </nav>
+    </header>
+
+    <main class="battle-main">
+      <!-- 1. SETUP SCREEN -->
+      <section id="screen-setup" class="battle-screen active">
+        <div class="card intro-card">
+          <h2>مرحبًا بك في ميدان المساجلة</h2>
+          <p>
+            تحدَّ الذكاء الاصطناعي في مساجلة شعرية من ثلاث جولات. اكتب بيتًا يرد على التحدي،
+            وسيقوم شاعر اصطناعي بالرد عليك، بينما يقيمكما محكّم أدبي وفق موازين الشعر الستة.
+          </p>
+
+          <form id="battle-setup-form" class="setup-form">
+            <div class="form-group">
+              <label class="group-label">نمط النزال:</label>
+              <div class="radio-group">
+                <label class="radio-card">
+                  <input type="radio" name="mode" value="casual" checked>
+                  <span class="card-title">ودّي (Casual)</span>
+                  <span class="card-desc">تلميحات متاحة، نقد تعليمي توجيهي، مرونة عروضية</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="mode" value="ranked">
+                  <span class="card-title">تنافسي (Ranked)</span>
+                  <span class="card-desc">أبيات موثقة الوزن، قيود دقيقة، تحكيم عروضي صارم</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="difficulty-select">المستوى:</label>
+                <select id="difficulty-select" name="difficulty">
+                  <option value="beginner" selected>مبتدئ — بحور شائعة وملاحظات ميسرة</option>
+                  <option value="intermediate">متوسط — التزام أدق بالبحر والقافية</option>
+                  <option value="advanced">متقدم — بحور مركبة ومناظرة بلاغية عميقة</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="source-select">مصدر التحدي:</label>
+                <select id="source-select" name="source">
+                  <option value="mixed" selected>مختلط (كل الدواوين)</option>
+                  <option value="curated">مختارات موثقة عروضيًا</option>
+                  <option value="existing_generator">ديوان المولّد العام</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group checkbox-group" id="hints-group">
+              <label>
+                <input type="checkbox" id="hints-enabled" checked>
+                <span>إظهار التلميحات العروضية ومفتاح البحر أثناء النظم</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">بدء النزال</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2. LOADING / WAITING STATE -->
+      <section id="screen-loading" class="battle-screen">
+        <div class="card status-card">
+          <div class="spinner"></div>
+          <p id="loading-msg" class="status-msg">جاري تهيئة الميدان واختيار بيت التحدي...</p>
+        </div>
+      </section>
+
+      <!-- 3. ROUND SCREEN (WRITING & OPPONENT VERSE) -->
+      <section id="screen-round" class="battle-screen">
+        <div class="round-header">
+          <div class="round-badge" id="round-badge">الجولة 1 من 3 — الافتتاح</div>
+          <button type="button" id="btn-abandon" class="btn-subtle">مغادرة النزال</button>
+        </div>
+
+        <!-- Target / Prompt Card -->
+        <div class="card challenge-card">
+          <div class="challenge-type-tag" id="challenge-type-tag">بيت التحدي الافتتاحي</div>
+          <div class="verse-display" id="challenge-verse">
+            <span class="half sadr" id="challenge-sadr"></span>
+            <span class="half ajuz" id="challenge-ajuz"></span>
+          </div>
+          <div class="verse-meta" id="challenge-meta"></div>
+          <div class="contract-hints" id="contract-hints"></div>
+        </div>
+
+        <!-- Previous AI Response (in Round 2 & 3) -->
+        <div class="card opponent-card" id="opponent-card" style="display: none;">
+          <div class="challenge-type-tag opponent-tag">رد الخصم في الجولة السابقة (عليك الرد عليه)</div>
+          <div class="verse-display">
+            <span class="half sadr" id="opp-sadr"></span>
+            <span class="half ajuz" id="opp-ajuz"></span>
+          </div>
+        </div>
+
+        <!-- Player Input Area -->
+        <div class="card input-card">
+          <h3>نظم بيتك للرد على التحدي</h3>
+          <p class="input-instruction">اكتب بيتًا شعريًا موزونًا يلتزم بالمعنى والقافية:</p>
+
+          <form id="verse-submit-form">
+            <div class="hemistich-inputs">
+              <div class="input-field">
+                <label for="player-sadr">الصدر:</label>
+                <input type="text" id="player-sadr" placeholder="اكتب الصدر هنا..." autocomplete="off">
+              </div>
+              <div class="input-field">
+                <label for="player-ajuz">العجز:</label>
+                <input type="text" id="player-ajuz" placeholder="اكتب العجز هنا..." autocomplete="off">
+              </div>
+            </div>
+
+            <div class="validation-bar">
+              <span id="char-counter" class="counter">0 / 500 حرفًا</span>
+              <span id="validation-msg" class="val-error"></span>
+            </div>
+
+            <div class="action-row">
+              <button type="submit" id="btn-submit-verse" class="btn btn-primary">إرسال البيت للمحكّم</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. ROUND VERDICT / SCORES SCREEN -->
+      <section id="screen-verdict" class="battle-screen">
+        <div class="round-header">
+          <div class="round-badge" id="verdict-round-badge">نتيجة الجولة 1</div>
+        </div>
+
+        <div class="card verdict-summary-card">
+          <div class="verdict-banner" id="verdict-banner">فوز المتسابق!</div>
+          <p class="verdict-desc" id="verdict-desc"></p>
+        </div>
+
+        <!-- Versus Verses Comparison -->
+        <div class="versus-container">
+          <div class="contestant-box player-box">
+            <div class="box-header">
+              <span class="contestant-name">بيتك (المتسابق)</span>
+              <span class="box-score" id="player-round-score">0 / 100</span>
+            </div>
+            <div class="box-verse">
+              <div class="sadr" id="res-player-sadr"></div>
+              <div class="ajuz" id="res-player-ajuz"></div>
+            </div>
+            <div class="box-feedback">
+              <div class="feedback-item positive">
+                <strong>نقطة القوة:</strong> <span id="player-strength"></span>
+              </div>
+              <div class="feedback-item suggestion">
+                <strong>نصيحة التحسين:</strong> <span id="player-tip"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contestant-box ai-box">
+            <div class="box-header">
+              <span class="contestant-name">بيت الخصم (الذكاء الاصطناعي)</span>
+              <span class="box-score" id="ai-round-score">0 / 100</span>
+            </div>
+            <div class="box-verse">
+              <div class="sadr" id="res-ai-sadr"></div>
+              <div class="ajuz" id="res-ai-ajuz"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rubric Breakdown -->
+        <div class="card rubric-card">
+          <h3>تفاصيل الدرجات وفق موازين النقد</h3>
+          <div class="rubric-table-wrapper">
+            <table class="rubric-table" id="rubric-table">
+              <thead>
+                <tr>
+                  <th>المعيار</th>
+                  <th>الوزن</th>
+                  <th>درجة المتسابق</th>
+                  <th>درجة الخصم</th>
+                </tr>
+              </thead>
+              <tbody id="rubric-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="action-row center-actions">
+          <button type="button" id="btn-next-round" class="btn btn-primary btn-large">الانتقال إلى الجولة التالية</button>
+        </div>
+      </section>
+
+      <!-- 5. FINAL MATCH RESULT SCREEN -->
+      <section id="screen-final" class="battle-screen">
+        <div class="card final-card">
+          <div class="final-banner" id="final-winner-banner">نتيجة النزال النهائية</div>
+          <p class="final-subtitle" id="final-winner-subtitle"></p>
+
+          <div class="final-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">معدل نقاطك</span>
+              <span class="stat-val" id="final-player-mean">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">معدل نقاط الخصم</span>
+              <span class="stat-val" id="final-ai-mean">0</span>
+            </div>
+          </div>
+
+          <div class="rounds-history-list" id="rounds-history-list"></div>
+
+          <div class="action-row center-actions">
+            <button type="button" id="btn-restart" class="btn btn-primary">خوض نزال جديد</button>
+            <a href="index.html" class="btn btn-secondary">العودة إلى مولّد الأبيات</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>ميدان الشعر — تجربة عربية تدمج التراث البلاغي بالتقنية الحديثة</p>
+    </footer>
+  </div>
+
+  <script src="battle.js"></script>
+</body>
+</html>

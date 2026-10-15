@@ -1,0 +1,2521 @@
+{
+  "matches": [
+    {
+      "id": "283a459d-6441-4418-af0b-52e94dbac142",
+      "mode": "casual",
+      "status": "in_progress",
+      "sourceVerseId": "31",
+      "sourceVerse": {
+        "id": "31",
+        "text": "لستَ تدري كم بقلبي من جراحٍ / حيَّةٍ تأكلُ نفسي أكلَ نارِ",
+        "sadr": "لستَ تدري كم بقلبي من جراحٍ",
+        "ajuz": "حيَّةٍ تأكلُ نفسي أكلَ نارِ",
+        "poet": "إيليا أبو ماضي",
+        "poemTitle": "كن بلسمًا",
+        "sourceUrl": null,
+        "verseType": "classical",
+        "bahr": "بحر الرمل",
+        "bahrStatus": "probable",
+        "rhyme": "رِ",
+        "rhymeStatus": "probable",
+        "provenance": "curated"
+      },
+      "difficulty": "beginner",
+      "roundCount": 3,
+      "battleContract": {
+        "requiredBahr": "بحر الرمل",
+        "meterEnforced": false,
+        "meterSourceStatus": "probable",
+        "rhymePolicy": "player_establishes",
+        "hintsEnabled": true,
+        "rubricVersion": "1.0",
+        "analyzerVersion": "heuristic-0.1",
+        "validationPolicyVersion": "1.0"
+      },
+      "currentRound": 3,
+      "createdAt": "2026-10-15T16:01:53.694Z"
+    },
+    {
+      "id": "24e5e9d4-a36a-4a0b-8234-1e6a7763d4cf",
+      "mode": "casual",
+      "status": "in_progress",
+      "sourceVerseId": "111",
+      "sourceVerse": {
+        "id": "111",
+        "text": "أريدُ فقط… أن أطمئنَّ معكِ دونَ خوفْ\nأن أحبَّكِ… دونَ أن أشعرَ أنّني سأفقدُكِ\nعندَ أوّلِ منعطفٍ أو خلافْ",
+        "poet": "الشاعر",
+        "poemTitle": "كيف لي أن أعتاد",
+        "sourceUrl": null,
+        "verseType": "stanza",
+        "bahr": null,
+        "bahrStatus": "unknown",
+        "rhyme": null,
+        "rhymeStatus": "unknown",
+        "provenance": "user_generated"
+      },
+      "difficulty": "beginner",
+      "roundCount": 3,
+      "battleContract": {
+        "requiredBahr": null,
+        "meterEnforced": false,
+        "meterSourceStatus": "unknown",
+        "rhymePolicy": "player_establishes",
+        "hintsEnabled": true,
+        "rubricVersion": "1.0",
+        "analyzerVersion": "heuristic-0.1",
+        "validationPolicyVersion": "1.0"
+      },
+      "currentRound": 2,
+      "createdAt": "2026-10-15T16:15:07.719Z"
+    },
+    {
+      "id": "2c8ae4f8-7f31-4fe8-a551-c95ae8aea62a",
+      "mode": "casual",
+      "status": "completed",
+      "sourceVerseId": "115",
+      "sourceVerse": {
+        "id": "115",
+        "text": "ما لي أجدُ نفسي في هذهِ المواقفِ في انزلاقْ\nأُعطي الجميعَ، وأنسى نفسي في زحامِ الاختناقْ",
+        "poet": "الشاعر",
+        "poemTitle": "ما لي أجد نفسي",
+        "sourceUrl": null,
+        "verseType": "stanza",
+        "bahr": null,
+        "bahrStatus": "unknown",
+        "rhyme": null,
+        "rhymeStatus": "unknown",
+        "provenance": "user_generated"
+      },
+      "difficulty": "beginner",
+      "roundCount": 3,
+      "battleContract": {
+        "requiredBahr": null,
+        "meterEnforced": false,
+        "meterSourceStatus": "unknown",
+        "rhymePolicy": "player_establishes",
+        "hintsEnabled": true,
+        "rubricVersion": "1.0",
+        "analyzerVersion": "heuristic-0.1",
+        "validationPolicyVersion": "1.0"
+      },
+      "currentRound": 3,
+      "createdAt": "2026-10-15T16:24:03.347Z",
+      "completedAt": "2026-10-15T16:44:24.818Z",
+      "playerMean": 69.9,
+      "aiMean": 65.1,
+      "winner": "player"
+    },
+    {
+      "id": "93269df4-a5ce-4a94-8cc6-9b3d122b85a2",
+      "mode": "casual",
+      "status": "in_progress",
+      "sourceVerseId": "10",
+      "sourceVerse": {
+        "id": "10",
+        "text": "أمِنَ المنونِ ورَيبِها تتوجَّعُ / والدهرُ ليسَ بمعتبٍ من يجزعُ",
+        "sadr": "أمِنَ المنونِ ورَيبِها تتوجَّعُ",
+        "ajuz": "والدهرُ ليسَ بمعتبٍ من يجزعُ",
+        "poet": "أبو ذؤيب الهذلي",
+        "poemTitle": "عيون المها",
+        "sourceUrl": null,
+        "verseType": "classical",
+        "bahr": "بحر الكامل",
+        "bahrStatus": "verified",
+        "rhyme": "عُ",
+        "rhymeStatus": "probable",
+        "provenance": "curated"
+      },
+      "difficulty": "advanced",
+      "roundCount": 3,
+      "battleContract": {
+        "requiredBahr": "بحر الكامل",
+        "meterEnforced": false,
+        "meterSourceStatus": "verified",
+        "rhymePolicy": "player_establishes",
+        "hintsEnabled": true,
+        "rubricVersion": "1.0",
+        "analyzerVersion": "heuristic-0.1",
+        "validationPolicyVersion": "1.0"
+      },
+      "currentRound": 2,
+      "createdAt": "2026-10-15T16:45:19.283Z"
+    },
+    {
+      "id": "f56c347d-ec28-4925-ab7a-b5b9e07cc5b4",
+      "mode": "casual",
+      "status": "in_progress",
+      "sourceVerseId": "30",
+      "sourceVerse": {
+        "id": "30",
+        "text": "جئتُ لا أعلمُ من أينَ ولكنّي أتيتُ / ولقد أبصرتُ قُدّامي طريقًا فمشيتُ",
+        "sadr": "جئتُ لا أعلمُ من أينَ ولكنّي أتيتُ",
+        "ajuz": "ولقد أبصرتُ قُدّامي طريقًا فمشيتُ",
+        "poet": "إيليا أبو ماضي",
+        "poemTitle": "الطلاسم",
+        "sourceUrl": null,
+        "verseType": "classical",
+        "bahr": "بحر الرمل",
+        "bahrStatus": "verified",
+        "rhyme": "تُ",
+        "rhymeStatus": "probable",
+        "provenance": "curated"
+      },
+      "difficulty": "beginner",
+      "roundCount": 3,
+      "battleContract": {
+        "requiredBahr": "بحر الرمل",
+        "meterEnforced": false,
+        "meterSourceStatus": "verified",
+        "rhymePolicy": "player_establishes",
+        "hintsEnabled": true,
+        "rubricVersion": "1.0",
+        "analyzerVersion": "heuristic-0.1",
+        "validationPolicyVersion": "1.0"
+      },
+      "currentRound": 3,
+      "createdAt": "2026-10-15T17:00:01.716Z"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "635fc031-efcc-4b5e-ac2e-5e2a9fb64f8d",
+      "matchId": "283a459d-6441-4418-af0b-52e94dbac142",
+      "roundNumber": 1,
+      "playerText": "فأني اعيش حياتي كأنما ... يعيش الميت في وسط الديار",
+      "status": "completed",
+      "createdAt": "2026-10-15T16:01:53.694Z",
+      "playerSadr": "فأني اعيش حياتي كأنما",
+      "playerAjuz": "يعيش الميت في وسط الديار",
+      "establishedRhyme": "ار",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "ار",
+          "expectedRhyme": "رِ",
+          "status": "pass",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "ما كلُّ ما يَتَمَنّى المَرءُ يُدرِكُهُ / تَجري الرِّياحُ بما لا تَشتَهي السُّفُنُ",
+      "aiSadr": "ما كلُّ ما يَتَمَنّى المَرءُ يُدرِكُهُ",
+      "aiAjuz": "تَجري الرِّياحُ بما لا تَشتَهي السُّفُنُ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "فن",
+          "expectedRhyme": "ار",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "playerScore": 67.4,
+      "aiScore": 64.7,
+      "playerScoreDetails": {
+        "score": 67.4,
+        "rawPoints": 67.4,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 17,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.9,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "points": 14,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.7,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 64.7,
+        "rawPoints": 64.7,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "points": 16.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 12.6,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.3,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "roundWinner": "player",
+      "completedAt": "2026-10-15T16:06:54.765Z"
+    },
+    {
+      "id": "93e192bb-ed01-487c-a3de-48a7806b9966",
+      "matchId": "283a459d-6441-4418-af0b-52e94dbac142",
+      "roundNumber": 2,
+      "playerText": "فَكَمْ مِنْ سَفِينَةِ شَوْقٍ أُشْرِعَتْ زَمَنًا ... وَمَا اسْتَقَرَّتْ بِهَا فِي المَرْفَأِ الظُّعُنُ",
+      "establishedRhyme": "ار",
+      "status": "completed",
+      "createdAt": "2026-10-15T16:06:54.768Z",
+      "playerSadr": "فَكَمْ مِنْ سَفِينَةِ شَوْقٍ أُشْرِعَتْ زَمَنًا",
+      "playerAjuz": "وَمَا اسْتَقَرَّتْ بِهَا فِي المَرْفَأِ الظُّعُنُ",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "عن",
+          "expectedRhyme": "ار",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "ولستُ أرى السعادةَ جمعَ مالٍ / ولكنَّ التقيَّ هو السعيدُ",
+      "aiSadr": "ولستُ أرى السعادةَ جمعَ مالٍ",
+      "aiAjuz": "ولكنَّ التقيَّ هو السعيدُ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "يد",
+          "expectedRhyme": "ار",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.73,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.6,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.61,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "playerScore": 69.9,
+      "aiScore": 62.5,
+      "playerScoreDetails": {
+        "score": 69.9,
+        "rawPoints": 69.9,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "points": 17.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.9,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.73,
+            "status": "scored",
+            "confidence": "low",
+            "points": 14.6,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.4,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "points": 7,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 62.5,
+        "rawPoints": 62.5,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.6,
+            "status": "scored",
+            "confidence": "low",
+            "points": 15,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.6,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.61,
+            "status": "scored",
+            "confidence": "low",
+            "points": 12.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.6,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.3,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "roundWinner": "player",
+      "completedAt": "2026-10-15T16:11:10.695Z"
+    },
+    {
+      "id": "e983d6f9-a835-4bbd-84e2-00025e53b4ba",
+      "matchId": "283a459d-6441-4418-af0b-52e94dbac142",
+      "roundNumber": 3,
+      "playerText": "",
+      "establishedRhyme": "ار",
+      "status": "awaiting_player",
+      "createdAt": "2026-10-15T16:11:10.707Z"
+    },
+    {
+      "id": "86af8ccb-9585-4cad-b428-62c29f27d56f",
+      "matchId": "24e5e9d4-a36a-4a0b-8234-1e6a7763d4cf",
+      "roundNumber": 1,
+      "playerText": "إذا غامرت في شرف مروم / فلا تقنع بما دون النجوم",
+      "status": "completed",
+      "createdAt": "2026-10-15T16:15:07.719Z",
+      "playerSadr": "إذا غامرت في شرف مروم",
+      "playerAjuz": "فلا تقنع بما دون النجوم",
+      "establishedRhyme": "وم",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "وم",
+          "expectedRhyme": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "ولستُ أرى السعادةَ جمعَ مالٍ / ولكنَّ التقيَّ هو السعيدُ",
+      "aiSadr": "ولستُ أرى السعادةَ جمعَ مالٍ",
+      "aiAjuz": "ولكنَّ التقيَّ هو السعيدُ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "يد",
+          "expectedRhyme": "وم",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري وحسن السبك",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.61,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "جزالة اللفظ والمحاذاة المعنوية",
+        "improvementTip": "تنويع البلاغة والاستعارة في الرد"
+      },
+      "playerScore": 72.4,
+      "aiScore": 66.5,
+      "playerScoreDetails": {
+        "score": 72.4,
+        "rawPoints": 72.4,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "points": 18.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.6,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "low",
+            "points": 14.4,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "low",
+            "points": 11.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "points": 7.4,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 66.5,
+        "rawPoints": 66.5,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "points": 17.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 13.6,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.61,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.1,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "roundWinner": "player",
+      "completedAt": "2026-10-15T16:15:09.213Z"
+    },
+    {
+      "id": "6d4f6193-1ff5-4925-8446-634e67ffebca",
+      "matchId": "24e5e9d4-a36a-4a0b-8234-1e6a7763d4cf",
+      "roundNumber": 2,
+      "playerText": "",
+      "establishedRhyme": "وم",
+      "status": "awaiting_player",
+      "createdAt": "2026-10-15T16:15:09.215Z"
+    },
+    {
+      "id": "b20320f3-84bc-4d7d-8fc7-a2dcf572e5d3",
+      "matchId": "2c8ae4f8-7f31-4fe8-a551-c95ae8aea62a",
+      "roundNumber": 1,
+      "playerText": "فَمَنْ ذَا الَّذِي يَدْرِي بِنَزْفِي دُونَ أَيِّ انْعِتَاقْ؟ / وَمَنْ ذَا يُغِيثُ الرُّوحَ قَبْلَ لَحْظَةِ الإِزْهَاقْ؟",
+      "status": "completed",
+      "createdAt": "2026-10-15T16:24:03.347Z",
+      "playerSadr": "فَمَنْ ذَا الَّذِي يَدْرِي بِنَزْفِي دُونَ أَيِّ انْعِتَاقْ؟",
+      "playerAjuz": "وَمَنْ ذَا يُغِيثُ الرُّوحَ قَبْلَ لَحْظَةِ الإِزْهَاقْ؟",
+      "establishedRhyme": "ق؟",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "ق؟",
+          "expectedRhyme": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "ولستُ أرى السعادةَ جمعَ مالٍ / ولكنَّ التقيَّ هو السعيدُ",
+      "aiSadr": "ولستُ أرى السعادةَ جمعَ مالٍ",
+      "aiAjuz": "ولكنَّ التقيَّ هو السعيدُ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "يد",
+          "expectedRhyme": "ق؟",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.73,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري وحسن السبك",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "جزالة اللفظ والمحاذاة المعنوية",
+        "improvementTip": "تنويع البلاغة والاستعارة في الرد"
+      },
+      "playerScore": 69.3,
+      "aiScore": 66.4,
+      "playerScoreDetails": {
+        "score": 69.3,
+        "rawPoints": 69.3,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 17,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.73,
+            "status": "scored",
+            "confidence": "low",
+            "points": 11,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "points": 13.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.4,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "points": 7.1,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 66.4,
+        "rawPoints": 66.4,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 17,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "points": 12.4,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.8,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "roundWinner": "player",
+      "completedAt": "2026-10-15T16:35:04.193Z"
+    },
+    {
+      "id": "f4d7b56f-39dd-4da3-af38-265eb1857be1",
+      "matchId": "2c8ae4f8-7f31-4fe8-a551-c95ae8aea62a",
+      "roundNumber": 2,
+      "playerText": "فما فائدة المال ان كان القب مهموما / فالتقي لديه راحة بال الف رَّغِيد",
+      "establishedRhyme": "ق؟",
+      "status": "completed",
+      "createdAt": "2026-10-15T16:35:04.198Z",
+      "playerSadr": "فما فائدة المال ان كان القب مهموما",
+      "playerAjuz": "فالتقي لديه راحة بال الف رَّغِيد",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "يد",
+          "expectedRhyme": "ق؟",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "بَصُرْتُ بالرَّاحَةِ الكُبْرَى فَلَمْ أَرَهَا / تُنَالُ إِلا عَلَى جِسْرٍ مِنَ التَّعَبِ",
+      "aiSadr": "بَصُرْتُ بالرَّاحَةِ الكُبْرَى فَلَمْ أَرَهَا",
+      "aiAjuz": "تُنَالُ إِلا عَلَى جِسْرٍ مِنَ التَّعَبِ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "عب",
+          "expectedRhyme": "ق؟",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.73,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري وحسن السبك",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "جزالة اللفظ والمحاذاة المعنوية",
+        "improvementTip": "تنويع البلاغة والاستعارة في الرد"
+      },
+      "playerScore": 70.8,
+      "aiScore": 65,
+      "playerScoreDetails": {
+        "score": 70.8,
+        "rawPoints": 70.8,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.73,
+            "status": "scored",
+            "confidence": "low",
+            "points": 18.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.6,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.71,
+            "status": "scored",
+            "confidence": "low",
+            "points": 14.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.9,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "points": 7,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 65,
+        "rawPoints": 65,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "points": 16,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "points": 13,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.9,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.6,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "roundWinner": "player",
+      "completedAt": "2026-10-15T16:39:49.184Z"
+    },
+    {
+      "id": "27987288-7555-4bbb-967f-a0db022242e2",
+      "matchId": "2c8ae4f8-7f31-4fe8-a551-c95ae8aea62a",
+      "roundNumber": 3,
+      "playerText": "فَمَا اسْتَقَامَ لِأَهْلِ العَزْمِ مَكْرُمَةٌ / إِلَّا بِسَعْيٍ حَثِيثٍ صَادِقِ الطَّلَبِ",
+      "establishedRhyme": "ق؟",
+      "status": "completed",
+      "createdAt": "2026-10-15T16:39:49.188Z",
+      "playerSadr": "فَمَا اسْتَقَامَ لِأَهْلِ العَزْمِ مَكْرُمَةٌ",
+      "playerAjuz": "إِلَّا بِسَعْيٍ حَثِيثٍ صَادِقِ الطَّلَبِ",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "لب",
+          "expectedRhyme": "ق؟",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "بَصُرْتُ بالرَّاحَةِ الكُبْرَى فَلَمْ أَرَهَا / تُنَالُ إِلا عَلَى جِسْرٍ مِنَ التَّعَبِ",
+      "aiSadr": "بَصُرْتُ بالرَّاحَةِ الكُبْرَى فَلَمْ أَرَهَا",
+      "aiAjuz": "تُنَالُ إِلا عَلَى جِسْرٍ مِنَ التَّعَبِ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": null,
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "عب",
+          "expectedRhyme": "ق؟",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري وحسن السبك",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.61,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "جزالة اللفظ والمحاذاة المعنوية",
+        "improvementTip": "تنويع البلاغة والاستعارة في الرد"
+      },
+      "playerScore": 69.6,
+      "aiScore": 63.9,
+      "playerScoreDetails": {
+        "score": 69.6,
+        "rawPoints": 69.6,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "points": 18.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 13.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "points": 11.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.8,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 63.9,
+        "rawPoints": 63.9,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.64,
+            "status": "scored",
+            "confidence": "low",
+            "points": 16,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "points": 12.4,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.61,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.2,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.68,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.8,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "roundWinner": "player",
+      "completedAt": "2026-10-15T16:44:24.795Z"
+    },
+    {
+      "id": "767ed685-e5b5-4a7b-8310-a64a514c78a6",
+      "matchId": "93269df4-a5ce-4a94-8cc6-9b3d122b85a2",
+      "roundNumber": 1,
+      "playerText": "فَاصْبِرْ لِحُكْمِ اللَّهِ فِي أَحْدَاثِهِ / إِنَّ الخُلُودَ لِآدَمٍ لَا يُطْمَعُ",
+      "status": "completed",
+      "createdAt": "2026-10-15T16:45:19.283Z",
+      "playerSadr": "فَاصْبِرْ لِحُكْمِ اللَّهِ فِي أَحْدَاثِهِ",
+      "playerAjuz": "إِنَّ الخُلُودَ لِآدَمٍ لَا يُطْمَعُ",
+      "establishedRhyme": "مع",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الكامل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "مع",
+          "expectedRhyme": "عُ",
+          "status": "pass",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "بَصُرْتُ بالرَّاحَةِ الكُبْرَى فَلَمْ أَرَهَا / تُنَالُ إِلا عَلَى جِسْرٍ مِنَ التَّعَبِ",
+      "aiSadr": "بَصُرْتُ بالرَّاحَةِ الكُبْرَى فَلَمْ أَرَهَا",
+      "aiAjuz": "تُنَالُ إِلا عَلَى جِسْرٍ مِنَ التَّعَبِ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الكامل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "عب",
+          "expectedRhyme": "مع",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "يظهر الاهتمام بالتعبير الشعري وحسن السبك",
+        "improvementTip": "ركّز على قوة الصورة الشعرية وتناسق المعنى"
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "reason": "تقييم أولي تجريبي"
+          }
+        },
+        "strength": "جزالة اللفظ والمحاذاة المعنوية",
+        "improvementTip": "تنويع البلاغة والاستعارة في الرد"
+      },
+      "playerScore": 68.4,
+      "aiScore": 65.6,
+      "playerScoreDetails": {
+        "score": 68.4,
+        "rawPoints": 68.4,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.65,
+            "status": "scored",
+            "confidence": "low",
+            "points": 16.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.9,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.74,
+            "status": "scored",
+            "confidence": "low",
+            "points": 14.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.67,
+            "status": "scored",
+            "confidence": "low",
+            "points": 10.1,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.9,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 65.6,
+        "rawPoints": 65.6,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 16.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.63,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.5,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.69,
+            "status": "scored",
+            "confidence": "low",
+            "points": 13.8,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.62,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.3,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 9.9,
+            "reason": "تقييم أولي تجريبي"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.66,
+            "status": "scored",
+            "confidence": "low",
+            "points": 6.6,
+            "reason": "تقييم أولي تجريبي"
+          }
+        }
+      },
+      "roundWinner": "player",
+      "completedAt": "2026-10-15T16:46:20.824Z"
+    },
+    {
+      "id": "0cba46df-2ff9-4188-a54d-b824520b7715",
+      "matchId": "93269df4-a5ce-4a94-8cc6-9b3d122b85a2",
+      "roundNumber": 2,
+      "playerText": "",
+      "establishedRhyme": "مع",
+      "status": "awaiting_player",
+      "createdAt": "2026-10-15T16:46:20.832Z"
+    },
+    {
+      "id": "9cca6189-14de-4458-abe4-9a75fed091f3",
+      "matchId": "f56c347d-ec28-4925-ab7a-b5b9e07cc5b4",
+      "roundNumber": 1,
+      "playerText": "إِنَّ الخُلُودَ لِآدَمٍ لَا يُطْمَعُ / فَاصْبِرْ لِحُكْمِ اللَّهِ فِي أَحْدَاثِهِ",
+      "status": "completed",
+      "createdAt": "2026-10-15T17:00:01.716Z",
+      "playerSadr": "إِنَّ الخُلُودَ لِآدَمٍ لَا يُطْمَعُ",
+      "playerAjuz": "فَاصْبِرْ لِحُكْمِ اللَّهِ فِي أَحْدَاثِهِ",
+      "establishedRhyme": "ثه",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "ثه",
+          "expectedRhyme": "تُ",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "كُلُّ مَنْ فِي الْأَرْضِ يَمْضِي فِي خُطَاهُ / فَارْضَ بِالْأَقْدَارِ وَاصْبِرْ فِي حَيَاتِهِ",
+      "aiSadr": "كُلُّ مَنْ فِي الْأَرْضِ يَمْضِي فِي خُطَاهُ",
+      "aiAjuz": "فَارْضَ بِالْأَقْدَارِ وَاصْبِرْ فِي حَيَاتِهِ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "ته",
+          "expectedRhyme": "ثه",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "الوزن مكسور عن بحر الرمل لكن المعنى يحمل رصانة لغوية جيدة"
+          },
+          "rhyme": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "لم يلتزم بقافية البيت الأول (التاء المضمومة) واختار قافية مختلفة"
+          },
+          "poeticQuality": {
+            "rating": 0.85,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "حكمة بالغة الجمال تعبر عن فلسفة عميقة بأسلوب رزين"
+          },
+          "relevance": {
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "تفاعل مع فكرة القدر والمصير بشكل ضمني ومنطقي"
+          },
+          "originality": {
+            "rating": 0.88,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "صياغة فكرية مستقلة وجذابة"
+          },
+          "wit": {
+            "rating": 0.8,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "استخدام ذكي للاقتباس الوعظي كجزء من الرد"
+          }
+        },
+        "strength": "لديك لغة رصينة وقدرة ممتازة على صياغة الحكمة والموعظة في قالب أدبي.",
+        "improvementTip": "حاول في المرة القادمة أن تلتزم بنفس قافية البيت الذي يسبقك، وركز على ضبط عدد الحركات والسكنات لتطابق وزن البيت الأول."
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.82,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "محاكاة مقبولة لإيقاع الرمل مع انحراف طفيف في العروض"
+          },
+          "rhyme": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "خالف روي القافية الأصلي (التاء المضمومة) رغم اتساق القافية الداخلية"
+          },
+          "poeticQuality": {
+            "rating": 0.78,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "صورة شعرية واضحة ومباشرة تلائم السياق"
+          },
+          "relevance": {
+            "rating": 0.88,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "استكمال جيد للفكرة الأصلية حول المسير والأقدار"
+          },
+          "originality": {
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "استخدام لصور تقليدية شائعة في الشعر"
+          },
+          "wit": {
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "رد مباشر يفتقر إلى المفارقة أو العمق البلاغي"
+          }
+        },
+        "strength": "الالتزام بسياق المعنى العام للنزال والقدرة على بناء جملة شعرية متماسكة.",
+        "improvementTip": "احرص على مراعاة القافية المحددة في بيت التحدي (الروي) لضمان تماسك المساجلة ككتلة واحدة."
+      },
+      "playerScore": 78,
+      "aiScore": 78.3,
+      "playerScoreDetails": {
+        "score": 78,
+        "rawPoints": 78,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "high",
+            "points": 18,
+            "reason": "الوزن مكسور عن بحر الرمل لكن المعنى يحمل رصانة لغوية جيدة"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "points": 10.5,
+            "reason": "لم يلتزم بقافية البيت الأول (التاء المضمومة) واختار قافية مختلفة"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.85,
+            "status": "scored",
+            "confidence": "high",
+            "points": 17,
+            "reason": "حكمة بالغة الجمال تعبر عن فلسفة عميقة بأسلوب رزين"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "points": 11.3,
+            "reason": "تفاعل مع فكرة القدر والمصير بشكل ضمني ومنطقي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.88,
+            "status": "scored",
+            "confidence": "high",
+            "points": 13.2,
+            "reason": "صياغة فكرية مستقلة وجذابة"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.8,
+            "status": "scored",
+            "confidence": "high",
+            "points": 8,
+            "reason": "استخدام ذكي للاقتباس الوعظي كجزء من الرد"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 78.3,
+        "rawPoints": 78.3,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.82,
+            "status": "scored",
+            "confidence": "high",
+            "points": 20.5,
+            "reason": "محاكاة مقبولة لإيقاع الرمل مع انحراف طفيف في العروض"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "points": 10.5,
+            "reason": "خالف روي القافية الأصلي (التاء المضمومة) رغم اتساق القافية الداخلية"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.78,
+            "status": "scored",
+            "confidence": "high",
+            "points": 15.6,
+            "reason": "صورة شعرية واضحة ومباشرة تلائم السياق"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.88,
+            "status": "scored",
+            "confidence": "high",
+            "points": 13.2,
+            "reason": "استكمال جيد للفكرة الأصلية حول المسير والأقدار"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "points": 11.3,
+            "reason": "استخدام لصور تقليدية شائعة في الشعر"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.72,
+            "status": "scored",
+            "confidence": "high",
+            "points": 7.2,
+            "reason": "رد مباشر يفتقر إلى المفارقة أو العمق البلاغي"
+          }
+        }
+      },
+      "roundWinner": "ai",
+      "completedAt": "2026-10-15T17:00:33.555Z"
+    },
+    {
+      "id": "56870976-a39e-4282-ba0a-9cb8600fb910",
+      "matchId": "f56c347d-ec28-4925-ab7a-b5b9e07cc5b4",
+      "roundNumber": 2,
+      "playerText": "كُلُّ الأَنَامِ بِسَعْيِهِمْ فَوْقَ الثَّرَى / يَمْضُونَ، فَارْضَ بِمَا قَضَاهُ قَدِيرُ",
+      "establishedRhyme": "ثه",
+      "status": "completed",
+      "createdAt": "2026-10-15T17:00:33.574Z",
+      "playerSadr": "كُلُّ الأَنَامِ بِسَعْيِهِمْ فَوْقَ الثَّرَى",
+      "playerAjuz": "يَمْضُونَ، فَارْضَ بِمَا قَضَاهُ قَدِيرُ",
+      "playerAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "ير",
+          "expectedRhyme": "ثه",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "aiText": "فَاِصْبِرْ عَلَى الدَّرْبِ الطَّوِيلِ بِعَزْمَةٍ / فَالعُمْرُ يَمْضِي وَالخُطَى سَتَسِيرُ",
+      "aiSadr": "فَاِصْبِرْ عَلَى الدَّرْبِ الطَّوِيلِ بِعَزْمَةٍ",
+      "aiAjuz": "فَالعُمْرُ يَمْضِي وَالخُطَى سَتَسِيرُ",
+      "aiAnalysis": {
+        "meter": {
+          "requestedBahr": "بحر الرمل",
+          "detectedBahr": null,
+          "status": "unknown",
+          "confidence": "low",
+          "explanation": "تحليل العروض الحالي تجريبي ولا يمكنه التحقق من الوزن بدقة. سيتم تطوير محلل أكثر دقة في مراحل قادمة.",
+          "analyzerVersion": "heuristic-0.1"
+        },
+        "rhyme": {
+          "detectedRhyme": "ير",
+          "expectedRhyme": "ثه",
+          "status": "possible_error",
+          "confidence": "low",
+          "explanation": "مقارنة أساسية للحروف الأخيرة — ليست تحليلًا صوتيًا كاملًا للقافية.",
+          "analyzerVersion": "heuristic-0.1"
+        }
+      },
+      "playerJudging": {
+        "contestant": "A",
+        "categories": {
+          "meter": {
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "البيت يميل إلى بحر الكامل بدلاً من الرمل، لكنه موزون داخلياً بشكل مقبول"
+          },
+          "rhyme": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "القافية بـ (الراء المضمومة) لم تلتزم بروي (التاء المفتوحة) في بيت التحدي"
+          },
+          "poeticQuality": {
+            "rating": 0.85,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "صورة شعرية جميلة وواقعية عن سعي الإنسان"
+          },
+          "relevance": {
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "يرتبط معنوياً بمسألة السير في الحياة"
+          },
+          "originality": {
+            "rating": 0.88,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "تعبير أصيل بعيد عن التكرار"
+          },
+          "wit": {
+            "rating": 0.8,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "حكمة موفقة في الرد"
+          }
+        },
+        "strength": "لديك نفس فلسفي جميل وقدرة على صياغة الحكمة بشكل لافت ومؤثر.",
+        "improvementTip": "حاول في المرة القادمة أن تلتزم بنفس حرف القافية (الروي) الذي انتهى به بيت التحدي لتكتمل وحدة القصيدة."
+      },
+      "aiJudging": {
+        "contestant": "B",
+        "categories": {
+          "meter": {
+            "rating": 0.9,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "الوزن منضبط جداً ومحاكي لإيقاع الرمل"
+          },
+          "rhyme": {
+            "rating": 0.95,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "توافق ممتاز مع حركة الروي (التاء المفتوحة)"
+          },
+          "poeticQuality": {
+            "rating": 0.8,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "صياغة واضحة وسلسة"
+          },
+          "relevance": {
+            "rating": 0.9,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "ارتباط وثيق جداً بسياق بيت التحدي"
+          },
+          "originality": {
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "استخدام تراكيب تقليدية مألوفة"
+          },
+          "wit": {
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "reason": "رد مباشر وذكي يعزز معنى الطريق"
+          }
+        },
+        "strength": "ضبط دقيق للوزن والالتزام التام بالقافية المطلوبة مما جعل الرد متصلاً ببراعة.",
+        "improvementTip": "حاول تجربة مفردات أكثر ابتكاراً وتجديداً في الصور الشعرية لكسر النمط التقليدي."
+      },
+      "playerScore": 78.7,
+      "aiScore": 84.3,
+      "playerScoreDetails": {
+        "score": 78.7,
+        "rawPoints": 78.7,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "points": 18.8,
+            "reason": "البيت يميل إلى بحر الكامل بدلاً من الرمل، لكنه موزون داخلياً بشكل مقبول"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "points": 10.5,
+            "reason": "القافية بـ (الراء المضمومة) لم تلتزم بروي (التاء المفتوحة) في بيت التحدي"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.85,
+            "status": "scored",
+            "confidence": "high",
+            "points": 17,
+            "reason": "صورة شعرية جميلة وواقعية عن سعي الإنسان"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "points": 11.3,
+            "reason": "يرتبط معنوياً بمسألة السير في الحياة"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.88,
+            "status": "scored",
+            "confidence": "high",
+            "points": 13.2,
+            "reason": "تعبير أصيل بعيد عن التكرار"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.8,
+            "status": "scored",
+            "confidence": "high",
+            "points": 8,
+            "reason": "حكمة موفقة في الرد"
+          }
+        }
+      },
+      "aiScoreDetails": {
+        "score": 84.3,
+        "rawPoints": 84.3,
+        "availableWeight": 100,
+        "totalWeight": 100,
+        "normalized": false,
+        "rubricVersion": "1.0",
+        "categoryBreakdown": {
+          "meter": {
+            "weight": 25,
+            "rating": 0.9,
+            "status": "scored",
+            "confidence": "high",
+            "points": 22.5,
+            "reason": "الوزن منضبط جداً ومحاكي لإيقاع الرمل"
+          },
+          "rhyme": {
+            "weight": 15,
+            "rating": 0.95,
+            "status": "scored",
+            "confidence": "high",
+            "points": 14.3,
+            "reason": "توافق ممتاز مع حركة الروي (التاء المفتوحة)"
+          },
+          "poeticQuality": {
+            "weight": 20,
+            "rating": 0.8,
+            "status": "scored",
+            "confidence": "high",
+            "points": 16,
+            "reason": "صياغة واضحة وسلسة"
+          },
+          "relevance": {
+            "weight": 15,
+            "rating": 0.9,
+            "status": "scored",
+            "confidence": "high",
+            "points": 13.5,
+            "reason": "ارتباط وثيق جداً بسياق بيت التحدي"
+          },
+          "originality": {
+            "weight": 15,
+            "rating": 0.7,
+            "status": "scored",
+            "confidence": "high",
+            "points": 10.5,
+            "reason": "استخدام تراكيب تقليدية مألوفة"
+          },
+          "wit": {
+            "weight": 10,
+            "rating": 0.75,
+            "status": "scored",
+            "confidence": "high",
+            "points": 7.5,
+            "reason": "رد مباشر وذكي يعزز معنى الطريق"
+          }
+        }
+      },
+      "roundWinner": "ai",
+      "completedAt": "2026-10-15T17:03:08.714Z"
+    },
+    {
+      "id": "563cd343-b83d-4be0-b723-832fa7fd4fbd",
+      "matchId": "f56c347d-ec28-4925-ab7a-b5b9e07cc5b4",
+      "roundNumber": 3,
+      "playerText": "",
+      "establishedRhyme": "ثه",
+      "status": "awaiting_player",
+      "createdAt": "2026-10-15T17:03:08.727Z"
+    }
+  ]
+}
