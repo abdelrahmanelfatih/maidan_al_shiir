@@ -33,16 +33,16 @@ test('calculateVerseScore computes correct score when all categories scored', ()
 test('calculateVerseScore proportionally normalizes when some categories not_scored', () => {
   const categories = {
     meter: { rating: 0, status: 'not_scored' }, // weight 25 excluded
-    rhyme: { rating: 1.0, status: 'scored' }, // 15 * 1 = 15
+    rhyme: { rating: 0, status: 'not_scored' }, // weight 15 excluded
     poeticQuality: { rating: 1.0, status: 'scored' }, // 20 * 1 = 20
     relevance: { rating: 1.0, status: 'scored' }, // 15 * 1 = 15
     originality: { rating: 1.0, status: 'scored' }, // 15 * 1 = 15
     wit: { rating: 1.0, status: 'scored' } // 10 * 1 = 10
   };
-  // Available weight = 75, points = 75. Normalized = 100 * 75 / 75 = 100.0
+  // Available weight = 60, points = 60. Normalized = 100 * 60 / 60 = 100.0
   const result = calculateVerseScore(categories);
   assert.equal(result.normalized, true);
-  assert.equal(result.availableWeight, 75);
+  assert.equal(result.availableWeight, 60);
   assert.equal(result.score, 100.0);
 });
 

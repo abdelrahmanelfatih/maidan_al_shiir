@@ -1,30 +1,48 @@
 const express = require('express');
 const router = express.Router();
 
-function formatPoetryVerse(v) {
-  let text = v.text;
-  if (!text && v.sadr && v.ajuz) {
-    text = `${v.sadr} / ${v.ajuz}`;
+function getBaytParts(v) {
+  if (v.sadr && v.ajuz) {
+    return { sadr: v.sadr, ajuz: v.ajuz };
   }
+
+  const lines = String(v.text || '')
+    .split(/\n+/)
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  return {
+    sadr: lines[0] || '',
+    ajuz: lines[1] || lines[0] || ''
+  };
+}
+
+function formatPoetryVerse(v) {
+  const { sadr, ajuz } = getBaytParts(v);
+  const text = `${sadr} / ${ajuz}`;
+  const poet = v.poet === 'الشاعر' ? 'مجهول' : (v.poet || null);
   return {
     id: String(v.id),
+    type: 'bayt',
     text: text || '',
-    sadr: v.sadr || undefined,
-    ajuz: v.ajuz || undefined,
-    poet: v.poet || null,
+    sadr: sadr || undefined,
+    ajuz: ajuz || undefined,
+    poet,
     poemTitle: v.poem || v.poemTitle || null,
     sourceUrl: v.source_url || v.sourceUrl || null,
-    verseType: v.verseType || (v.type === 'bayt' ? 'classical' : v.type === 'stanza' ? 'stanza' : 'unknown'),
+    verseType: v.type === 'stanza' ? 'modern' : (v.verseType || 'unknown'),
     bahr: v.bahr || null,
     bahrStatus: v.bahrStatus || 'unknown',
     rhyme: v.rhyme || null,
     rhymeStatus: v.rhymeStatus || 'unknown',
-    provenance: v.provenance || 'existing_generator'
+    provenance: v.provenance || 'existing_generator',
+    license: v.license || null,
+    publicDomainStatus: v.publicDomainStatus || 'unknown'
   };
 }
 
 function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'beginner' } = {}) {
-  const VERSES = require('../../verses.js');
+  const VERSES = require('../../public/verses.js');
   let filtered = [...VERSES];
 
   // 1. Filter by provenance
@@ -36,7 +54,12 @@ function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'begi
 
   // 2. Mode-specific filters
   if (mode === 'ranked') {
-    filtered = filtered.filter(v => v.bahrStatus && v.bahrStatus !== 'unknown' && v.provenance !== 'user_generated');
+    filtered = filtered.filter(v =>
+      v.type === 'bayt' &&
+      v.bahrStatus === 'verified' &&
+      v.needsVerification !== true &&
+      v.provenance !== 'user_generated'
+    );
   }
 
   if (filtered.length === 0) {

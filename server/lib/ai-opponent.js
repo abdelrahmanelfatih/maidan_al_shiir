@@ -1,5 +1,14 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
+const DEFAULT_MODELS = ['gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-latest'];
+
+function getModelCandidates() {
+  if (process.env.GEMINI_MODELS) {
+    return process.env.GEMINI_MODELS.split(',').map(model => model.trim()).filter(Boolean);
+  }
+  return [process.env.GEMINI_MODEL || DEFAULT_MODELS[0], ...DEFAULT_MODELS.slice(1)];
+}
+
 const STUB_VERSES = {
   beginner: [
     {
@@ -56,9 +65,17 @@ function getStubVerse(difficulty = 'beginner') {
  * @param {Array} roundHistory
  * @param {Object} playerVerse
  * @param {'beginner'|'intermediate'|'advanced'} [difficulty='beginner']
+ * @param {Object} [formalRequirements={}] - Required bahr and rhyme.
  * @returns {Promise<Object>}
  */
-async function generateOpponentVerse(contract, sourceVerse, roundHistory, playerVerse, difficulty = 'beginner') {
+async function generateOpponentVerse(
+  contract,
+  sourceVerse,
+  roundHistory,
+  playerVerse,
+  difficulty = 'beginner',
+  formalRequirements = {}
+) {
   const apiKey = (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'your_gemini_api_key_here')
     ? process.env.GEMINI_API_KEY
     : null;
@@ -67,11 +84,7 @@ async function generateOpponentVerse(contract, sourceVerse, roundHistory, player
     return getStubVerse(difficulty);
   }
 
-  const modelCandidates = [
-    process.env.GEMINI_MODEL || 'gemini-3.5-flash',
-    'gemini-3.1-flash-lite',
-    'gemini-flash-latest'
-  ];
+  const modelCandidates = getModelCandidates();
 
   const maxRetries = parseInt(process.env.AI_MAX_RETRIES, 10) || 2;
   const timeoutMs = parseInt(process.env.AI_TIMEOUT_MS, 10) || 30000;
@@ -106,8 +119,8 @@ ${difficultyDirective}
 
 شروط النزال العامة:
 - موضوع التحدي الأصلي: ${sourceVerse?.text || 'شعر الحكمة والفخر'}
-${contract?.requiredBahr ? `- البحر المطلوب: ${contract.requiredBahr}` : ''}
-${contract?.rhymePolicy ? `- القافية: حاول محاذاة القافية والروي قدر المستطاع.` : ''}
+${formalRequirements.requiredBahr || contract?.requiredBahr ? `- البحر المطلوب: ${formalRequirements.requiredBahr || contract.requiredBahr}` : ''}
+${formalRequirements.requiredRhyme ? `- القافية والروي المطلوبان: ${formalRequirements.requiredRhyme}` : ''}
 
 بيت المتسابق الحالي:
 "${playerVerse?.text || playerVerse?.sadr + ' ' + playerVerse?.ajuz}"
@@ -140,6 +153,7 @@ ${contract?.rhymePolicy ? `- القافية: حاول محاذاة القافي�
           const parsed = JSON.parse(text);
 
           if (parsed.sadr && parsed.ajuz) {
+            console.log(`[ai-opponent] Model ${modelName} succeeded`);
             return {
               sadr: parsed.sadr.trim(),
               ajuz: parsed.ajuz.trim(),
@@ -167,5 +181,6 @@ ${contract?.rhymePolicy ? `- القافية: حاول محاذاة القافي�
 }
 
 module.exports = {
-  generateOpponentVerse
+  generateOpponentVerse,
+  getModelCandidates
 };

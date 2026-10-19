@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const VERSES = require('../verses');
-const { selectChallenge } = require('../server/routes/poetry');
+const VERSES = require('../public/verses');
+const { selectChallenge, formatPoetryVerse } = require('../server/routes/poetry');
 
 test('verses.js exports non-empty array of valid verses', () => {
   assert.ok(Array.isArray(VERSES));
@@ -20,19 +20,34 @@ test('verses.js exports non-empty array of valid verses', () => {
   }
 });
 
-test('selectChallenge selects valid challenges for casual and ranked modes', () => {
+test('selectChallenge selects valid challenges for casual mode', () => {
   const casualChallenge = selectChallenge({ source: 'mixed', mode: 'casual' });
   assert.ok(casualChallenge);
   assert.ok(casualChallenge.text);
   assert.ok(casualChallenge.id);
+});
 
+test('selectChallenge does not offer ranked mode without owner-approved meter data', () => {
   const rankedChallenge = selectChallenge({ source: 'curated', mode: 'ranked' });
-  assert.ok(rankedChallenge);
-  assert.notEqual(rankedChallenge.bahrStatus, 'unknown');
-  assert.notEqual(rankedChallenge.provenance, 'user_generated');
+  assert.equal(rankedChallenge, null);
 });
 
 test('selectChallenge handles source filtering accurately', () => {
   const curated = selectChallenge({ source: 'curated', mode: 'casual' });
   assert.equal(curated.provenance, 'curated');
+});
+
+test('selectChallenge presents every library item as one anonymous-safe bayt shape', () => {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const challenge = selectChallenge({ source: 'mixed', mode: 'casual' });
+    assert.equal(challenge.type, 'bayt');
+    assert.ok(challenge.sadr);
+    assert.ok(challenge.ajuz);
+  }
+
+  const authorChallenge = formatPoetryVerse(VERSES.find(v => v.id === 100));
+  assert.equal(authorChallenge.type, 'bayt');
+  assert.equal(authorChallenge.poet, 'مجهول');
+  assert.ok(authorChallenge.sadr);
+  assert.ok(authorChallenge.ajuz);
 });

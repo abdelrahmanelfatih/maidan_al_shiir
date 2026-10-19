@@ -33,24 +33,19 @@ function showVerse() {
 
   console.log("[bayt] showing", verse);
 
-  if (verse.type === "stanza") {
-    // Free-verse: hide the two-column split, show the stanza block.
-    baytEl.classList.add("is-stanza");
-    sadrEl.textContent = "";
-    ajuzEl.textContent = "";
-    // \n becomes real line breaks via white-space: pre-line in CSS.
-    stanzaEl.textContent = verse.text;
-  } else {
-    // Classical bayt: two hemistichs side by side.
-    baytEl.classList.remove("is-stanza");
-    sadrEl.textContent = verse.sadr;
-    ajuzEl.textContent = verse.ajuz;
-    stanzaEl.textContent = "";
-  }
+  const lines = verse.type === "stanza"
+    ? String(verse.text || "").split(/\n+/).map((line) => line.trim()).filter(Boolean)
+    : [];
+  const sadr = verse.sadr || lines[0] || "";
+  const ajuz = verse.ajuz || lines[1] || lines[0] || "";
 
-  // Attribution: poet — poem name. Mark personal poems with a pen glyph.
-  const tag = verse.poet === "الشاعر" ? "✍ " : "";
-  attributionEl.textContent = `${tag}${verse.poet} — ${verse.poem}`;
+  baytEl.classList.remove("is-stanza");
+  stanzaEl.textContent = "";
+  sadrEl.textContent = sadr;
+  ajuzEl.textContent = ajuz;
+
+  const poet = verse.poet === "الشاعر" ? "مجهول" : verse.poet;
+  attributionEl.textContent = `${poet} — ${verse.poem}`;
 }
 
 nextBtn.addEventListener("click", showVerse);

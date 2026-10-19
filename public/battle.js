@@ -134,6 +134,7 @@ function renderRoundScreen() {
   document.getElementById('player-ajuz').value = '';
   document.getElementById('char-counter').textContent = '0 / 500 حرفًا';
   document.getElementById('validation-msg').textContent = '';
+  document.getElementById('ai-unavailable-notice').hidden = true;
 
   switchScreen('round');
 }
@@ -196,6 +197,10 @@ verseForm.addEventListener('submit', async (e) => {
 
     const data = await res.json();
     if (!res.ok) {
+      if (data.error?.code === 'AI_UNAVAILABLE') {
+        valMsgEl.textContent = data.error.message;
+        document.getElementById('ai-unavailable-notice').hidden = false;
+      }
       throw new Error(data.error?.message || 'حدث خطأ في تقييم الجولة');
     }
 

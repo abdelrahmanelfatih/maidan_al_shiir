@@ -24,6 +24,39 @@ const router = express.Router();
 const battleLimiter = createLimiter(parseInt(process.env.RATE_LIMIT_BATTLES_PER_HOUR, 10) || 10);
 const submissionLimiter = createLimiter(parseInt(process.env.RATE_LIMIT_SUBMISSIONS_PER_HOUR, 10) || 30);
 
+function formalCategoryFromAnalysis(analysis) {
+  if (!analysis || analysis.status === 'unknown' || analysis.confidence === 'low') {
+    return {
+      rating: 0,
+      status: 'not_scored',
+      confidence: analysis?.confidence || 'unavailable',
+      reason: analysis?.explanation || 'لا تتوفر ثقة كافية للتحليل العروضي'
+    };
+  }
+
+  return {
+    rating: analysis.status === 'pass' ? 1 : 0,
+    status: 'scored',
+    confidence: analysis.confidence,
+    reason: analysis.explanation || ''
+  };
+}
+
+function applyFormalCategories(categories, analysis) {
+  return {
+    ...categories,
+    meter: formalCategoryFromAnalysis(analysis.meter),
+    rhyme: formalCategoryFromAnalysis(analysis.rhyme)
+  };
+}
+
+function hasHighConfidenceFormalFailure(analysis) {
+  return ['meter', 'rhyme'].some(category => {
+    const result = analysis?.[category];
+    return result && result.confidence !== 'low' && result.status === 'possible_error';
+  });
+}
+
 const createBattleSchema = z.object({
   mode: z.enum(['casual', 'ranked']),
   source: z.enum(['curated', 'existing_generator', 'mixed']).optional().default('mixed'),
@@ -171,8 +204,10 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
           sadr: round.aiSadr,
           ajuz: round.aiAjuz,
           score: round.aiScore,
-          categories: round.aiScoreDetails?.categoryBreakdown || round.aiJudging?.categories || {}
+          categories: round.aiScoreDetails?.categoryBreakdown || round.aiJudging?.categories || {},
+          isStub: Boolean(round.aiIsStub)
         },
+        judgeIsStub: Boolean(round.judgeIsStub),
         roundWinner: round.roundWinner,
         nextRound: round.roundNumber < 3 ? round.roundNumber + 1 : null,
         matchComplete: isComplete,
@@ -249,17 +284,62 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
     };
     await saveRound(round);
 
-    // Generate AI opponent verse
-    const aiVerse = await generateOpponentVerse(
-      match.battleContract,
-      match.sourceVerse,
-      rounds,
-      { text: rawSubmitted, sadr, ajuz },
-      match.difficulty
-    );
+    // Generate and formally validate the AI opponent verse.
+    const maxOpponentAttempts = parseInt(process.env.AI_MAX_RETRIES, 10) || 2;
+    let aiVerse = null;
+    let aiMeterAnalysis = null;
+    let aiRhymeAnalysis = null;
 
-    const aiMeterAnalysis = await analyzeMeter(aiVerse.text, match.battleContract.requiredBahr);
-    const aiRhymeAnalysis = await analyzeRhyme(aiVerse.text, aiVerse.ajuz, round.establishedRhyme);
+    for (let attempt = 1; attempt <= maxOpponentAttempts; attempt++) {
+      aiVerse = await generateOpponentVerse(
+        match.battleContract,
+        match.sourceVerse,
+        rounds,
+        { text: rawSubmitted, sadr, ajuz },
+        match.difficulty,
+        {
+          requiredBahr: match.battleContract.requiredBahr,
+          requiredRhyme: round.establishedRhyme
+        }
+      );
+
+      if (aiVerse.isStub) break;
+
+      aiMeterAnalysis = await analyzeMeter(aiVerse.text, match.battleContract.requiredBahr);
+      aiRhymeAnalysis = await analyzeRhyme(aiVerse.text, aiVerse.ajuz, round.establishedRhyme);
+
+      if (!hasHighConfidenceFormalFailure({ meter: aiMeterAnalysis, rhyme: aiRhymeAnalysis })) {
+        break;
+      }
+
+      console.warn(`[battles] Opponent verse failed formal validation on attempt ${attempt}`);
+    }
+
+    if (aiVerse.isStub) {
+      round.status = 'awaiting_player';
+      await saveRound(round);
+      return res.status(503).json({
+        error: {
+          code: 'AI_UNAVAILABLE',
+          message: 'نتائج تجريبية: الخصم الآلي غير متاح الآن. يرجى المحاولة مرة أخرى.',
+          retryable: true,
+          details: { aiIsStub: true, judgeIsStub: false }
+        }
+      });
+    }
+
+    if (hasHighConfidenceFormalFailure({ meter: aiMeterAnalysis, rhyme: aiRhymeAnalysis })) {
+      round.status = 'technical_issue';
+      await saveRound(round);
+      return res.status(422).json({
+        error: {
+          code: 'AI_FORMAL_VALIDATION_FAILED',
+          message: 'تعذر توليد رد يحقق الشروط العروضية بعد المحاولات المتاحة. لم تُحتسب الجولة.',
+          retryable: true,
+          details: { attempts: maxOpponentAttempts }
+        }
+      });
+    }
 
     round.aiText = aiVerse.text;
     round.aiSadr = aiVerse.sadr;
@@ -268,20 +348,28 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
       meter: aiMeterAnalysis,
       rhyme: aiRhymeAnalysis
     };
+    round.aiIsStub = false;
 
     // Anonymized judging
-    const contestantA = {
+    const playerContestant = {
       text: rawSubmitted,
       sadr: round.playerSadr,
       ajuz: round.playerAjuz,
       analysis: round.playerAnalysis
     };
-    const contestantB = {
+    const aiContestant = {
       text: aiVerse.text,
       sadr: aiVerse.sadr,
       ajuz: aiVerse.ajuz,
       analysis: round.aiAnalysis
     };
+    const playerIsA = Math.random() < 0.5;
+    round.contestantMapping = {
+      player: playerIsA ? 'A' : 'B',
+      ai: playerIsA ? 'B' : 'A'
+    };
+    const contestantA = playerIsA ? playerContestant : aiContestant;
+    const contestantB = playerIsA ? aiContestant : playerContestant;
 
     const judgeResult = await judgeVerses(
       match.battleContract,
@@ -291,11 +379,36 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
       { roundNumber, difficulty: match.difficulty }
     );
 
-    const judgeA = judgeResult.verses?.find(v => v.contestant === 'A') || judgeResult.verses?.[0];
-    const judgeB = judgeResult.verses?.find(v => v.contestant === 'B') || judgeResult.verses?.[1];
+    if (judgeResult.isStub) {
+      round.status = 'awaiting_player';
+      await saveRound(round);
+      return res.status(503).json({
+        error: {
+          code: 'AI_UNAVAILABLE',
+          message: 'نتائج تجريبية: المحكّم الآلي غير متاح الآن. يرجى المحاولة مرة أخرى.',
+          retryable: true,
+          details: { aiIsStub: false, judgeIsStub: true }
+        }
+      });
+    }
 
-    const playerScoreDetails = calculateVerseScore(judgeA?.categories || {});
-    const aiScoreDetails = calculateVerseScore(judgeB?.categories || {});
+    const judgedA = judgeResult.verses?.find(v => v.contestant === 'A') || judgeResult.verses?.[0];
+    const judgedB = judgeResult.verses?.find(v => v.contestant === 'B') || judgeResult.verses?.[1];
+    const playerJudging = playerIsA ? judgedA : judgedB;
+    const aiJudging = playerIsA ? judgedB : judgedA;
+
+    const playerCategories = applyFormalCategories(
+      playerJudging?.categories || {},
+      round.playerAnalysis
+    );
+    const aiCategories = applyFormalCategories(
+      aiJudging?.categories || {},
+      round.aiAnalysis
+    );
+    const scoredPlayerJudging = { ...playerJudging, categories: playerCategories };
+    const scoredAiJudging = { ...aiJudging, categories: aiCategories };
+    const playerScoreDetails = calculateVerseScore(playerCategories);
+    const aiScoreDetails = calculateVerseScore(aiCategories);
 
     let roundWinner = 'draw';
     if (playerScoreDetails.score > aiScoreDetails.score) {
@@ -304,8 +417,9 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
       roundWinner = 'ai';
     }
 
-    round.playerJudging = judgeA;
-    round.aiJudging = judgeB;
+    round.playerJudging = scoredPlayerJudging;
+    round.aiJudging = scoredAiJudging;
+    round.judgeIsStub = false;
     round.playerScore = playerScoreDetails.score;
     round.aiScore = aiScoreDetails.score;
     round.playerScoreDetails = playerScoreDetails;
@@ -373,8 +487,10 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
         sadr: round.aiSadr,
         ajuz: round.aiAjuz,
         score: round.aiScore,
-        categories: round.aiScoreDetails?.categoryBreakdown || {}
+        categories: round.aiScoreDetails?.categoryBreakdown || {},
+        isStub: Boolean(round.aiIsStub)
       },
+      judgeIsStub: Boolean(round.judgeIsStub),
       roundWinner: round.roundWinner,
       nextRound: roundNumber < 3 ? roundNumber + 1 : null,
       matchComplete,

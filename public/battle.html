@@ -18,7 +18,7 @@
         <p class="subtitle">مناظرة شعرية فردية مع الذكاء الاصطناعي</p>
       </div>
       <nav class="app-nav">
-        <a href="index.html" class="nav-link">مولّد الأبيات</a>
+        <a href="index.html" class="nav-link">الرئيسية</a>
         <a href="battle.html" class="nav-link active">ميدان الشعر</a>
       </nav>
     </header>
@@ -138,6 +138,9 @@
               <span id="char-counter" class="counter">0 / 500 حرفًا</span>
               <span id="validation-msg" class="val-error"></span>
             </div>
+            <div id="ai-unavailable-notice" class="validation-bar" hidden>
+              نتائج تجريبية: الخصم أو المحكّم الآلي غير متاح الآن. لم تُحتسب هذه الجولة.
+            </div>
 
             <div class="action-row">
               <button type="submit" id="btn-submit-verse" class="btn btn-primary">إرسال البيت للمحكّم</button>
@@ -234,7 +237,7 @@
 
           <div class="action-row center-actions">
             <button type="button" id="btn-restart" class="btn btn-primary">خوض نزال جديد</button>
-            <a href="index.html" class="btn btn-secondary">العودة إلى مولّد الأبيات</a>
+            <a href="index.html" class="btn btn-secondary">العودة إلى الرئيسية</a>
           </div>
         </div>
       </section>

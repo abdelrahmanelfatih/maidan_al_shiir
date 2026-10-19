@@ -1,0 +1,73 @@
+[
+  {
+    "id": "mutanabbi-khayl-1",
+    "sadr": "الخَيْلُ وَاللَّيْلُ وَالبَيْدَاءُ تَعْرِفُنِي",
+    "ajuz": "وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطَاسُ وَالقَلَمُ",
+    "expectedPatternSadr": "--u--u---u-uu-",
+    "expectedPatternAjuz": "--u--u---u-uu-",
+    "bahr": "بحر البسيط",
+    "source": "Al-Azhar secondary-school textbook reference",
+    "verifiedBy": "owner",
+    "notes": "Fully vowelled and verified."
+  },
+  {
+    "id": "abu-tammam-basit-sayf-001",
+    "sadr": "السَّيْفُ أَصْدَقُ أَنْبَاءً مِنَ الكُتُبِ",
+    "ajuz": "فِي حَدِّهِ الحَدُّ بَيْنَ الجِدِّ وَاللَّعِبِ",
+    "expectedPatternSadr": "--u--u---u-uu-",
+    "expectedPatternAjuz": "--u--u---u-uu-",
+    "expectedLetterStringSadr": "/o/o//o/o//o/o/o//o///o",
+    "expectedLetterStringAjuz": "/o/o//o/o//o/o/o//o///o",
+    "bahr": "basit",
+    "expectedMeterResult": "pass",
+    "explanation": "Published scansion source gives the sadr as مستفعلن | فَعِلُن | مستفعلن | فَعِلُن and the ajuz as مستفعلن | فاعلن | مستفعلن | فَعِلُن.",
+    "source": "Abu Tammam, opening verse of قصيدة فتح عمورية. Digital text: Abu Dhabi Poetry Encyclopedia.",
+    "verifiedBy": "owner",
+    "notes": "Positive fixture 1 verified and approved."
+  },
+  {
+    "id": "abu-tammam-basit-safaih-002",
+    "sadr": "بِيضُ الصَّفَائِحِ لَا سُودُ الصَّحَائِفِ فِي",
+    "ajuz": "مُتُونِهِنَّ جَلَاءُ الشَّكِّ وَالرِّيَبِ",
+    "expectedPatternSadr": "--u--u---u-uu-",
+    "expectedPatternAjuz": "--u--u---u-uu-",
+    "expectedLetterStringSadr": "/o/o//o/o//o/o/o//o///o",
+    "expectedLetterStringAjuz": "/o/o//o/o//o/o/o//o///o",
+    "bahr": "basit",
+    "expectedMeterResult": "pass",
+    "explanation": "Second verse of Abu Tammam's Basit poem.",
+    "source": "Abu Tammam, قصيدة فتح عمورية, second verse.",
+    "verifiedBy": "owner",
+    "notes": "Positive fixture 2 verified and approved."
+  },
+  {
+    "id": "abu-tammam-basit-ilm-003",
+    "sadr": "وَالعِلْمُ فِي شُهُبِ الأَرْمَاحِ لَامِعَةً",
+    "ajuz": "بَيْنَ الخَمِيسَيْنِ لَا فِي السَّبْعَةِ الشُّهُبِ",
+    "expectedPatternSadr": "--u--u---u-uu-",
+    "expectedPatternAjuz": "--u--u---u-uu-",
+    "expectedLetterStringSadr": "/o/o//o/o//o/o/o//o///o",
+    "expectedLetterStringAjuz": "/o/o//o/o//o/o/o//o///o",
+    "bahr": "basit",
+    "expectedMeterResult": "pass",
+    "explanation": "Third verse of Abu Tammam's Basit poem.",
+    "source": "Abu Tammam, قصيدة فتح عمورية, third verse.",
+    "verifiedBy": "owner",
+    "notes": "Positive fixture 3 verified and approved."
+  },
+  {
+    "id": "abu-tammam-basit-negative-word-change-004",
+    "sadr": "السَّيْفُ أَصْدَقُ أَنْبَاءً مِنَ القَلَمِ",
+    "ajuz": "فِي حَدِّهِ الحَدُّ بَيْنَ الجِدِّ وَاللَّعِبِ",
+    "expectedPatternSadr": "--u--u---u--u-",
+    "expectedPatternAjuz": "--u--u---u-uu-",
+    "expectedLetterStringSadr": "/o/o//o/o//o/o/o//o//o",
+    "expectedLetterStringAjuz": "/o/o//o/o//o/o/o//o///o",
+    "bahr": "basit",
+    "expectedMeterResult": "fail",
+    "explanation": "Mutation replacing الكتب with القلم breaks the final tafʿīla in the sadr.",
+    "source": "Mutation of Abu Tammam's opening verse.",
+    "verifiedBy": "owner",
+    "notes": "Negative fixture verified and approved."
+  }
+]
