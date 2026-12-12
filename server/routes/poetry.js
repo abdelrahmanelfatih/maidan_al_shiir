@@ -1,6 +1,26 @@
 const express = require('express');
 const router = express.Router();
 
+const PRIVATE_POET_MARKERS = new Set(['الشاعر', '—']);
+
+/**
+ * Returns true only for entries eligible for public poetry endpoints and battle challenges.
+ */
+function isPublicVerse(v) {
+  if (!v || typeof v !== 'object') return false;
+  if (v.provenance === 'user_generated') return false;
+  if (PRIVATE_POET_MARKERS.has(v.poet)) return false;
+  return true;
+}
+
+/**
+ * Loads the public poetry corpus, excluding any personal/unpublished entries.
+ */
+function getPublicVerses() {
+  const VERSES = require('../../public/verses.js');
+  return VERSES.filter(isPublicVerse);
+}
+
 function getBaytParts(v) {
   if (v.sadr && v.ajuz) {
     return { sadr: v.sadr, ajuz: v.ajuz };
@@ -41,15 +61,39 @@ function formatPoetryVerse(v) {
   };
 }
 
-function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'beginner' } = {}) {
-  const VERSES = require('../../public/verses.js');
-  let filtered = [...VERSES];
+function selectRandomVerse({ excludeId = null } = {}) {
+  const pool = getPublicVerses().filter(v => v.standalone === true);
+  if (pool.length === 0) return null;
 
-  // 1. Filter by provenance
+  const candidates = (excludeId !== null && pool.length > 1)
+    ? pool.filter(v => String(v.id) !== String(excludeId))
+    : pool;
+  const activePool = candidates.length > 0 ? candidates : pool;
+  const selected = activePool[Math.floor(Math.random() * activePool.length)];
+
+  return {
+    id: selected.id,
+    type: selected.type,
+    poet: selected.poet || null,
+    poem: selected.poem || null,
+    sadr: selected.sadr || null,
+    ajuz: selected.ajuz || null,
+    text: selected.text || null,
+    bahr: selected.bahr || null,
+    rhyme: selected.rhyme || null,
+    provenance: selected.provenance || 'curated',
+    verseType: selected.verseType || 'unknown'
+  };
+}
+
+function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'beginner' } = {}) {
+  let filtered = getPublicVerses();
+
+  // 1. Filter by provenance (personal poems are already excluded by getPublicVerses)
   if (source === 'curated') {
     filtered = filtered.filter(v => v.provenance === 'curated');
   } else if (source === 'existing_generator') {
-    filtered = filtered.filter(v => v.provenance !== 'user_generated');
+    filtered = filtered.filter(v => v.standalone === true);
   }
 
   // 2. Mode-specific filters
@@ -57,8 +101,7 @@ function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'begi
     filtered = filtered.filter(v =>
       v.type === 'bayt' &&
       v.bahrStatus === 'verified' &&
-      v.needsVerification !== true &&
-      v.provenance !== 'user_generated'
+      v.needsVerification !== true
     );
   }
 
@@ -69,6 +112,22 @@ function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'begi
   const selected = filtered[Math.floor(Math.random() * filtered.length)];
   return formatPoetryVerse(selected);
 }
+
+// GET /api/poetry/random
+router.get('/random', (req, res) => {
+  const verse = selectRandomVerse({ excludeId: req.query.excludeId || null });
+  if (!verse) {
+    return res.status(404).json({
+      error: {
+        code: 'NO_VERSE_AVAILABLE',
+        message: 'لا توجد أبيات متاحة حاليًا',
+        retryable: false
+      }
+    });
+  }
+
+  res.json({ verse });
+});
 
 // GET /api/poetry/challenge
 router.get('/challenge', (req, res) => {
@@ -89,5 +148,8 @@ router.get('/challenge', (req, res) => {
 });
 
 module.exports = router;
+module.exports.isPublicVerse = isPublicVerse;
+module.exports.getPublicVerses = getPublicVerses;
+module.exports.selectRandomVerse = selectRandomVerse;
 module.exports.selectChallenge = selectChallenge;
 module.exports.formatPoetryVerse = formatPoetryVerse;

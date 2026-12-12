@@ -1,52 +1,105 @@
-const baytEl       = document.getElementById("bayt");
-const sadrEl       = document.getElementById("sadr");
-const ajuzEl       = document.getElementById("ajuz");
-const stanzaEl     = document.getElementById("stanza");
-const attributionEl = document.getElementById("attribution");
-const nextBtn      = document.getElementById("next");
+const PRIVATE_POET_MARKERS = new Set(["الشاعر", "—"]);
 
-// Only serve verses flagged standalone.
-const pool = VERSES.filter((v) => v.standalone);
-console.log(`[bayt] loaded ${VERSES.length} verses, ${pool.length} standalone`);
-
-let lastId = null;
-
-function pickRandom() {
-  if (pool.length === 0) return null;
-  const candidates = pool.length > 1 ? pool.filter((v) => v.id !== lastId) : pool;
-  const verse = candidates[Math.floor(Math.random() * candidates.length)];
-  lastId = verse.id;
-  return verse;
+function isPublicStandaloneVerse(verse) {
+  return Boolean(
+    verse &&
+    verse.standalone === true &&
+    verse.provenance !== "user_generated" &&
+    !PRIVATE_POET_MARKERS.has(verse.poet)
+  );
 }
 
-function showVerse() {
-  const verse = pickRandom();
+function getPublicPool(verses) {
+  return Array.isArray(verses) ? verses.filter(isPublicStandaloneVerse) : [];
+}
 
+function pickRandomFromPool(pool, lastId = null) {
+  if (!Array.isArray(pool) || pool.length === 0) return null;
+  const candidates = pool.length > 1 ? pool.filter((v) => v.id !== lastId) : pool;
+  const active = candidates.length > 0 ? candidates : pool;
+  return active[Math.floor(Math.random() * active.length)];
+}
+
+function formatVerseDisplay(verse) {
   if (!verse) {
-    sadrEl.textContent = "لا توجد أبيات";
-    ajuzEl.textContent = "";
-    stanzaEl.textContent = "";
-    attributionEl.textContent = "أضف أبياتًا في verses.js";
-    baytEl.classList.remove("is-stanza");
-    return;
+    return {
+      mode: "empty",
+      sadr: "لا توجد أبيات",
+      ajuz: "",
+      stanza: "",
+      attribution: "أضف أبياتًا في verses.js"
+    };
   }
 
-  console.log("[bayt] showing", verse);
+  const poet = PRIVATE_POET_MARKERS.has(verse.poet)
+    ? "مجهول"
+    : (verse.poet || "مجهول");
+  const attribution = verse.poem ? `${poet} — ${verse.poem}` : poet;
 
-  const lines = verse.type === "stanza"
-    ? String(verse.text || "").split(/\n+/).map((line) => line.trim()).filter(Boolean)
-    : [];
-  const sadr = verse.sadr || lines[0] || "";
-  const ajuz = verse.ajuz || lines[1] || lines[0] || "";
+  if (verse.type === "stanza" || (!verse.sadr && !verse.ajuz && verse.text)) {
+    return {
+      mode: "stanza",
+      sadr: "",
+      ajuz: "",
+      stanza: String(verse.text || "").trim(),
+      attribution
+    };
+  }
 
-  baytEl.classList.remove("is-stanza");
-  stanzaEl.textContent = "";
-  sadrEl.textContent = sadr;
-  ajuzEl.textContent = ajuz;
-
-  const poet = verse.poet === "الشاعر" ? "مجهول" : verse.poet;
-  attributionEl.textContent = `${poet} — ${verse.poem}`;
+  return {
+    mode: "bayt",
+    sadr: verse.sadr || "",
+    ajuz: verse.ajuz || "",
+    stanza: "",
+    attribution
+  };
 }
 
-nextBtn.addEventListener("click", showVerse);
-showVerse();
+if (typeof document !== "undefined") {
+  const baytEl        = document.getElementById("bayt");
+  const sadrEl        = document.getElementById("sadr");
+  const ajuzEl        = document.getElementById("ajuz");
+  const stanzaEl      = document.getElementById("stanza");
+  const attributionEl = document.getElementById("attribution");
+  const nextBtn       = document.getElementById("next");
+
+  const sourceVerses = typeof VERSES !== "undefined" ? VERSES : [];
+  const pool = getPublicPool(sourceVerses);
+  console.log(`[bayt] loaded ${sourceVerses.length} verses, ${pool.length} standalone`);
+
+  let lastId = null;
+
+  function showVerse() {
+    const verse = pickRandomFromPool(pool, lastId);
+    if (verse) {
+      lastId = verse.id;
+      console.log("[bayt] showing", verse);
+    }
+
+    const display = formatVerseDisplay(verse);
+    if (display.mode === "stanza") {
+      baytEl.classList.add("is-stanza");
+    } else {
+      baytEl.classList.remove("is-stanza");
+    }
+
+    sadrEl.textContent = display.sadr;
+    ajuzEl.textContent = display.ajuz;
+    stanzaEl.textContent = display.stanza;
+    attributionEl.textContent = display.attribution;
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", showVerse);
+    showVerse();
+  }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    isPublicStandaloneVerse,
+    getPublicPool,
+    pickRandomFromPool,
+    formatVerseDisplay
+  };
+}

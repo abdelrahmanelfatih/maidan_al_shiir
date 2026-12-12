@@ -32,7 +32,8 @@ if (require.main === module) {
   function startServer(port) {
     const server = app.listen(port, () => {
       console.log(`[ميدان الشعر] Server running at http://localhost:${port}`);
-      console.log(`[ميدان الشعر] Generator: http://localhost:${port}/index.html`);
+      console.log(`[ميدان الشعر] Home:      http://localhost:${port}/index.html`);
+      console.log(`[ميدان الشعر] Generator: http://localhost:${port}/generator.html`);
       console.log(`[ميدان الشعر] Battle:    http://localhost:${port}/battle.html`);
     });
 

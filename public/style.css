@@ -87,6 +87,28 @@ button {
 button:hover { background: #0a4545; }
 button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
+.generator-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  font-family: "IBM Plex Sans Arabic", "Amiri", serif;
+  font-size: 1rem;
+}
+
+.generator-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+}
+
+.generator-nav a:hover,
+.generator-nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 @media (max-width: 640px) {
   #bayt { grid-template-columns: 1fr; gap: 0.5rem; }
 }
