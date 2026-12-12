@@ -57,7 +57,7 @@
   },
   {
     "id": "abu-tammam-basit-negative-word-change-004",
-    "sadr": "السَّيْفُ أَصْدَقُ أَنْبَاءً مِنَ القَلَمِ",
+    "sadr": "السَّيْفُ أَصْدَقُ أَنْبَاءً مِنَ الجَبَلِ",
     "ajuz": "فِي حَدِّهِ الحَدُّ بَيْنَ الجِدِّ وَاللَّعِبِ",
     "expectedPatternSadr": "--u--u---u--u-",
     "expectedPatternAjuz": "--u--u---u-uu-",
@@ -65,7 +65,7 @@
     "expectedLetterStringAjuz": "/o/o//o/o//o/o/o//o///o",
     "bahr": "basit",
     "expectedMeterResult": "fail",
-    "explanation": "Mutation replacing الكتب with القلم breaks the final tafʿīla in the sadr.",
+    "explanation": "Mutation replacing الكتب with الجبَل breaks the final tafʿīla structure in the sadr.",
     "source": "Mutation of Abu Tammam's opening verse.",
     "verifiedBy": "owner",
     "notes": "Negative fixture verified and approved."
