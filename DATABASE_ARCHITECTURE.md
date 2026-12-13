@@ -113,7 +113,7 @@ Source registry that never implies automatic reuse rights:
 ### F. `poems`
 Central unified entity:
 - `id` `UUID PRIMARY KEY`
-- `legacy_id` `INT` (nullable; traces migrated `verses.js` or poem group IDs)
+- `legacy_source` `TEXT` + `legacy_id` `INT`, unique together (`curated` entry id or `personal` poem id; makes import idempotent)
 - `title` `TEXT`
 - `normalized_title` `TEXT`
 - `poet_id` `UUID REFERENCES poets(id) ON DELETE SET NULL` (nullable for unknown/anonymous)
@@ -142,7 +142,8 @@ Central unified entity:
 Stores ordered classical two-hemistich `bayt`s and multi-line `stanza`s while preserving **exact original Arabic text, diacritics, and punctuation**:
 - `id` `UUID PRIMARY KEY`
 - `poem_id` `UUID NOT NULL REFERENCES poems(id) ON DELETE CASCADE`
-- `legacy_verse_id` `INT UNIQUE` (preserves `1..39` and `100..120` cleanly!)
+- `legacy_verse_id` `INT UNIQUE` (preserves `1..39` and `100..120`)
+- `legacy_data` `JSONB` (complete original source record)
 - `verse_order` `INT NOT NULL`
 - `unit_type` `TEXT NOT NULL DEFAULT 'bayt'` (`bayt | stanza`)
 - `sadr` `TEXT` (nullable for stanzas)
@@ -164,54 +165,44 @@ Many-to-many thematic tagging (`Love`, `Wisdom`, `Grief`, `Courage`, `Nature`, `
 Auditable moderation trail (`poem_id`, `reviewer_user_id`, `action`, `previous_status`, `new_status`, `notes`, `created_at`).
 
 ### J. `matches` & `battle_rounds`
-Normalized PostgreSQL tables for battle history (`server/data/matches.json`), preserving exact match IDs, round IDs, round ordering, `battle_contract` JSONB, `source_verse` snapshot JSONB, player/AI verses, analyses, judging breakdowns, scores, winners, and timestamps.
+Battle history. `id` is `TEXT`. `data JSONB` holds the complete original record (contract, source verse snapshot, verses, analyses, judging, timestamps); the other columns are query projections. `legacy_source='matches.json'` marks imported records so repeat imports can verify only their own rows without mistaking later application-created matches for extras. `UNIQUE (match_id, round_number)`.
 
 ---
 
 ## 5. Repository Architecture
 
-All SQL lives inside `server/repositories/`, separated from Express routes and business logic:
+- `server/db/` — `config.js`, `pool.js` (`getPool`, `withTransaction`), `migrate.js`, `import.js`, `migrations/*.sql`.
+- `server/repositories/poetryRepository.js` — public reads, battle-eligible reads, private-text check, `publishPoem` (no route).
+- `server/repositories/battleRepository.js` — selects `pgBattleRepository.js` or the file store by `DATA_BACKEND`.
+- `server/repositories/userRepository.js`, `poetRepository.js` — what the import needs; extend with auth.
+- `server/lib/publicationPolicy.js` — closed-by-default publication policy with explicit per-entry review overrides.
 
-- `server/db/pool.js` — `pg.Pool` singleton configured strictly from env (`DATABASE_URL` or `PGHOST`/`PGPORT`/`PGDATABASE`/`PGUSER`/`PGPASSWORD`), plus `withTransaction(fn)` helper.
-- `server/db/migrate.js` — Idempotent migration runner executing `server/db/migrations/*.sql`.
-- `server/repositories/userRepository.js` — `UserRepository`: account lookup/creation for owners, moderators, and community members.
-- `server/repositories/poetRepository.js` — `PoetRepository`: poet lookup/creation, anonymous/unknown handling, public poet queries.
-- `server/repositories/poetryRepository.js` — `PoetryRepository`:
-  - Public queries (`getRandomPublicVerse`, `findPublicPoems`, `getPublicPoemById`, `selectBattleChallenge`) **always** enforce `visibility = 'public' AND publication_status = 'published'`.
-  - Owner/private queries (`getPoemForActor`, `listPoemsForOwner`, `publishPoem`) enforce `submitted_by_user_id = actor.id` (or moderator/owner role for review).
-  - Battle queries (`selectBattleChallenge({ category, mode })`) enforce `battle_eligible = TRUE` and category-specific rules (`classical`, `modern`, `mixed`, `community`).
-- `server/repositories/battleRepository.js` — `BattleRepository`: replaces `server/lib/store.js` flat JSON persistence when DB is enabled (with graceful compatibility for unit tests using temp JSON stores if `DB_BACKEND=file` or no DB is targeted in isolated mock tests).
+`DATA_BACKEND=file` (default) is the pre-cutover mode. `postgres` is the source of truth after a verified import. There is no automatic fallback.
 
 ---
 
-## 6. Privacy & Authorization Guarantees
+## 6. Privacy & Authorization
 
-1. Backend-enforced predicate on every public/search/random/battle query:
-   `visibility = 'public' AND publication_status = 'published'`.
-2. Personal poems (`7` poems / `21` stanzas) migrate with `visibility = 'private'`, `publication_status = 'draft'`, `battle_eligible = FALSE`, `is_standalone_eligible = FALSE`, owned by the local `owner` user.
-3. Publishing requires an explicit backend operation (`publishPoem(poemId, actor)` or moderator approval flow `draft → pending_review → published`) and **never** flips `battle_eligible` to `TRUE` automatically.
-
----
-
-## 7. Battle Eligibility Rules
-
-| Category | Required Period | Required Provenance / Rights | Required Flags |
-| :--- | :--- | :--- | :--- |
-| `classical` | `classical` / `post_classical` | `verified_historical` or `attributed`, `public_domain`, `needs_verification = FALSE` | `visibility = 'public'`, `publication_status = 'published'`, `battle_eligible = TRUE`, `'classical' = ANY(battle_categories)` |
-| `modern` | `modern` / `contemporary` | Non-disputed attribution; `copyright_status IN ('public_domain', 'licensed')` | `visibility = 'public'`, `publication_status = 'published'`, `battle_eligible = TRUE`, `'modern' = ANY(battle_categories)` |
-| `mixed` | Classical or Modern | Satisfies either `classical` or `modern` rules | `battle_eligible = TRUE`, `battle_categories && ARRAY['classical','modern','mixed']` |
-| `community` | Any | `user_submitted`, moderated | `visibility = 'public'`, `publication_status = 'published'`, `author_battle_opt_in = TRUE`, `moderation_approved = TRUE`, `battle_eligible = TRUE`, `'community' = ANY(battle_categories)` |
-
-In `ranked` mode, `ranked_battle_eligible = TRUE` and `verification_status = 'verified'` are additionally required.
+1. Public, random, battle and `/verses.js` reads require `visibility = 'public' AND publication_status = 'published'` (file mode applies the same policy to the seed).
+2. Personal poems are private drafts owned by the local `owner` user, not battle- or standalone-eligible.
+3. No authentication exists, so no private poem endpoint exists. `publishPoem` must only be wired to a route once the actor comes from an authenticated session.
+4. Old matches whose source verse is private are answered with 404. The rows are kept.
 
 ---
 
-## 8. Migration Strategy
+## 7. Publication and Battle Eligibility (current data)
 
-1. Keep `public/verses.js`, `server/data/personal-poems.json`, and `server/data/matches.json` intact as backups until full verification completes.
-2. Run SQL schema migration (`001_initial_schema.sql`) inside a transaction.
-3. Run idempotent seed/migration scripts (`server/db/scripts/migrate-all.js`):
-   - **Curated (`39` entries):** Migrate all 39 verses grouped sensibly into poems/poets, preserving original Arabic text, diacritics, `bahr`, `rhyme`, `needsVerification`, copyright status, and empty `source_url` without fabricating data. Only verified public-domain non-disputed classical (plus PD modern `أبو القاسم الشابي`) entries with clear attribution receive `battle_eligible = TRUE`.
-   - **Personal (`7` poems, `21` stanzas):** Migrate into unified `poems` + `verses` owned by `owner`, preserving all diacritics, punctuation, `\n` line breaks, `visibility = 'private'`, `publication_status = 'draft'`, `battle_eligible = FALSE`.
-   - **Matches (`24` matches, `42` rounds):** Migrate into `matches` + `battle_rounds` preserving exact UUIDs, `round_number`, `battle_contract`, `source_verse` snapshots, scores, and timestamps.
-4. Verify migrated row counts and exact text equality against the original source files.
+| Entries | Visibility / status | Battle |
+| :--- | :--- | :--- |
+| All 39 curated entries | private / pending_review | no |
+| Personal poems | private / draft | no |
+
+No curated ID is currently approved for public use or battle. Add a per-ID override to `POLICY_OVERRIDES` only after a documented source, attribution and rights review; publication and battle eligibility remain independent decisions. Source metadata that is absent remains unknown. Personal poems remain private drafts. Ranked eligibility is disabled; community eligibility requires explicit opt-in and moderation approval.
+
+Public/random reads and battle prompts return no curated entries until an explicit approval is added. Battle prompts currently draw from the `mixed` category; `classical`, `modern` and `community` have no route parameter yet.
+
+---
+
+## 8. Migration
+
+`npm run db:migrate`, then `npm run db:import`. The import runs in one transaction, inserts only missing records, and compares every record with its source before committing. Source files are never modified. Entries already imported are not updated by a re-run.

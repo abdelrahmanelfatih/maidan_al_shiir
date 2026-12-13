@@ -127,6 +127,8 @@ Classification criteria used below (without inventing legal certainty where date
 
 ## 4. Recommended Database Schema & Data Architecture
 
+> **Superseded (Milestone 3):** the separate `personal_*` tables below were not adopted. All poetry uses the unified model in `DATABASE_ARCHITECTURE.md`. The Milestone 3 patch keeps all 39 curated entries private and pending individual review; no curated publication or battle approval is configured.
+
 To support the Diwan, Battle mode, and future datasets without locking the application to `arbml/ashaar` or `drelhaj/Tarab`, the system should separate **Public/Imported Corpus** tables from **Personal Poetry** tables and expose everything through a repository layer (`Website → Express API → Repository Interface → DB Adapter`).
 
 ### Entity-Relationship Overview

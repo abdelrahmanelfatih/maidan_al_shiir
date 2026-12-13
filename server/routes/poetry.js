@@ -1,5 +1,7 @@
 const express = require('express');
 const router = express.Router();
+const { publishedSeedEntries, battleSeedEntries } = require('../lib/corpus');
+const { usePostgres } = require('../db/config');
 
 const PRIVATE_POET_MARKERS = new Set(['الشاعر', '—']);
 
@@ -17,8 +19,12 @@ function isPublicVerse(v) {
  * Loads the public poetry corpus, excluding any personal/unpublished entries.
  */
 function getPublicVerses() {
-  const VERSES = require('../../public/verses.js');
-  return VERSES.filter(isPublicVerse);
+  return publishedSeedEntries().filter(isPublicVerse);
+}
+
+async function loadPublicVerses() {
+  if (!usePostgres()) return getPublicVerses();
+  return require('../repositories/poetryRepository').listPublicVerses();
 }
 
 function getBaytParts(v) {
@@ -61,8 +67,8 @@ function formatPoetryVerse(v) {
   };
 }
 
-function selectRandomVerse({ excludeId = null } = {}) {
-  const pool = getPublicVerses().filter(v => v.standalone === true);
+function selectRandomVerse({ excludeId = null, verses = getPublicVerses() } = {}) {
+  const pool = verses.filter(v => v.standalone === true);
   if (pool.length === 0) return null;
 
   const candidates = (excludeId !== null && pool.length > 1)
@@ -86,8 +92,8 @@ function selectRandomVerse({ excludeId = null } = {}) {
   };
 }
 
-function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'beginner' } = {}) {
-  let filtered = getPublicVerses();
+function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'beginner', verses = battleSeedEntries({ mode }) } = {}) {
+  let filtered = verses;
 
   // 1. Filter by provenance (personal poems are already excluded by getPublicVerses)
   if (source === 'curated') {
@@ -113,9 +119,18 @@ function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'begi
   return formatPoetryVerse(selected);
 }
 
+// Battle prompts require explicit eligibility, which is separate from being public.
+async function getChallenge(options) {
+  if (!usePostgres()) return selectChallenge({ ...options, verses: battleSeedEntries({ mode: options.mode }) });
+  const verses = await require('../repositories/poetryRepository').listBattleVerses('mixed', options.mode);
+  return selectChallenge({ ...options, verses });
+}
+
 // GET /api/poetry/random
-router.get('/random', (req, res) => {
-  const verse = selectRandomVerse({ excludeId: req.query.excludeId || null });
+router.get('/random', async (req, res, next) => {
+  let verses;
+  try { verses = await loadPublicVerses(); } catch (err) { return next(err); }
+  const verse = selectRandomVerse({ excludeId: req.query.excludeId || null, verses });
   if (!verse) {
     return res.status(404).json({
       error: {
@@ -130,10 +145,11 @@ router.get('/random', (req, res) => {
 });
 
 // GET /api/poetry/challenge
-router.get('/challenge', (req, res) => {
+router.get('/challenge', async (req, res, next) => {
   const { source = 'mixed', mode = 'casual', difficulty = 'beginner' } = req.query;
 
-  const verse = selectChallenge({ source, mode, difficulty });
+  let verse;
+  try { verse = await getChallenge({ source, mode, difficulty }); } catch (err) { return next(err); }
   if (!verse) {
     return res.status(404).json({
       error: {
@@ -150,6 +166,8 @@ router.get('/challenge', (req, res) => {
 module.exports = router;
 module.exports.isPublicVerse = isPublicVerse;
 module.exports.getPublicVerses = getPublicVerses;
+module.exports.loadPublicVerses = loadPublicVerses;
+module.exports.getChallenge = getChallenge;
 module.exports.selectRandomVerse = selectRandomVerse;
 module.exports.selectChallenge = selectChallenge;
 module.exports.formatPoetryVerse = formatPoetryVerse;

@@ -6,7 +6,8 @@ const os = require('node:os');
 const path = require('node:path');
 const express = require('express');
 
-const VERSES = require('../public/verses');
+process.env.DATA_BACKEND = 'file';
+const VERSES = require('../server/data/seed/curated-verses');
 const {
   isPublicStandaloneVerse,
   getPublicPool,
@@ -31,7 +32,7 @@ const PERSONAL_TITLES = [
   'في سكون الليل'
 ];
 
-test('verses.js exports non-empty array of public-only valid verses', () => {
+test('curated seed retains all 39 source entries without changing their shape', () => {
   assert.ok(Array.isArray(VERSES));
   assert.equal(VERSES.length, 39);
 
@@ -110,18 +111,9 @@ test('personal-poetry isolation guards reject user_generated and private markers
   assert.equal(pool.some(v => v.id === 999 || v.id === 998), false);
 });
 
-test('selectChallenge selects valid challenges for casual mode and excludes personal poems in all sources', () => {
+test('unapproved curated entries remain unavailable to public challenges', () => {
   for (const source of ['mixed', 'curated', 'existing_generator']) {
-    for (let i = 0; i < 60; i++) {
-      const challenge = selectChallenge({ source, mode: 'casual' });
-      assert.ok(challenge);
-      assert.equal(challenge.type, 'bayt');
-      assert.ok(challenge.sadr);
-      assert.ok(challenge.ajuz);
-      assert.notEqual(challenge.provenance, 'user_generated');
-      assert.equal(PERSONAL_TITLES.includes(challenge.poemTitle), false);
-      assert.ok(Number(challenge.id) < 100);
-    }
+    assert.equal(selectChallenge({ source, mode: 'casual' }), null);
   }
 });
 
@@ -132,20 +124,14 @@ test('selectChallenge does not offer ranked mode without owner-approved meter da
 
 test('selectChallenge handles source filtering accurately', () => {
   const curated = selectChallenge({ source: 'curated', mode: 'casual' });
-  assert.equal(curated.provenance, 'curated');
+  assert.equal(curated, null);
 });
 
-test('selectRandomVerse returns public standalone verses and respects excludeId', () => {
+test('selectRandomVerse withholds curated entries until approval', () => {
   const publicList = getPublicVerses();
-  assert.equal(publicList.length, 39);
+  assert.equal(publicList.length, 0);
 
-  for (let i = 0; i < 50; i++) {
-    const verse = selectRandomVerse({ excludeId: 1 });
-    assert.ok(verse);
-    assert.notEqual(verse.id, 1);
-    assert.notEqual(verse.provenance, 'user_generated');
-    assert.equal(PERSONAL_TITLES.includes(verse.poem), false);
-  }
+  assert.equal(selectRandomVerse(), null);
 });
 
 test('app.js formatVerseDisplay renders bayts and multi-line stanzas accurately', () => {
@@ -197,7 +183,7 @@ test('HTTP routes serve generator page, block private file access, and isolate e
 
   const app = express();
   app.use(express.json());
-  app.use(express.static(path.join(__dirname, '..', 'public')));
+  app.use(require('../server/index')); // real app: dynamic /verses.js and static files
   app.use('/api/poetry', require('../server/routes/poetry'));
   app.use('/api/battles', require('../server/routes/battles'));
 
@@ -218,32 +204,30 @@ test('HTTP routes serve generator page, block private file access, and isolate e
     assert.equal(genHtml.includes('src="verses.js"'), true);
     assert.equal(genHtml.includes('src="app.js"'), true);
 
+    const versesJs = await fetch(`${baseUrl}/verses.js`).then(r => r.text());
+    const served = new Function(`${versesJs}; return VERSES;`)();
+    assert.deepEqual(served, []);
+    const servedText = JSON.stringify(served);
+    for (const verse of VERSES) {
+      assert.equal(servedText.includes(String(verse.id)), false);
+      assert.equal(servedText.includes(verse.sadr || verse.text || ''), false);
+      assert.equal(servedText.includes(verse.ajuz || ''), false);
+    }
+
     const privateRes1 = await fetch(`${baseUrl}/personal-poems.json`);
     assert.equal(privateRes1.status, 404);
     const privateRes2 = await fetch(`${baseUrl}/data/personal-poems.json`);
     assert.equal(privateRes2.status, 404);
 
-    for (let i = 0; i < 20; i++) {
-      const randData = await fetch(`${baseUrl}/api/poetry/random`).then(r => r.json());
-      assert.ok(randData.verse);
-      assert.notEqual(randData.verse.provenance, 'user_generated');
-      assert.equal(PERSONAL_TITLES.includes(randData.verse.poem), false);
-
-      const chalData = await fetch(`${baseUrl}/api/poetry/challenge?source=mixed&mode=casual`).then(r => r.json());
-      assert.ok(chalData.verse);
-      assert.notEqual(chalData.verse.provenance, 'user_generated');
-      assert.equal(PERSONAL_TITLES.includes(chalData.verse.poemTitle), false);
-    }
+    assert.equal((await fetch(`${baseUrl}/api/poetry/random`)).status, 404);
+    assert.equal((await fetch(`${baseUrl}/api/poetry/challenge?source=mixed&mode=casual`)).status, 404);
 
     const battleRes = await fetch(`${baseUrl}/api/battles`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ mode: 'casual', source: 'mixed', difficulty: 'beginner' })
     });
-    assert.equal(battleRes.status, 201);
-    const battleData = await battleRes.json();
-    assert.notEqual(battleData.sourceVerse.provenance, 'user_generated');
-    assert.equal(PERSONAL_TITLES.includes(battleData.sourceVerse.poemTitle), false);
+    assert.equal(battleRes.status, 404);
   } finally {
     await new Promise(resolve => server.close(resolve));
     if (previousStorePath === undefined) delete process.env.STORE_PATH;

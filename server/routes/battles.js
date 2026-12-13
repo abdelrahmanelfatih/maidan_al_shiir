@@ -15,8 +15,9 @@ const {
   getMatch,
   saveRound,
   getRoundsForMatch
-} = require('../lib/store');
-const { selectChallenge } = require('./poetry');
+} = require('../repositories/battleRepository');
+const { getChallenge } = require('./poetry');
+const { isPrivateSnapshot } = require('../lib/privacy');
 
 const router = express.Router();
 
@@ -83,7 +84,7 @@ router.post('/', battleLimiter, async (req, res, next) => {
 
     const { mode, source, difficulty, hintsEnabled } = parseResult.data;
 
-    const sourceVerse = selectChallenge({ source, mode, difficulty });
+    const sourceVerse = await getChallenge({ source, mode, difficulty });
     if (!sourceVerse) {
       return res.status(404).json({
         error: {
@@ -141,7 +142,8 @@ router.post('/', battleLimiter, async (req, res, next) => {
 router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, async (req, res, next) => {
   try {
     const match = await getMatch(req.params.matchId);
-    if (!match) {
+    // A match built on private poetry is reported as absent; its stored data is kept.
+    if (!match || await isPrivateSnapshot(match.sourceVerse, match.mode)) {
       return res.status(404).json({
         error: {
           code: 'MATCH_NOT_FOUND',
@@ -507,7 +509,8 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
 router.get('/:matchId', async (req, res, next) => {
   try {
     const match = await getMatch(req.params.matchId);
-    if (!match) {
+    // A match built on private poetry is reported as absent; its stored data is kept.
+    if (!match || await isPrivateSnapshot(match.sourceVerse, match.mode)) {
       return res.status(404).json({
         error: {
           code: 'MATCH_NOT_FOUND',
@@ -546,7 +549,8 @@ router.get('/:matchId', async (req, res, next) => {
 router.post('/:matchId/abandon', async (req, res, next) => {
   try {
     const match = await getMatch(req.params.matchId);
-    if (!match) {
+    // A match built on private poetry is reported as absent; its stored data is kept.
+    if (!match || await isPrivateSnapshot(match.sourceVerse, match.mode)) {
       return res.status(404).json({
         error: {
           code: 'MATCH_NOT_FOUND',

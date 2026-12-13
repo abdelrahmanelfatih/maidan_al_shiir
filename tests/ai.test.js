@@ -14,6 +14,26 @@ const {
 } = require('../server/lib/ai-judge');
 const { getModelCandidates: getOpponentModels } = require('../server/lib/ai-opponent');
 
+const APPROVED_BATTLE_CHALLENGE = Object.freeze({
+  id: 'ai-test-approved-challenge',
+  type: 'bayt',
+  provenance: 'curated',
+  text: 'synthetic challenge opening / synthetic challenge closing',
+  sadr: 'synthetic challenge opening',
+  ajuz: 'synthetic challenge closing',
+  visibility: 'public',
+  publicationStatus: 'published',
+  battleEligible: true,
+  battleCategories: ['mixed']
+});
+
+function isApprovedBattleChallenge(verse) {
+  return verse?.visibility === 'public'
+    && verse.publicationStatus === 'published'
+    && verse.battleEligible === true
+    && verse.battleCategories?.includes('mixed') === true;
+}
+
 function validJudgeResponse() {
   const category = { rating: 0.6, status: 'scored', confidence: 'medium', reason: 'سبب' };
   return {
@@ -40,7 +60,7 @@ function validJudgeResponse() {
   };
 }
 
-function loadMockedBattles({ judgeStub = false }) {
+function loadMockedBattles({ judgeStub = false, mockAi = true }) {
   const battlesPath = require.resolve('../server/routes/battles');
   const storePath = require.resolve('../server/lib/store');
   const opponentPath = require.resolve('../server/lib/ai-opponent');
@@ -50,7 +70,19 @@ function loadMockedBattles({ judgeStub = false }) {
   delete require.cache[battlesPath];
   delete require.cache[storePath];
   Module._load = function (request, parent, isMain) {
-    if (parent?.filename === battlesPath && request === '../lib/ai-opponent') {
+    if (parent?.filename === battlesPath && request === './poetry') {
+      return {
+        getChallenge: async ({ source, mode }) => (
+          source === 'curated' && mode === 'casual' ? APPROVED_BATTLE_CHALLENGE : null
+        )
+      };
+    }
+    if (parent?.filename === battlesPath && request === '../lib/privacy') {
+      return {
+        isPrivateSnapshot: async snapshot => !isApprovedBattleChallenge(snapshot)
+      };
+    }
+    if (mockAi && parent?.filename === battlesPath && request === '../lib/ai-opponent') {
       return {
         generateOpponentVerse: async () => ({
           sadr: 'رد الخصم',
@@ -60,7 +92,7 @@ function loadMockedBattles({ judgeStub = false }) {
         })
       };
     }
-    if (parent?.filename === battlesPath && request === '../lib/ai-judge') {
+    if (mockAi && parent?.filename === battlesPath && request === '../lib/ai-judge') {
       return {
         judgeVerses: async (contract, sourceVerse, contestantA, contestantB) => {
           if (judgeStub) return { isStub: true };
@@ -110,6 +142,18 @@ async function createMockBattle({ randomValue, judgeStub = false }) {
     try { fs.unlinkSync(storePath); } catch (_) {}
   };
   return { baseUrl, cleanup };
+}
+
+async function createApprovedMatch(baseUrl) {
+  const response = await fetch(`${baseUrl}/api/battles`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ mode: 'casual', source: 'curated' })
+  });
+  const match = await response.json();
+  assert.equal(response.status, 201);
+  assert.match(match.matchId, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
+  return match;
 }
 
 test('buildJudgePrompt is neutral and does not anchor ratings', () => {
@@ -163,7 +207,7 @@ test('no-key opponent refusal returns 503 and leaves the round unscored', async 
 
   const app = express();
   app.use(express.json());
-  app.use('/api/battles', require('../server/routes/battles'));
+  app.use('/api/battles', loadMockedBattles({ mockAi: false }));
   const server = http.createServer(app);
 
   await new Promise(resolve => server.listen(0, resolve));
@@ -171,13 +215,7 @@ test('no-key opponent refusal returns 503 and leaves the round unscored', async 
   const baseUrl = `http://127.0.0.1:${address.port}`;
 
   try {
-    const createResponse = await fetch(`${baseUrl}/api/battles`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ mode: 'casual', source: 'curated' })
-    });
-    const match = await createResponse.json();
-    assert.equal(createResponse.status, 201);
+    const match = await createApprovedMatch(baseUrl);
 
     const submitResponse = await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`, {
       method: 'POST',
@@ -204,12 +242,7 @@ test('A/B mapping maps judge scores back to the player correctly', async () => {
   for (const [randomValue, expectedWinner] of [[0, 'player'], [0.99, 'ai']]) {
     const { baseUrl, cleanup } = await createMockBattle({ randomValue });
     try {
-      const matchResponse = await fetch(`${baseUrl}/api/battles`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ mode: 'casual', source: 'curated' })
-      });
-      const match = await matchResponse.json();
+      const match = await createApprovedMatch(baseUrl);
       const resultResponse = await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -227,11 +260,7 @@ test('A/B mapping maps judge scores back to the player correctly', async () => {
 test('judge stub refusal returns 503 without a scored round', async () => {
   const { baseUrl, cleanup } = await createMockBattle({ randomValue: 0.2, judgeStub: true });
   try {
-    const match = await fetch(`${baseUrl}/api/battles`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ mode: 'casual', source: 'curated' })
-    }).then(response => response.json());
+    const match = await createApprovedMatch(baseUrl);
     const response = await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

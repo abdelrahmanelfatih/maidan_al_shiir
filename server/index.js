@@ -6,6 +6,17 @@ const path = require('path');
 const app = express();
 app.use(express.json());
 
+// The generator's data comes from the active backend, never from a static copy.
+app.get('/verses.js', async (req, res, next) => {
+  try {
+    const verses = await require('./routes/poetry').loadPublicVerses();
+    res.set('Cache-Control', 'no-store').type('application/javascript')
+      .send(`const VERSES = ${JSON.stringify(verses)};\n`);
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Serve only the approved frontend assets.
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
