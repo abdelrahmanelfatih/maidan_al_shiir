@@ -1,10 +1,10 @@
 const RUBRIC_WEIGHTS = Object.freeze({
-  meter: 25,
-  rhyme: 15,
-  poeticQuality: 20,
-  relevance: 15,
-  originality: 15,
-  wit: 10
+  languageExpression: 20,
+  imageryOriginality: 20,
+  coherenceMeaning: 20,
+  rhythmMetre: 20,
+  rhymeStructure: 10,
+  emotionalImpact: 10
 });
 
 const RUBRIC_VERSION = '1.0';

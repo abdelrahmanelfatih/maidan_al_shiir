@@ -56,4 +56,63 @@ async function getAllMatches() {
   return rows.map(r => r.data);
 }
 
-module.exports = { saveMatch, saveRound, getMatch, getRound, getRoundsForMatch, getAllMatches };
+async function claimRoundEvaluation(matchId, roundNumber, claimToken) {
+  const { rows } = await getPool().query(
+    `UPDATE battle_rounds
+     SET status='evaluating',
+         data=(data || jsonb_build_object('status','evaluating','evaluationClaimToken',$3::text))
+     WHERE match_id=$1
+       AND round_number=$2
+       AND status='awaiting_player'
+     RETURNING data`,
+    [matchId, roundNumber, claimToken]);
+  return rows[0]?.data ?? null;
+}
+
+async function releaseRoundEvaluation(matchId, roundNumber, claimToken) {
+  const { rows } = await getPool().query(
+    `UPDATE battle_rounds
+     SET status='awaiting_player',
+         data=(data - 'evaluationClaimToken') || '{"status":"awaiting_player"}'::jsonb
+     WHERE match_id=$1
+       AND round_number=$2
+       AND status='evaluating'
+       AND data->>'evaluationClaimToken'=$3
+     RETURNING data`,
+    [matchId, roundNumber, claimToken]);
+  return rows[0]?.data ?? null;
+}
+
+async function saveRoundResult(matchId, roundNumber, claimToken, round) {
+  const completed = { ...round, status: 'completed' };
+  delete completed.evaluationClaimToken;
+  const { rows } = await getPool().query(
+    `UPDATE battle_rounds
+     SET status='completed',
+         player_score=$5,
+         ai_score=$6,
+         round_winner=$7,
+         completed_at=$8,
+         data=$4::jsonb
+     WHERE match_id=$1
+       AND round_number=$2
+       AND status='evaluating'
+       AND data->>'evaluationClaimToken'=$3
+     RETURNING data`,
+    [matchId, roundNumber, claimToken,
+      JSON.stringify(completed), num(completed.playerScore), num(completed.aiScore),
+      completed.roundWinner ?? null, completed.completedAt ?? null]);
+  return rows[0]?.data ?? null;
+}
+
+module.exports = {
+  saveMatch,
+  saveRound,
+  getMatch,
+  getRound,
+  getRoundsForMatch,
+  getAllMatches,
+  claimRoundEvaluation,
+  releaseRoundEvaluation,
+  saveRoundResult
+};

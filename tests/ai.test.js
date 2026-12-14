@@ -10,7 +10,10 @@ const express = require('express');
 const {
   buildJudgePrompt,
   validateJudgeResponse,
-  getModelCandidates: getJudgeModels
+  validateEvidenceForContestants,
+  judgeVerses,
+  getModelCandidates: getJudgeModels,
+  runWithTimeout
 } = require('../server/lib/ai-judge');
 const { getModelCandidates: getOpponentModels } = require('../server/lib/ai-opponent');
 
@@ -35,32 +38,28 @@ function isApprovedBattleChallenge(verse) {
 }
 
 function validJudgeResponse() {
-  const category = { rating: 0.6, status: 'scored', confidence: 'medium', reason: 'سبب' };
+  const scores = {
+    languageExpression: 0.6,
+    imageryOriginality: 0.6,
+    coherenceMeaning: 0.6,
+    rhythmMetre: 0.6,
+    rhymeStructure: 0.6,
+    emotionalImpact: 0.6
+  };
   return {
     verses: [
-      {
-        contestant: 'A',
-        categories: {
-          poeticQuality: category,
-          relevance: category,
-          originality: category,
-          wit: category
-        }
-      },
-      {
-        contestant: 'B',
-        categories: {
-          poeticQuality: category,
-          relevance: category,
-          originality: category,
-          wit: category
-        }
-      }
+      { contestant: 'A', scores, metreConfidence: 'medium' },
+      { contestant: 'B', scores, metreConfidence: 'medium' }
+    ],
+    explanation: 'يتقارب البيتان في المعنى والصياغة مع اختلاف محدود في الصورة.',
+    evidence: [
+      { contestant: 'A', text: 'بيت ألف' },
+      { contestant: 'B', text: 'رد الخصم' }
     ]
   };
 }
 
-function loadMockedBattles({ judgeStub = false, mockAi = true }) {
+function loadMockedBattles({ judgeStub = false, mockAi = true, draw = false, deepStub = false, judgeCallCounter = null } = {}) {
   const battlesPath = require.resolve('../server/routes/battles');
   const storePath = require.resolve('../server/lib/store');
   const opponentPath = require.resolve('../server/lib/ai-opponent');
@@ -94,9 +93,25 @@ function loadMockedBattles({ judgeStub = false, mockAi = true }) {
     }
     if (mockAi && parent?.filename === battlesPath && request === '../lib/ai-judge') {
       return {
+        deepAnalyzeVerses: async () => deepStub
+          ? { isStub: true, analysis: null }
+          : {
+              isStub: false,
+              analysis: {
+                verses: [
+                  { contestant: 'A', languageExpression: 'تعبير واضح', imageryOriginality: 'صورة محتملة', coherenceInterpretation: 'معنى متماسك', rhythmMetre: 'الوزن غير مؤكد', rhymeStructure: 'بناء متوازن', emotionalImpact: 'أثر فني متوسط', strengths: ['وضوح العبارة'], weaknesses: ['تكرار الصياغة'] },
+                  { contestant: 'B', languageExpression: 'تعبير قوي', imageryOriginality: 'صورة لافتة', coherenceInterpretation: 'معنى متماسك', rhythmMetre: 'الوزن غير مؤكد', rhymeStructure: 'بناء متوازن', emotionalImpact: 'أثر فني جيد', strengths: ['الصورة البلاغية'], weaknesses: ['التفسير المباشر'] }
+                ]
+              }
+            },
         judgeVerses: async (contract, sourceVerse, contestantA, contestantB) => {
+          if (judgeCallCounter) judgeCallCounter.count++;
+          if (judgeCallCounter?.failFirst && judgeCallCounter.count === 1) {
+            return { isStub: true };
+          }
           if (judgeStub) return { isStub: true };
-          const category = rating => ({ rating, status: 'scored', confidence: 'medium', reason: 'test' });
+          const rating = draw ? 0.6 : undefined;
+          const category = value => ({ rating: value, status: 'scored', confidence: 'medium', reason: 'test' });
           const categories = rating => ({
             meter: { rating: 0, status: 'not_scored', confidence: 'low' },
             rhyme: { rating: 0, status: 'not_scored', confidence: 'low' },
@@ -108,9 +123,15 @@ function loadMockedBattles({ judgeStub = false, mockAi = true }) {
           return {
             isStub: false,
             verses: [
-              { contestant: 'A', categories: categories(1) },
-              { contestant: 'B', categories: categories(0) }
-            ]
+              { contestant: 'A', categories: categories(rating ?? 1) },
+              { contestant: 'B', categories: categories(rating ?? 0) }
+            ],
+            explanation: 'اختلاف واضح في قوة الصورة والمعنى والاستقامة الأدبية بين البيتين.',
+            evidence: [
+              { contestant: 'A', text: 'بيت ألف' },
+              { contestant: 'B', text: 'بيت باء' }
+            ],
+            telemetry: { success: true, model: 'mock-model', aiRequestDurationMs: 10, parseValidationDurationMs: 1, totalDurationMs: 11 }
           };
         }
       };
@@ -123,13 +144,13 @@ function loadMockedBattles({ judgeStub = false, mockAi = true }) {
   return router;
 }
 
-async function createMockBattle({ randomValue, judgeStub = false }) {
+async function createMockBattle({ randomValue, judgeStub = false, draw = false, deepStub = false, judgeCallCounter = null }) {
   const storePath = path.join(os.tmpdir(), `maidan-ai-mock-${process.pid}-${randomValue}.json`);
   process.env.STORE_PATH = storePath;
   process.env.GEMINI_API_KEY = 'mock-key';
   const originalRandom = Math.random;
   Math.random = () => randomValue;
-  const router = loadMockedBattles({ judgeStub });
+  const router = loadMockedBattles({ judgeStub, draw, deepStub, judgeCallCounter });
   const app = express();
   app.use(express.json());
   app.use('/api/battles', router);
@@ -175,7 +196,7 @@ test('buildJudgePrompt is neutral and does not anchor ratings', () => {
     { text: 'بيت باء' },
     { text: 'بيت ألف' }
   );
-  const normalizeVerses = value => value.replace(/بيت المتسابق [AB]:\n"[^"]*"/g, 'CONTESTANT_VERSE');
+  const normalizeVerses = value => value.replace(/[AB]: "[^"]*"/g, 'CONTESTANT_VERSE');
   assert.equal(normalizeVerses(prompt), normalizeVerses(swapped));
 });
 
@@ -183,12 +204,48 @@ test('validateJudgeResponse rejects malformed or duplicate contestant results', 
   assert.equal(validateJudgeResponse(validJudgeResponse()).success, true);
 
   const malformed = validJudgeResponse();
-  delete malformed.verses[0].categories.wit;
+  delete malformed.verses[0].scores.emotionalImpact;
   assert.equal(validateJudgeResponse(malformed).success, false);
 
   const duplicate = validJudgeResponse();
   duplicate.verses[1].contestant = 'A';
   assert.equal(validateJudgeResponse(duplicate).success, false);
+});
+
+test('validateJudgeResponse rejects unexpected score values', () => {
+  const response = validJudgeResponse();
+  response.verses[0].scores.languageExpression = 1.5;
+  assert.equal(validateJudgeResponse(response).success, false);
+
+  const missingEvidence = validJudgeResponse();
+  missingEvidence.evidence = [];
+  assert.equal(validateJudgeResponse(missingEvidence).success, false);
+});
+
+test('valid Arabic evidence is accepted and mismatched evidence is rejected', () => {
+  const contestantA = { text: 'يا قلبُ صبرًا فالطريقُ طويلُ' };
+  const contestantB = { text: 'والنورُ يأتي بعد ليلٍ يزولُ' };
+  const valid = {
+    verses: [
+      { contestant: 'A', scores: { languageExpression: 0.6, imageryOriginality: 0.6, coherenceMeaning: 0.6, rhythmMetre: 0.6, rhymeStructure: 0.6, emotionalImpact: 0.6 } },
+      { contestant: 'B', scores: { languageExpression: 0.6, imageryOriginality: 0.6, coherenceMeaning: 0.6, rhythmMetre: 0.6, rhymeStructure: 0.6, emotionalImpact: 0.6 } }
+    ],
+    explanation: 'يتقارب البيتان في المعنى والصياغة مع اختلاف محدود في الصورة.',
+    evidence: [
+      { contestant: 'A', text: 'قلب صبرا فالطريق' },
+      { contestant: 'B', text: 'النور يأتي بعد ليل' }
+    ]
+  };
+  assert.equal(validateEvidenceForContestants(valid, contestantA, contestantB).success, true);
+
+  const fabricated = structuredClone(valid);
+  fabricated.evidence[0].text = 'عبارة لم تظهر في البيت';
+  assert.equal(validateEvidenceForContestants(fabricated, contestantA, contestantB).success, false);
+
+  const wrongContestant = structuredClone(valid);
+  wrongContestant.evidence[1].text = 'قلبُ صبرًا';
+  wrongContestant.evidence[1].contestant = 'B';
+  assert.equal(validateEvidenceForContestants(wrongContestant, contestantA, contestantB).success, false);
 });
 
 test('GEMINI_MODELS configures both AI model candidate lists', () => {
@@ -198,6 +255,68 @@ test('GEMINI_MODELS configures both AI model candidate lists', () => {
   assert.deepEqual(getOpponentModels(), ['model-a', 'model-b']);
   if (previous === undefined) delete process.env.GEMINI_MODELS;
   else process.env.GEMINI_MODELS = previous;
+});
+
+test('AI timeout is bounded and rejects with a safe timeout error', async () => {
+  await assert.rejects(
+    runWithTimeout(new Promise(resolve => setTimeout(resolve, 50)), 5, 'AI judge timeout'),
+    /AI judge timeout/
+  );
+});
+
+test('Quick Judge makes exactly one Gemini call with no fallback on success', async () => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  const previousModels = process.env.GEMINI_MODELS;
+  process.env.GEMINI_API_KEY = 'mock-key';
+  process.env.GEMINI_MODELS = 'model-a, model-b';
+  let calls = 0;
+  const response = {
+    verses: [
+      { contestant: 'A', scores: { languageExpression: 0.6, imageryOriginality: 0.6, coherenceMeaning: 0.6, rhythmMetre: 0.6, rhymeStructure: 0.6, emotionalImpact: 0.6 } },
+      { contestant: 'B', scores: { languageExpression: 0.5, imageryOriginality: 0.5, coherenceMeaning: 0.5, rhythmMetre: 0.5, rhymeStructure: 0.5, emotionalImpact: 0.5 } }
+    ],
+    explanation: 'يتقارب البيتان في المعنى والصياغة مع اختلاف محدود في الصورة.',
+    evidence: [
+      { contestant: 'A', text: 'بيت ألف' },
+      { contestant: 'B', text: 'بيت باء' }
+    ]
+  };
+  const genAI = {
+    getGenerativeModel: ({ model }) => ({
+      generateContent: async () => {
+        calls++;
+        assert.equal(model, 'model-a');
+        return { response: { text: () => JSON.stringify(response) } };
+      }
+    })
+  };
+  const result = await judgeVerses({}, {}, { text: 'بيت ألف' }, { text: 'بيت باء' }, {}, { genAI });
+  assert.equal(calls, 1);
+  assert.equal(result.isStub, false);
+  if (previousKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = previousKey;
+  if (previousModels === undefined) delete process.env.GEMINI_MODELS; else process.env.GEMINI_MODELS = previousModels;
+});
+
+test('Quick Judge makes exactly one Gemini call on failure and never tries fallback', async () => {
+  const previousKey = process.env.GEMINI_API_KEY;
+  const previousModels = process.env.GEMINI_MODELS;
+  process.env.GEMINI_API_KEY = 'mock-key';
+  process.env.GEMINI_MODELS = 'model-a, model-b';
+  let calls = 0;
+  const genAI = {
+    getGenerativeModel: () => ({
+      generateContent: async () => {
+        calls++;
+        throw new Error('mock service failure');
+      }
+    })
+  };
+  const result = await judgeVerses({}, {}, { text: 'بيت ألف' }, { text: 'بيت باء' }, {}, { genAI });
+  assert.equal(calls, 1);
+  assert.equal(result.isStub, true);
+  assert.equal(result.telemetry.success, false);
+  if (previousKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = previousKey;
+  if (previousModels === undefined) delete process.env.GEMINI_MODELS; else process.env.GEMINI_MODELS = previousModels;
 });
 
 test('no-key opponent refusal returns 503 and leaves the round unscored', async () => {
@@ -272,6 +391,113 @@ test('judge stub refusal returns 503 without a scored round', async () => {
     const details = await fetch(`${baseUrl}/api/battles/${match.matchId}`).then(result => result.json());
     assert.equal(details.rounds[0].status, 'awaiting_player');
     assert.equal(Object.hasOwn(details.rounds[0], 'playerScore'), false);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('quick judge returns a server-controlled draw for comparable scores', async () => {
+  const { baseUrl, cleanup } = await createMockBattle({ randomValue: 0.2, draw: true });
+  try {
+    const match = await createApprovedMatch(baseUrl);
+    const response = await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sadr: 'قلبي الساكنُ', ajuz: 'والروحُ في ليلٍ' })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.roundWinner, 'draw');
+    assert.equal(typeof body.explanation, 'string');
+    assert.ok(Array.isArray(body.evidence));
+  } finally {
+    await cleanup();
+  }
+});
+
+test('deep analysis is separate and does not change the official round result', async () => {
+  const { baseUrl, cleanup } = await createMockBattle({ randomValue: 0.2 });
+  try {
+    const match = await createApprovedMatch(baseUrl);
+    const submit = await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sadr: 'قلبي الساكنُ', ajuz: 'والروحُ في ليلٍ' })
+    });
+    const result = await submit.json();
+    assert.equal(submit.status, 200);
+    const officialWinner = result.roundWinner;
+
+    const deep = await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/deep-analysis`, {
+      method: 'POST'
+    });
+    const deepBody = await deep.json();
+    assert.equal(deep.status, 200);
+    assert.equal(deepBody.officialRoundWinner, officialWinner);
+    assert.equal(deepBody.analysis.verses.length, 2);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('deep analysis service failure is retryable and does not persist a result', async () => {
+  const { baseUrl, cleanup } = await createMockBattle({ randomValue: 0.2, deepStub: true });
+  try {
+    const match = await createApprovedMatch(baseUrl);
+    await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sadr: 'قلبي الساكنُ', ajuz: 'والروحُ في ليلٍ' })
+    });
+    const deep = await fetch(`${baseUrl}/api/battles/${match.matchId}/rounds/1/deep-analysis`, {
+      method: 'POST'
+    });
+    const body = await deep.json();
+    assert.equal(deep.status, 503);
+    assert.equal(body.error.code, 'AI_UNAVAILABLE');
+    assert.equal(body.error.retryable, true);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('two concurrent evaluation attempts produce one claim and one AI evaluation', async () => {
+  const judgeCallCounter = { count: 0 };
+  const { baseUrl, cleanup } = await createMockBattle({ randomValue: 0.2, judgeCallCounter });
+  try {
+    const match = await createApprovedMatch(baseUrl);
+    const endpoint = `${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`;
+    const body = JSON.stringify({ sadr: 'قلبي الساكنُ', ajuz: 'والروحُ في ليلٍ' });
+    const [first, second] = await Promise.all([
+      fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body }),
+      fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body })
+    ]);
+    assert.equal(first.status === 200 || second.status === 200, true);
+    assert.equal(first.status === 409 || second.status === 409, true);
+    assert.equal(judgeCallCounter.count, 1);
+  } finally {
+    await cleanup();
+  }
+});
+
+test('failed evaluation can be retried and successful evaluation cannot be duplicated', async () => {
+  const judgeCallCounter = { count: 0, failFirst: true };
+  const { baseUrl, cleanup } = await createMockBattle({ randomValue: 0.2, judgeCallCounter });
+  try {
+    const match = await createApprovedMatch(baseUrl);
+    const endpoint = `${baseUrl}/api/battles/${match.matchId}/rounds/1/player-verse`;
+    const body = JSON.stringify({ sadr: 'قلبي الساكنُ', ajuz: 'والروحُ في ليلٍ' });
+    const first = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+    assert.equal(first.status, 503);
+
+    const retry = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+    const retryBody = await retry.json();
+    assert.equal(retry.status, 200, JSON.stringify(retryBody));
+    assert.equal(judgeCallCounter.count, 2);
+
+    const duplicate = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+    assert.equal(duplicate.status, 400);
+    assert.equal(judgeCallCounter.count, 2);
   } finally {
     await cleanup();
   }

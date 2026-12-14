@@ -15,12 +15,12 @@ let matchState = {
 };
 
 const CATEGORY_NAMES = {
-  meter: 'الوزن العروضي',
-  rhyme: 'القافية والروي',
-  poeticQuality: 'جمال الشعر والبيان',
-  relevance: 'الرد والمعنى',
-  originality: 'الأصالة وعدم الابتذال',
-  wit: 'الحيلة الشعرية والذكاء'
+  languageExpression: 'اللغة والتعبير',
+  imageryOriginality: 'الصور والأصالة',
+  coherenceMeaning: 'التماسك والمعنى',
+  rhythmMetre: 'الوزن والإيقاع',
+  rhymeStructure: 'القافية والبناء',
+  emotionalImpact: 'الأثر الفني والعاطفي'
 };
 
 const ROUND_TITLES = {
@@ -135,6 +135,7 @@ function renderRoundScreen() {
   document.getElementById('char-counter').textContent = '0 / 500 حرفًا';
   document.getElementById('validation-msg').textContent = '';
   document.getElementById('ai-unavailable-notice').hidden = true;
+  document.getElementById('btn-retry-verse').hidden = true;
 
   switchScreen('round');
 }
@@ -162,6 +163,7 @@ ajuzInput.addEventListener('input', updateCounter);
 
 // ── 4. Submit Verse ──────────────────────────────────────────────────
 const verseForm = document.getElementById('verse-submit-form');
+document.getElementById('btn-retry-verse').addEventListener('click', () => verseForm.requestSubmit());
 verseForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const sadr = sadrInput.value.trim();
@@ -178,6 +180,7 @@ verseForm.addEventListener('submit', async (e) => {
     return;
   }
 
+  document.getElementById('btn-retry-verse').hidden = true;
   showLoading('الخصم ينظم الرد...');
 
   setTimeout(() => {
@@ -216,7 +219,9 @@ verseForm.addEventListener('submit', async (e) => {
     matchState.roundsHistory.push(data);
     renderVerdictScreen(data);
   } catch (err) {
-    alert(err.message);
+    valMsgEl.textContent = err.message;
+    document.getElementById('ai-unavailable-notice').hidden = false;
+    document.getElementById('btn-retry-verse').hidden = false;
     switchScreen('round');
   }
 });
@@ -242,6 +247,17 @@ function renderVerdictScreen(roundData) {
     banner.style.color = '#0e5a5a';
     desc.textContent = 'تقاربت درجات البيتين في الميزان الشعري.';
   }
+
+  document.getElementById('judge-explanation').textContent = roundData.explanation || '';
+  const evidenceList = document.getElementById('judge-evidence');
+  evidenceList.innerHTML = '';
+  (roundData.evidence || []).forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = typeof item === 'string'
+      ? item
+      : `${item.contestant ? `بيت ${item.contestant}: ` : ''}${item.text || ''}`;
+    evidenceList.appendChild(li);
+  });
 
   // Player Details
   document.getElementById('player-round-score').textContent = `${roundData.player.score} / 100`;
@@ -289,6 +305,8 @@ function renderVerdictScreen(roundData) {
     };
   }
 
+  document.getElementById('deep-analysis-card').hidden = true;
+  document.getElementById('deep-analysis-content').innerHTML = '';
   switchScreen('verdict');
 }
 
@@ -331,6 +349,56 @@ function renderFinalScreen(matchResult) {
 
   switchScreen('final');
 }
+
+document.getElementById('btn-deep-analysis').addEventListener('click', async () => {
+  const button = document.getElementById('btn-deep-analysis');
+  const card = document.getElementById('deep-analysis-card');
+  const content = document.getElementById('deep-analysis-content');
+  button.disabled = true;
+  button.textContent = 'جاري التحليل التفصيلي...';
+  card.hidden = false;
+  content.textContent = 'يرجى الانتظار...';
+
+  try {
+    const roundNumber = matchState.currentRound;
+    const response = await fetch(`/api/battles/${matchState.matchId}/rounds/${roundNumber}/deep-analysis`, {
+      method: 'POST'
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || 'تعذر تقديم التحليل التفصيلي');
+
+    content.innerHTML = '';
+    (data.analysis?.verses || []).forEach(verse => {
+      const section = document.createElement('section');
+      section.className = 'deep-analysis-verse';
+      section.innerHTML = `<h4>${verse.contestant === 'A' ? 'البيت A' : 'البيت B'}</h4>`;
+      const labels = {
+        languageExpression: 'اللغة والتعبير',
+        imageryOriginality: 'الصور والأصالة',
+        coherenceInterpretation: 'التماسك والتفسير',
+        rhythmMetre: 'الوزن والإيقاع',
+        rhymeStructure: 'القافية والبناء',
+        emotionalImpact: 'الأثر الفني والعاطفي'
+      };
+      Object.entries(labels).forEach(([key, label]) => {
+        const p = document.createElement('p');
+        p.textContent = `${label}: ${String(verse[key] || '')}`;
+        section.appendChild(p);
+      });
+      for (const [title, key] of [['نقاط القوة', 'strengths'], ['نقاط التحسين', 'weaknesses']]) {
+        const p = document.createElement('p');
+        p.textContent = `${title}: ${(verse[key] || []).join(' — ')}`;
+        section.appendChild(p);
+      }
+      content.appendChild(section);
+    });
+  } catch (err) {
+    content.textContent = err.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'إعادة التحليل التفصيلي';
+  }
+});
 
 // ── 7. Restart and Abandon ───────────────────────────────────────────
 document.getElementById('btn-restart').addEventListener('click', () => {

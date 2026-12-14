@@ -239,6 +239,33 @@ select {
   border-color: #932222;
 }
 
+.judge-explanation {
+  margin: 0.8rem 0 0.4rem;
+  line-height: 1.8;
+  color: #2b3942;
+}
+
+.judge-evidence {
+  margin: 0.4rem 0 0;
+  padding-right: 1.2rem;
+  color: var(--muted);
+}
+
+.deep-analysis-card {
+  margin-top: 1rem;
+}
+
+.deep-analysis-verse {
+  border-top: 1px solid #d2dbe0;
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.deep-analysis-verse h4 {
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
 /* Round & Header Badges */
 .round-header {
   display: flex;

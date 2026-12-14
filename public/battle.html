@@ -145,6 +145,7 @@
 
             <div class="action-row">
               <button type="submit" id="btn-submit-verse" class="btn btn-primary">إرسال البيت للمحكّم</button>
+              <button type="button" id="btn-retry-verse" class="btn btn-secondary" hidden>إعادة المحاولة</button>
             </div>
           </form>
         </div>
@@ -159,6 +160,8 @@
         <div class="card verdict-summary-card">
           <div class="verdict-banner" id="verdict-banner">فوز المتسابق!</div>
           <p class="verdict-desc" id="verdict-desc"></p>
+          <p class="judge-explanation" id="judge-explanation"></p>
+          <ul class="judge-evidence" id="judge-evidence"></ul>
         </div>
 
         <!-- Versus Verses Comparison -->
@@ -213,7 +216,12 @@
         </div>
 
         <div class="action-row center-actions">
+          <button type="button" id="btn-deep-analysis" class="btn btn-secondary">تحليل تفصيلي اختياري</button>
           <button type="button" id="btn-next-round" class="btn btn-primary btn-large">الانتقال إلى الجولة التالية</button>
+        </div>
+        <div class="card deep-analysis-card" id="deep-analysis-card" hidden>
+          <h3>التحليل التفصيلي</h3>
+          <div id="deep-analysis-content"></div>
         </div>
       </section>
 

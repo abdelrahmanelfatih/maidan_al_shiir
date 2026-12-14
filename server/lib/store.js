@@ -119,11 +119,55 @@ async function getAllMatches() {
   return Array.from(matchMap.values()).map(m => ({ ...m }));
 }
 
+async function claimRoundEvaluation(matchId, roundNumber, claimToken) {
+  const round = Array.from(roundMap.values()).find(r =>
+    r.matchId === matchId && r.roundNumber === roundNumber);
+  if (!round || round.status !== 'awaiting_player') return null;
+  const claimed = {
+    ...round,
+    status: 'evaluating',
+    evaluationClaimToken: claimToken
+  };
+  roundMap.set(claimed.id, claimed);
+  await persistToDisk();
+  return { ...claimed };
+}
+
+async function releaseRoundEvaluation(matchId, roundNumber, claimToken) {
+  const round = Array.from(roundMap.values()).find(r =>
+    r.matchId === matchId && r.roundNumber === roundNumber);
+  if (!round || round.status !== 'evaluating' || round.evaluationClaimToken !== claimToken) return null;
+  const released = { ...round };
+  released.status = 'awaiting_player';
+  delete released.evaluationClaimToken;
+  roundMap.set(released.id, released);
+  await persistToDisk();
+  return { ...released };
+}
+
+async function saveRoundResult(matchId, roundNumber, claimToken, round) {
+  const current = Array.from(roundMap.values()).find(r =>
+    r.matchId === matchId && r.roundNumber === roundNumber);
+  if (!current
+    || current.status !== 'evaluating'
+    || current.evaluationClaimToken !== claimToken) {
+    return null;
+  }
+  const completed = { ...round, status: 'completed' };
+  delete completed.evaluationClaimToken;
+  roundMap.set(completed.id, completed);
+  await persistToDisk();
+  return { ...completed };
+}
+
 module.exports = {
   saveMatch,
   getMatch,
   saveRound,
   getRound,
   getRoundsForMatch,
-  getAllMatches
+  getAllMatches,
+  claimRoundEvaluation,
+  releaseRoundEvaluation,
+  saveRoundResult
 };

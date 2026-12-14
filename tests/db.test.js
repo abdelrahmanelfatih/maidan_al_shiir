@@ -171,7 +171,68 @@ test("PostgreSQL integration", {
       assert.deepEqual(await migrate(), []);
     });
 
+    await t.test("battle round evaluation claims are atomic and results are CAS-persisted", async () => {
+      await q("DELETE FROM battle_rounds WHERE id='m4-test-atomic-round'");
+      await q("DELETE FROM matches WHERE id='m4-test-atomic-claim'");
+      try {
+        await battles.saveMatch({
+          id: "m4-test-atomic-claim",
+          mode: "casual",
+          status: "in_progress",
+          currentRound: 1,
+          createdAt: new Date().toISOString()
+        });
+        await battles.saveRound({
+          id: "m4-test-atomic-round",
+          matchId: "m4-test-atomic-claim",
+          roundNumber: 1,
+          status: "awaiting_player",
+          createdAt: new Date().toISOString()
+        });
+
+        const concurrentClaims = await Promise.all([
+          battles.claimRoundEvaluation("m4-test-atomic-claim", 1, "claim-one"),
+          battles.claimRoundEvaluation("m4-test-atomic-claim", 1, "claim-two")
+        ]);
+        assert.equal(concurrentClaims.filter(Boolean).length, 1,
+          "Only one concurrent request may claim the round");
+        const winningToken = concurrentClaims[0] ? "claim-one" : "claim-two";
+
+        assert.ok(await battles.releaseRoundEvaluation(
+          "m4-test-atomic-claim", 1, winningToken));
+        const retryClaim = await battles.claimRoundEvaluation(
+          "m4-test-atomic-claim", 1, "claim-two");
+        assert.ok(retryClaim);
+
+        const completed = {
+          ...retryClaim,
+          playerScore: 75,
+          aiScore: 60,
+          roundWinner: "player",
+          completedAt: new Date().toISOString(),
+          quickJudge: { explanation: "اختبار آمن", evidence: [] }
+        };
+        assert.ok(await battles.saveRoundResult(
+          "m4-test-atomic-claim", 1, "claim-two", completed));
+        assert.equal((await battles.saveRoundResult(
+          "m4-test-atomic-claim", 1, "claim-one", completed)), null);
+
+        const stored = await battles.getRound("m4-test-atomic-round");
+        assert.equal(stored.status, "completed");
+        assert.equal(stored.playerScore, 75);
+        assert.equal(stored.aiScore, 60);
+        assert.equal(stored.roundWinner, "player");
+        assert.equal(stored.evaluationClaimToken, undefined);
+        assert.equal(stored.quickJudge.explanation, "اختبار آمن");
+      } finally {
+        await q("DELETE FROM battle_rounds WHERE id='m4-test-atomic-round'");
+        await q("DELETE FROM matches WHERE id='m4-test-atomic-claim'");
+      }
+    });
+
     await t.test("imports actual sources exactly and is repeatable", async () => {
+      await q("DELETE FROM battle_rounds WHERE id LIKE 'm4-test-%'");
+      await q("DELETE FROM matches WHERE id LIKE 'm4-test-%'");
       const first = await runImport();
       assert.deepEqual(first, {
         curatedPoems: 39,
@@ -260,27 +321,38 @@ test("PostgreSQL integration", {
     });
 
     await t.test("publication and battle eligibility require separate metadata", async () => {
-      await q("UPDATE poems SET visibility='public' WHERE legacy_source='curated' AND legacy_id=1");
-      assert.equal((await poetry.listPublicVerses()).length, 0,
-        "Visibility without published status must remain hidden");
-      await q(`UPDATE poems SET publication_status='published', copyright_status='public_domain'
-        WHERE legacy_source='curated' AND legacy_id=1`);
-      const publicVerses = await poetry.listPublicVerses();
-      assert.equal(publicVerses.length, 1);
-      assert.equal(String(publicVerses[0].id), "1");
-      assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 0,
-        "Publication must not grant battle eligibility");
-      await q(`UPDATE poems SET battle_eligible=true, battle_categories=ARRAY['mixed']::text[]
-        WHERE legacy_source='curated' AND legacy_id=1`);
-      assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 1);
-      assert.equal((await poetry.listBattleVerses("mixed", "ranked")).length, 0);
-      assert.equal((await poetry.listBattleVerses("community", "casual")).length, 0);
-      await assert.rejects(q(
-        "UPDATE poems SET battle_categories = ARRAY['community']::text[] WHERE legacy_source='personal' AND legacy_id=1"),
-      /community_requires_consent/);
-      await assert.rejects(q(
-        "UPDATE poems SET battle_eligible=true WHERE legacy_source='personal' AND legacy_id=1"),
-      /battle_requires_public|submitted_poem_battle_requires_review/);
+      try {
+        await q("UPDATE poems SET visibility='public' WHERE legacy_source='curated' AND legacy_id=1");
+        assert.equal((await poetry.listPublicVerses()).length, 0,
+          "Visibility without published status must remain hidden");
+        await q(`UPDATE poems SET publication_status='published', copyright_status='public_domain'
+          WHERE legacy_source='curated' AND legacy_id=1`);
+        const publicVerses = await poetry.listPublicVerses();
+        assert.equal(publicVerses.length, 1);
+        assert.equal(String(publicVerses[0].id), "1");
+        assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 0,
+          "Publication must not grant battle eligibility");
+        await q(`UPDATE poems SET battle_eligible=true, battle_categories=ARRAY['mixed']::text[]
+          WHERE legacy_source='curated' AND legacy_id=1`);
+        assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 1);
+        assert.equal((await poetry.listBattleVerses("mixed", "ranked")).length, 0);
+        assert.equal((await poetry.listBattleVerses("community", "casual")).length, 0);
+        await assert.rejects(q(
+          "UPDATE poems SET battle_categories = ARRAY['community']::text[] WHERE legacy_source='personal' AND legacy_id=1"),
+        /community_requires_consent/);
+        await assert.rejects(q(
+          "UPDATE poems SET battle_eligible=true WHERE legacy_source='personal' AND legacy_id=1"),
+        /battle_requires_public|submitted_poem_battle_requires_review/);
+      } finally {
+        await q(`UPDATE poems
+          SET visibility='private',
+              publication_status='draft',
+              copyright_status='unknown',
+              battle_eligible=false,
+              battle_categories=ARRAY[]::text[],
+              ranked_battle_eligible=false
+          WHERE legacy_source='curated' AND legacy_id=1`);
+      }
     });
 
     await t.test("private match snapshots are hidden from retrieval and rejected by actions", async () => {
@@ -322,17 +394,33 @@ test("PostgreSQL integration", {
         assert.equal((await abandonment.text()).includes(privateText), false);
       } finally {
         await new Promise(resolve => server.close(resolve));
+        await q("DELETE FROM battle_rounds WHERE match_id=$1", [matchId]);
+        await q("DELETE FROM matches WHERE id=$1", [matchId]);
       }
     });
 
     await t.test("publishing a personal draft does not grant battle eligibility", async () => {
       const [poem] = await q(
         "SELECT id, submitted_by_user_id AS owner FROM poems WHERE legacy_source='personal' AND legacy_id=1");
+      assert.ok(poem?.id, "Personal poem fixture must exist");
       const { publishPoem } = require("../server/repositories/poetryRepository");
-      await assert.rejects(publishPoem(poem.id, null), /not owned/);
-      await publishPoem(poem.id, poem.owner);
-      assert.equal((await poetry.listPublicVerses()).length, 1 + personal.poems[0].stanzas.length);
-      assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 1);
+      try {
+        await assert.rejects(publishPoem(poem.id, null), /not owned/);
+        await publishPoem(poem.id, poem.owner);
+        assert.equal((await poetry.listPublicVerses()).length, personal.poems[0].stanzas.length);
+        assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 0,
+          "Publishing must not grant battle eligibility");
+      } finally {
+        await q(`UPDATE poems
+          SET visibility='private',
+              publication_status='draft',
+              copyright_status='unknown',
+              battle_eligible=false,
+              battle_categories=ARRAY[]::text[],
+              ranked_battle_eligible=false,
+              published_at=NULL
+          WHERE id=$1`, [poem.id]);
+      }
     });
   } finally {
     try {
