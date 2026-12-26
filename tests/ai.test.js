@@ -7,6 +7,8 @@ const path = require('path');
 const Module = require('module');
 const express = require('express');
 
+process.env.DATA_BACKEND = 'file';
+
 const {
   buildJudgePrompt,
   validateJudgeResponse,

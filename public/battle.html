@@ -3,26 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ميدان الشعر — نزال شعري تفاعلي</title>
+  <title>ميدان الشعر — ميدان المساجلة (Maydan)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="battle.css">
 </head>
 <body>
-  <div class="site-container">
-    <header class="app-header">
-      <div class="logo">
-        <h1>ميدان الشعر</h1>
-        <p class="subtitle">مناظرة شعرية فردية مع الذكاء الاصطناعي</p>
-      </div>
-      <nav class="app-nav">
-        <a href="index.html" class="nav-link">الرئيسية</a>
-        <a href="generator.html" class="nav-link">بيت عشوائي</a>
-        <a href="battle.html" class="nav-link active">ميدان الشعر</a>
+  <div class="page-shell">
+    <header class="site-nav" aria-label="التنقل الرئيسي">
+      <a class="brand-link" href="index.html">
+        <span class="brand-emblem" aria-hidden="true">م</span>
+        <span class="brand-text">
+          <span class="brand-ar">ميدان الشعر</span>
+          <span class="brand-en">Maidan al-Shi'r</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-item active" href="battle.html">ميدان <span class="nav-en-sub">Maydan</span></a>
+        <a class="nav-item" href="collection.html">ديوان <span class="nav-en-sub">Diwan</span></a>
+        <a class="nav-item" href="learn.html">مشكاة <span class="nav-en-sub">Mishkah</span></a>
+        <a class="nav-item" href="submit.html">منبر <span class="nav-en-sub">Minbar</span></a>
       </nav>
     </header>
+
+    <div id="demo-mode-banner" class="proto-notice" hidden>
+      <span class="status-badge demo-fallback">وضع المحاكاة التوضيحي</span>
+      <div id="demo-mode-banner-text">
+        تعذر الوصول إلى خدمة الذكاء الاصطناعي أو قاعدة التحديات الحية؛ تم تفعيل محاكاة عرض توضيحي محلية لإتمام التجربة الأكاديمية.
+      </div>
+    </div>
 
     <main class="battle-main">
       <!-- 1. SETUP SCREEN -->
@@ -140,12 +153,14 @@
               <span id="validation-msg" class="val-error"></span>
             </div>
             <div id="ai-unavailable-notice" class="validation-bar" hidden>
-              نتائج تجريبية: الخصم أو المحكّم الآلي غير متاح الآن. لم تُحتسب هذه الجولة.
+              نتائج تجريبية: الخصم أو المحكّم الآلي غير متاح الآن. يمكنك إعادة المحاولة أو المتابعة بوضع المحاكاة التوضيحية.
             </div>
 
             <div class="action-row">
               <button type="submit" id="btn-submit-verse" class="btn btn-primary">إرسال البيت للمحكّم</button>
+              <button type="button" id="btn-fill-sample" class="btn btn-secondary">تعبئة بيت تجريبي</button>
               <button type="button" id="btn-retry-verse" class="btn btn-secondary" hidden>إعادة المحاولة</button>
+              <button type="button" id="btn-demo-fallback-round" class="btn btn-secondary" hidden>المتابعة بالمحاكاة التوضيحية</button>
             </div>
           </form>
         </div>
@@ -252,8 +267,9 @@
       </section>
     </main>
 
-    <footer class="app-footer">
-      <p>ميدان الشعر — تجربة عربية تدمج التراث البلاغي بالتقنية الحديثة</p>
+    <footer class="site-footer">
+      <span>ميدان الشعر — تجربة عربية تدمج التراث البلاغي بالتقنية الحديثة</span>
+      <span><a href="index.html">العودة إلى الرئيسية</a></span>
     </footer>
   </div>
 

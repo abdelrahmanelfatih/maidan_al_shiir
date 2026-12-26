@@ -8,12 +8,7 @@ const express = require('express');
 
 process.env.DATA_BACKEND = 'file';
 const VERSES = require('../server/data/seed/curated-verses');
-const {
-  isPublicStandaloneVerse,
-  getPublicPool,
-  pickRandomFromPool,
-  formatVerseDisplay
-} = require('../public/app');
+const { requestRandomVerse, formatVerseDisplay } = require('../public/app');
 const {
   isPublicVerse,
   getPublicVerses,
@@ -40,10 +35,10 @@ test('curated seed retains all 39 source entries without changing their shape', 
     assert.ok(v.id, 'Every verse must have an id');
     assert.ok(v.type === 'bayt' || v.type === 'stanza', 'Type must be bayt or stanza');
     assert.ok(v.poet !== undefined, 'Poet field must exist');
-    assert.notEqual(v.provenance, 'user_generated', 'Personal verses must not be in verses.js');
-    assert.notEqual(v.poet, 'الشاعر', 'Personal poet marker must not be in verses.js');
-    assert.notEqual(v.poet, '—', 'Personal dash marker must not be in verses.js');
-    assert.equal(PERSONAL_TITLES.includes(v.poem), false, `Personal poem "${v.poem}" leaked into verses.js`);
+    assert.notEqual(v.provenance, 'user_generated', 'Personal verses must not be in the curated seed');
+    assert.notEqual(v.poet, 'الشاعر', 'Personal poet marker must not be in the curated seed');
+    assert.notEqual(v.poet, '—', 'Personal dash marker must not be in the curated seed');
+    assert.equal(PERSONAL_TITLES.includes(v.poem), false, `Personal poem "${v.poem}" leaked into the curated seed`);
     if (v.type === 'bayt') {
       assert.ok(v.sadr, 'Bayt must have sadr');
       assert.ok(v.ajuz, 'Bayt must have ajuz');
@@ -81,7 +76,7 @@ test('private storage preserves all 7 personal poems and 21 stanzas verbatim', (
   assert.equal(sudanese.stanzas.length, 2);
 });
 
-test('personal-poetry isolation guards reject user_generated and private markers', () => {
+test('public poetry guards reject user_generated and private markers', () => {
   const fakePersonal = {
     id: 999,
     type: 'stanza',
@@ -104,11 +99,6 @@ test('personal-poetry isolation guards reject user_generated and private markers
 
   assert.equal(isPublicVerse(fakePersonal), false);
   assert.equal(isPublicVerse(fakeDash), false);
-  assert.equal(isPublicStandaloneVerse(fakePersonal), false);
-  assert.equal(isPublicStandaloneVerse(fakeDash), false);
-
-  const pool = getPublicPool([...VERSES, fakePersonal, fakeDash]);
-  assert.equal(pool.some(v => v.id === 999 || v.id === 998), false);
 });
 
 test('unapproved curated entries remain unavailable to public challenges', () => {
@@ -134,11 +124,28 @@ test('selectRandomVerse withholds curated entries until approval', () => {
   assert.equal(selectRandomVerse(), null);
 });
 
-test('app.js formatVerseDisplay renders bayts and multi-line stanzas accurately', () => {
-  const baytDisplay = formatVerseDisplay(VERSES[0]);
+test('generator requests random poetry from the API and preserves Arabic text', async () => {
+  const verse = {
+    id: 'public-verse-1',
+    type: 'bayt',
+    poet: 'شاعر تجريبي',
+    poem: 'قصيدة تجريبية',
+    sadr: 'في القفصِ طيرٌ، وفي عينيهِ نافذةٌ',
+    ajuz: 'بيتٌ يحفظ النصَّ العربيَّ كما هو'
+  };
+  let requestUrl;
+  const requestedVerse = await requestRandomVerse('سابق/1', async (url, options) => {
+    requestUrl = url;
+    assert.equal(options.headers.Accept, 'application/json');
+    return { ok: true, json: async () => ({ verse }) };
+  });
+  assert.equal(requestUrl, `/api/poetry/random?excludeId=${encodeURIComponent('سابق/1')}`);
+  assert.deepEqual(requestedVerse, verse);
+
+  const baytDisplay = formatVerseDisplay(requestedVerse);
   assert.equal(baytDisplay.mode, 'bayt');
-  assert.equal(baytDisplay.sadr, VERSES[0].sadr);
-  assert.equal(baytDisplay.ajuz, VERSES[0].ajuz);
+  assert.equal(baytDisplay.sadr, verse.sadr);
+  assert.equal(baytDisplay.ajuz, verse.ajuz);
   assert.equal(baytDisplay.stanza, '');
 
   const stanzaSample = {
@@ -146,7 +153,7 @@ test('app.js formatVerseDisplay renders bayts and multi-line stanzas accurately'
     type: 'stanza',
     poet: 'شاعر تجريبي',
     poem: 'قصيدة حرة',
-    text: 'السطر الأول\nالسطر الثاني\n\nالسطر الثالث\nالسطر الرابع'
+    text: 'السطر الأول\nالسطر الثاني\n\nالسطر الثالث\nالسطر الرابع\n'
   };
   const stanzaDisplay = formatVerseDisplay(stanzaSample);
   assert.equal(stanzaDisplay.mode, 'stanza');
@@ -157,7 +164,30 @@ test('app.js formatVerseDisplay renders bayts and multi-line stanzas accurately'
 
   const emptyDisplay = formatVerseDisplay(null);
   assert.equal(emptyDisplay.mode, 'empty');
-  assert.equal(pickRandomFromPool([]), null);
+  assert.match(emptyDisplay.sadr, /لا توجد أبيات منشورة/);
+});
+
+test('generator reports empty API results and server errors without static fallback', async () => {
+  await assert.rejects(
+    requestRandomVerse(null, async () => { throw new Error('network failure'); }),
+    /تعذر الاتصال بالخادم/
+  );
+  await assert.rejects(
+    requestRandomVerse(null, async () => ({
+      ok: false,
+      json: async () => ({
+        error: { code: 'NO_VERSE_AVAILABLE', message: 'لا توجد أبيات متاحة حاليًا' }
+      })
+    })),
+    error => error.code === 'NO_VERSE_AVAILABLE'
+  );
+  await assert.rejects(
+    requestRandomVerse(null, async () => ({
+      ok: false,
+      json: async () => ({ error: { code: 'INTERNAL_ERROR', message: 'تعذر الاتصال بقاعدة البيانات' } })
+    })),
+    /تعذر الاتصال بقاعدة البيانات/
+  );
 });
 
 test('formatPoetryVerse normalizes legacy personal marker to anonymous-safe shape if ever passed', () => {
@@ -183,7 +213,7 @@ test('HTTP routes serve generator page, block private file access, and isolate e
 
   const app = express();
   app.use(express.json());
-  app.use(require('../server/index')); // real app: dynamic /verses.js and static files
+  app.use(require('../server/index')); // real app: API and static files
   app.use('/api/poetry', require('../server/routes/poetry'));
   app.use('/api/battles', require('../server/routes/battles'));
 
@@ -201,18 +231,10 @@ test('HTTP routes serve generator page, block private file access, and isolate e
     const genHtml = await genRes.text();
     assert.equal(genHtml.includes('id="bayt"'), true);
     assert.equal(genHtml.includes('id="stanza"'), true);
-    assert.equal(genHtml.includes('src="verses.js"'), true);
+    assert.equal(genHtml.includes('src="verses.js"'), false);
     assert.equal(genHtml.includes('src="app.js"'), true);
 
-    const versesJs = await fetch(`${baseUrl}/verses.js`).then(r => r.text());
-    const served = new Function(`${versesJs}; return VERSES;`)();
-    assert.deepEqual(served, []);
-    const servedText = JSON.stringify(served);
-    for (const verse of VERSES) {
-      assert.equal(servedText.includes(String(verse.id)), false);
-      assert.equal(servedText.includes(verse.sadr || verse.text || ''), false);
-      assert.equal(servedText.includes(verse.ajuz || ''), false);
-    }
+    assert.equal((await fetch(`${baseUrl}/verses.js`)).status, 404);
 
     const privateRes1 = await fetch(`${baseUrl}/personal-poems.json`);
     assert.equal(privateRes1.status, 404);

@@ -1,0 +1,1840 @@
+diff --git a/.env.example b/.env.example
+index c2e4c6b..04b0480 100644
+--- a/.env.example
++++ b/.env.example
+@@ -9,3 +9,20 @@ AI_MAX_RETRIES=2
+ AI_TIMEOUT_MS=30000
+ RATE_LIMIT_BATTLES_PER_HOUR=10
+ RATE_LIMIT_SUBMISSIONS_PER_HOUR=30
++
++# Data backend: "file" (default) or "postgres". Switch only after db:import succeeds.
++DATA_BACKEND=file
++PGHOST=127.0.0.1
++PGPORT=5432
++PGDATABASE=maidan_al_shiir
++PGUSER=your_postgres_user
++PGPASSWORD=your_postgres_password
++# Remote hosts require PGSSLMODE=require/verify-full or DATABASE_URL ?sslmode=...; local loopback uses SSL off.
++PGSSLMODE=
++# DATABASE_URL=postgresql://user:password@127.0.0.1:5432/maidan_al_shiir
++# Administrative commands require an exact expected database name.
++DB_EXPECTED_DATABASE=
++# Disposable local test database; tests use an isolated temporary schema.
++TEST_DATABASE_URL=
++TEST_DATABASE_NAME=maidan_al_shiir_test
++TEST_DATABASE_DISPOSABLE=
+diff --git a/DATABASE_ARCHITECTURE.md b/DATABASE_ARCHITECTURE.md
+index 2cb130a..71fcb56 100644
+--- a/DATABASE_ARCHITECTURE.md
++++ b/DATABASE_ARCHITECTURE.md
+@@ -113,7 +113,7 @@ Source registry that never implies automatic reuse rights:
+ ### F. `poems`
+ Central unified entity:
+ - `id` `UUID PRIMARY KEY`
+-- `legacy_id` `INT` (nullable; traces migrated `verses.js` or poem group IDs)
++- `legacy_source` `TEXT` + `legacy_id` `INT`, unique together (`curated` entry id or `personal` poem id; makes import idempotent)
+ - `title` `TEXT`
+ - `normalized_title` `TEXT`
+ - `poet_id` `UUID REFERENCES poets(id) ON DELETE SET NULL` (nullable for unknown/anonymous)
+@@ -142,7 +142,8 @@ Central unified entity:
+ Stores ordered classical two-hemistich `bayt`s and multi-line `stanza`s while preserving **exact original Arabic text, diacritics, and punctuation**:
+ - `id` `UUID PRIMARY KEY`
+ - `poem_id` `UUID NOT NULL REFERENCES poems(id) ON DELETE CASCADE`
+-- `legacy_verse_id` `INT UNIQUE` (preserves `1..39` and `100..120` cleanly!)
++- `legacy_verse_id` `INT UNIQUE` (preserves `1..39` and `100..120`)
++- `legacy_data` `JSONB` (complete original source record)
+ - `verse_order` `INT NOT NULL`
+ - `unit_type` `TEXT NOT NULL DEFAULT 'bayt'` (`bayt | stanza`)
+ - `sadr` `TEXT` (nullable for stanzas)
+@@ -164,54 +165,44 @@ Many-to-many thematic tagging (`Love`, `Wisdom`, `Grief`, `Courage`, `Nature`, `
+ Auditable moderation trail (`poem_id`, `reviewer_user_id`, `action`, `previous_status`, `new_status`, `notes`, `created_at`).
+ 
+ ### J. `matches` & `battle_rounds`
+-Normalized PostgreSQL tables for battle history (`server/data/matches.json`), preserving exact match IDs, round IDs, round ordering, `battle_contract` JSONB, `source_verse` snapshot JSONB, player/AI verses, analyses, judging breakdowns, scores, winners, and timestamps.
++Battle history. `id` is `TEXT`. `data JSONB` holds the complete original record (contract, source verse snapshot, verses, analyses, judging, timestamps); the other columns are query projections. `legacy_source='matches.json'` marks imported records so repeat imports can verify only their own rows without mistaking later application-created matches for extras. `UNIQUE (match_id, round_number)`.
+ 
+ ---
+ 
+ ## 5. Repository Architecture
+ 
+-All SQL lives inside `server/repositories/`, separated from Express routes and business logic:
++- `server/db/` — `config.js`, `pool.js` (`getPool`, `withTransaction`), `migrate.js`, `import.js`, `migrations/*.sql`.
++- `server/repositories/poetryRepository.js` — public reads, battle-eligible reads, private-text check, `publishPoem` (no route).
++- `server/repositories/battleRepository.js` — selects `pgBattleRepository.js` or the file store by `DATA_BACKEND`.
++- `server/repositories/userRepository.js`, `poetRepository.js` — what the import needs; extend with auth.
++- `server/lib/publicationPolicy.js` — closed-by-default publication policy with explicit per-entry review overrides.
+ 
+-- `server/db/pool.js` — `pg.Pool` singleton configured strictly from env (`DATABASE_URL` or `PGHOST`/`PGPORT`/`PGDATABASE`/`PGUSER`/`PGPASSWORD`), plus `withTransaction(fn)` helper.
+-- `server/db/migrate.js` — Idempotent migration runner executing `server/db/migrations/*.sql`.
+-- `server/repositories/userRepository.js` — `UserRepository`: account lookup/creation for owners, moderators, and community members.
+-- `server/repositories/poetRepository.js` — `PoetRepository`: poet lookup/creation, anonymous/unknown handling, public poet queries.
+-- `server/repositories/poetryRepository.js` — `PoetryRepository`:
+-  - Public queries (`getRandomPublicVerse`, `findPublicPoems`, `getPublicPoemById`, `selectBattleChallenge`) **always** enforce `visibility = 'public' AND publication_status = 'published'`.
+-  - Owner/private queries (`getPoemForActor`, `listPoemsForOwner`, `publishPoem`) enforce `submitted_by_user_id = actor.id` (or moderator/owner role for review).
+-  - Battle queries (`selectBattleChallenge({ category, mode })`) enforce `battle_eligible = TRUE` and category-specific rules (`classical`, `modern`, `mixed`, `community`).
+-- `server/repositories/battleRepository.js` — `BattleRepository`: replaces `server/lib/store.js` flat JSON persistence when DB is enabled (with graceful compatibility for unit tests using temp JSON stores if `DB_BACKEND=file` or no DB is targeted in isolated mock tests).
++`DATA_BACKEND=file` (default) is the pre-cutover mode. `postgres` is the source of truth after a verified import. There is no automatic fallback.
+ 
+ ---
+ 
+-## 6. Privacy & Authorization Guarantees
++## 6. Privacy & Authorization
+ 
+-1. Backend-enforced predicate on every public/search/random/battle query:
+-   `visibility = 'public' AND publication_status = 'published'`.
+-2. Personal poems (`7` poems / `21` stanzas) migrate with `visibility = 'private'`, `publication_status = 'draft'`, `battle_eligible = FALSE`, `is_standalone_eligible = FALSE`, owned by the local `owner` user.
+-3. Publishing requires an explicit backend operation (`publishPoem(poemId, actor)` or moderator approval flow `draft → pending_review → published`) and **never** flips `battle_eligible` to `TRUE` automatically.
++1. Public, random, battle and `/verses.js` reads require `visibility = 'public' AND publication_status = 'published'` (file mode applies the same policy to the seed).
++2. Personal poems are private drafts owned by the local `owner` user, not battle- or standalone-eligible.
++3. No authentication exists, so no private poem endpoint exists. `publishPoem` must only be wired to a route once the actor comes from an authenticated session.
++4. Old matches whose source verse is private are answered with 404. The rows are kept.
+ 
+ ---
+ 
+-## 7. Battle Eligibility Rules
++## 7. Publication and Battle Eligibility (current data)
+ 
+-| Category | Required Period | Required Provenance / Rights | Required Flags |
+-| :--- | :--- | :--- | :--- |
+-| `classical` | `classical` / `post_classical` | `verified_historical` or `attributed`, `public_domain`, `needs_verification = FALSE` | `visibility = 'public'`, `publication_status = 'published'`, `battle_eligible = TRUE`, `'classical' = ANY(battle_categories)` |
+-| `modern` | `modern` / `contemporary` | Non-disputed attribution; `copyright_status IN ('public_domain', 'licensed')` | `visibility = 'public'`, `publication_status = 'published'`, `battle_eligible = TRUE`, `'modern' = ANY(battle_categories)` |
+-| `mixed` | Classical or Modern | Satisfies either `classical` or `modern` rules | `battle_eligible = TRUE`, `battle_categories && ARRAY['classical','modern','mixed']` |
+-| `community` | Any | `user_submitted`, moderated | `visibility = 'public'`, `publication_status = 'published'`, `author_battle_opt_in = TRUE`, `moderation_approved = TRUE`, `battle_eligible = TRUE`, `'community' = ANY(battle_categories)` |
++| Entries | Visibility / status | Battle |
++| :--- | :--- | :--- |
++| All 39 curated entries | private / pending_review | no |
++| Personal poems | private / draft | no |
+ 
+-In `ranked` mode, `ranked_battle_eligible = TRUE` and `verification_status = 'verified'` are additionally required.
++No curated ID is currently approved for public use or battle. Add a per-ID override to `POLICY_OVERRIDES` only after a documented source, attribution and rights review; publication and battle eligibility remain independent decisions. Source metadata that is absent remains unknown. Personal poems remain private drafts. Ranked eligibility is disabled; community eligibility requires explicit opt-in and moderation approval.
++
++Public/random reads and battle prompts return no curated entries until an explicit approval is added. Battle prompts currently draw from the `mixed` category; `classical`, `modern` and `community` have no route parameter yet.
+ 
+ ---
+ 
+-## 8. Migration Strategy
++## 8. Migration
+ 
+-1. Keep `public/verses.js`, `server/data/personal-poems.json`, and `server/data/matches.json` intact as backups until full verification completes.
+-2. Run SQL schema migration (`001_initial_schema.sql`) inside a transaction.
+-3. Run idempotent seed/migration scripts (`server/db/scripts/migrate-all.js`):
+-   - **Curated (`39` entries):** Migrate all 39 verses grouped sensibly into poems/poets, preserving original Arabic text, diacritics, `bahr`, `rhyme`, `needsVerification`, copyright status, and empty `source_url` without fabricating data. Only verified public-domain non-disputed classical (plus PD modern `أبو القاسم الشابي`) entries with clear attribution receive `battle_eligible = TRUE`.
+-   - **Personal (`7` poems, `21` stanzas):** Migrate into unified `poems` + `verses` owned by `owner`, preserving all diacritics, punctuation, `\n` line breaks, `visibility = 'private'`, `publication_status = 'draft'`, `battle_eligible = FALSE`.
+-   - **Matches (`24` matches, `42` rounds):** Migrate into `matches` + `battle_rounds` preserving exact UUIDs, `round_number`, `battle_contract`, `source_verse` snapshots, scores, and timestamps.
+-4. Verify migrated row counts and exact text equality against the original source files.
++`npm run db:migrate`, then `npm run db:import`. The import runs in one transaction, inserts only missing records, and compares every record with its source before committing. Source files are never modified. Entries already imported are not updated by a re-run.
+diff --git a/MILESTONE_2_AUDIT.md b/MILESTONE_2_AUDIT.md
+index ad37ba8..d84e512 100644
+--- a/MILESTONE_2_AUDIT.md
++++ b/MILESTONE_2_AUDIT.md
+@@ -127,6 +127,8 @@ Classification criteria used below (without inventing legal certainty where date
+ 
+ ## 4. Recommended Database Schema & Data Architecture
+ 
++> **Superseded (Milestone 3):** the separate `personal_*` tables below were not adopted. All poetry uses the unified model in `DATABASE_ARCHITECTURE.md`. The Milestone 3 patch keeps all 39 curated entries private and pending individual review; no curated publication or battle approval is configured.
++
+ To support the Diwan, Battle mode, and future datasets without locking the application to `arbml/ashaar` or `drelhaj/Tarab`, the system should separate **Public/Imported Corpus** tables from **Personal Poetry** tables and expose everything through a repository layer (`Website → Express API → Repository Interface → DB Adapter`).
+ 
+ ### Entity-Relationship Overview
+diff --git a/MILESTONE_3_REPORT.md b/MILESTONE_3_REPORT.md
+new file mode 100644
+index 0000000..7c14485
+--- /dev/null
++++ b/MILESTONE_3_REPORT.md
+@@ -0,0 +1,31 @@
++# Milestone 3 Report
++
++## Status
++
++The Milestone 3 code is supplied by the accompanying patch and has not been applied. No build, test, migration, import, or PostgreSQL operation has been run. This report describes patch contents only, not runtime verification.
++
++## Source files inspected
++
++- Curated seed: 39 entries.
++- Personal source: 7 private poems and 21 stanzas.
++- Local match source: 24 matches and 42 rounds. These are expected historical source counts, not hardcoded importer requirements; the importer compares against the files it reads.
++
++The importer reads curated records from `server/data/seed/curated-verses.js`, personal poems from the fixed `server/data/personal-poems.json` path, and match history from `STORE_PATH` (default `./server/data/matches.json`). `STORE_PATH` does not select the personal-poem file. Source JSON files are read-only.
++
++All 39 curated entries are private and pending review; none are currently eligible for public display or battle. Later approvals must be explicit per-entry metadata decisions and must not infer rights, authorship, attribution, provenance, or source URLs. File mode uses `POLICY_OVERRIDES`; after PostgreSQL import, approvals require a controlled update to the exact poem row because re-import remains insert-only.
++
++## Safety decisions
++
++- Database tests require an explicitly configured local database named exactly `maidan_al_shiir_test` and a non-superuser login. Tests operate in a unique schema they create and clean up; they do not reset `public` or drop the database.
++- Migration/import commands require explicit connection configuration and `DB_EXPECTED_DATABASE`; target name, loopback server address, and non-superuser role are checked before writes.
++- Local loopback connections use SSL off. Remote application connections require explicit `PGSSLMODE=require`/`verify-full` or a matching `sslmode` URL parameter; administrative migration/import commands reject remote servers.
++- File mode remains the default. Selecting an invalid backend or selecting PostgreSQL without configuration raises an error rather than falling back.
++- Personal drafts remain private on import. Public visibility and battle eligibility are separate. Ranked battle eligibility remains false; community battle eligibility requires opt-in and moderation approval.
++
++## Not verified
++
++- Actual patch application (the non-applying check passed, but the patch was not applied).
++- Build, normal tests, database tests, PostgreSQL 18 connectivity, migrations, imports, or repeat-import behavior on the user's machine.
++- Any legal/copyright status or provenance not present in the source files.
++
++Run the staged review and actual PostgreSQL validation before treating this milestone as complete. Do not claim successful migration until the local PostgreSQL import and record verification have actually run.
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..cf95277
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,44 @@
++# ميدان الشعر
++
++## Run with the file backend (default)
++
++    npm install
++    npm start
++
++## PostgreSQL configuration
++
++Set `DATA_BACKEND=postgres` only after a successful, verified import. PostgreSQL mode requires an explicit `DATABASE_URL` or `PGHOST`, `PGDATABASE`, and `PGUSER` (`PGPORT` defaults to 5432). Loopback connections use SSL off. Remote application connections require `PGSSLMODE=require` or `PGSSLMODE=verify-full` (or the matching `sslmode` URL parameter); administrative migration/import commands require a loopback server, an exact `DB_EXPECTED_DATABASE` match, and a non-superuser login. The backend never silently falls back to files.
++
++Back up `server/data/matches.json` and `server/data/personal-poems.json` before migration or import. `STORE_PATH` selects only the match-history JSON file (default `./server/data/matches.json`). The personal-poem source is fixed at `server/data/personal-poems.json`. The importer reads both and never modifies or deletes either.
++
++## Disposable PostgreSQL test database
++
++As a local PostgreSQL administrator, create a dedicated login and database (replace the password locally; do not commit it):
++
++    CREATE ROLE maidan_test LOGIN PASSWORD 'set-a-local-password';
++    CREATE DATABASE maidan_al_shiir_test OWNER maidan_test ENCODING 'UTF8' TEMPLATE template0;
++
++The test login must not be a superuser. Do not point the test URL at the development database. Configure these values in `.env` (URL credentials are placeholders here):
++
++    TEST_DATABASE_URL=postgresql://TEST_USER:URL_ENCODED_PASSWORD@127.0.0.1:5432/maidan_al_shiir_test
++    TEST_DATABASE_NAME=maidan_al_shiir_test
++    TEST_DATABASE_DISPOSABLE=I_UNDERSTAND_THIS_IS_DISPOSABLE
++
++The integration test verifies the exact database name, loopback server address, PostgreSQL 18, and non-superuser role before creating a unique test-owned schema. It runs migrations only in that schema and drops only that schema during cleanup; it never resets `public` or drops the database.
++
++Run `npm run test:db` only after confirming the dedicated local test database and its non-superuser credentials. The normal `npm test` suite does not require PostgreSQL.
++
++## Migration and import
++
++1. Back up the two JSON source files.
++2. Configure PostgreSQL and set `DB_EXPECTED_DATABASE` to the exact intended database name.
++3. Run `npm run db:migrate`, then `npm run db:import`.
++4. Review the importer counts and record-by-record verification before setting `DATA_BACKEND=postgres`.
++
++The importer is transactional and insert-only. It compares source counts, IDs, raw records, curated projections, normalized text, and verse order; mismatches or unexpected imported records roll back. Existing records are not updated on re-import. All curated poems remain private/pending review until individually approved; public display, copyright status, and battle eligibility require separate explicit metadata changes. In file mode, reviewed per-ID policy belongs in `POLICY_OVERRIDES`; after import, PostgreSQL approvals require a controlled update to the corresponding poem metadata because re-import does not update rows. Authentication, private-poem endpoints, ranked battles, and community battle routes remain unimplemented or disabled.
++
++## Current milestone scope
++
++The patch adds PostgreSQL schema/migration/import support, a file/PostgreSQL backend switch, public-only poetry reads, a dynamic `/verses.js` endpoint, and PostgreSQL battle persistence. The file backend remains the default. All 39 curated entries are private; public/random/challenge endpoints have no curated content until reviewed metadata is explicitly approved.
++
++Authentication, owner-facing private-poem management, moderation routes/UI, ranked battles, and community battle routes are not implemented. This patch is not applied and none of its runtime behavior has been validated.
+diff --git a/package.json b/package.json
+index c6b3016..a269fa9 100644
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,10 @@
+   "scripts": {
+     "start": "node server/index.js",
+     "dev": "node --watch server/index.js",
+-    "test": "node --test tests/generator.test.js tests/scorer.test.js tests/contract.test.js tests/ai.test.js tests/analyzer.test.js"
++    "test": "node --test tests/generator.test.js tests/scorer.test.js tests/contract.test.js tests/ai.test.js tests/analyzer.test.js",
++    "test:db": "node --test tests/db.test.js",
++    "db:migrate": "node server/db/migrate.js",
++    "db:import": "node server/db/import.js"
+   },
+   "dependencies": {
+     "@google/generative-ai": "^0.21.0",
+diff --git a/public/verses.js b/server/data/seed/curated-verses.js
+similarity index 100%
+rename from public/verses.js
+rename to server/data/seed/curated-verses.js
+diff --git a/server/db/config.js b/server/db/config.js
+new file mode 100644
+index 0000000..4e71135
+--- /dev/null
++++ b/server/db/config.js
+@@ -0,0 +1,83 @@
++const VALID_BACKENDS = new Set(["file", "postgres"]);
++
++function isLoopbackHost(host) {
++  return ["localhost", "127.0.0.1", "::1"].includes(String(host || "")
++    .toLowerCase().replace(/^\[|\]$/g, ""));
++}
++
++function sslConfig(host, mode) {
++  if (isLoopbackHost(host)) return false;
++  if (!["require", "verify-full"].includes(mode)) {
++    throw new Error("Remote PostgreSQL connections require PGSSLMODE=require or verify-full");
++  }
++  return { rejectUnauthorized: mode === "verify-full" };
++}
++
++function usePostgres(env = process.env) {
++  const backend = env.DATA_BACKEND || "file";
++  if (!VALID_BACKENDS.has(backend)) {
++    throw new Error('DATA_BACKEND must be "file" or "postgres"');
++  }
++  return backend === "postgres";
++}
++
++function dbConfig(env = process.env) {
++  if (env.DATABASE_URL) {
++    let target;
++    try {
++      target = new URL(env.DATABASE_URL);
++    } catch {
++      throw new Error("DATABASE_URL is not a valid PostgreSQL URL");
++    }
++    if (!["postgres:", "postgresql:"].includes(target.protocol) || target.pathname === "/") {
++      throw new Error("DATABASE_URL must specify a PostgreSQL database");
++    }
++    const mode = target.searchParams.get("sslmode") || env.PGSSLMODE;
++    const ssl = sslConfig(target.hostname, mode);
++    target.searchParams.delete("sslmode");
++    return { connectionString: target.toString(), ssl };
++  }
++
++  const missing = ["PGHOST", "PGDATABASE", "PGUSER"].filter(name => !env[name]);
++  if (missing.length) {
++    throw new Error(`PostgreSQL configuration is missing: ${missing.join(", ")}`);
++  }
++  const port = env.PGPORT ? Number(env.PGPORT) : 5432;
++  if (!Number.isInteger(port) || port < 1 || port > 65535) {
++    throw new Error("PGPORT must be an integer from 1 to 65535");
++  }
++  return {
++    host: env.PGHOST,
++    port,
++    database: env.PGDATABASE,
++    user: env.PGUSER,
++    password: env.PGPASSWORD || undefined,
++    ssl: sslConfig(env.PGHOST, env.PGSSLMODE)
++  };
++}
++
++async function assertAdminTarget(client, env = process.env) {
++  const expected = env.DB_EXPECTED_DATABASE;
++  if (!expected) {
++    throw new Error("DB_EXPECTED_DATABASE must be set for migration/import operations");
++  }
++  const { rows } = await client.query(`
++    SELECT current_database() AS database,
++           current_user AS username,
++           inet_server_addr()::text AS server_address,
++           COALESCE((SELECT rolsuper FROM pg_roles WHERE rolname = current_user), false) AS is_superuser
++  `);
++  const target = rows[0];
++  if (!target || target.database !== expected) {
++    throw new Error("Connected database does not match DB_EXPECTED_DATABASE");
++  }
++  if (target.is_superuser) {
++    throw new Error("Migration/import operations must not use a PostgreSQL superuser");
++  }
++  if (!["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(target.server_address)) {
++    throw new Error("Migration/import operations require a loopback PostgreSQL server");
++  }
++  return target;
++}
++
++module.exports = { dbConfig, usePostgres, assertAdminTarget };
+diff --git a/server/db/import.js b/server/db/import.js
+new file mode 100644
+index 0000000..21fa2b5
+--- /dev/null
++++ b/server/db/import.js
+@@ -0,0 +1,279 @@
++require("dotenv").config();
++const fs = require("fs");
++const path = require("path");
++const { isDeepStrictEqual } = require("util");
++const { withTransaction, closePool } = require("./pool");
++const { assertAdminTarget } = require("./config");
++const { policyFor } = require("../lib/publicationPolicy");
++const { normalizeText } = require("../lib/textSearch");
++const { seedEntries } = require("../lib/corpus");
++const { ensureOwner } = require("../repositories/userRepository");
++const { getOrCreatePoet } = require("../repositories/poetRepository");
++const battles = require("../repositories/pgBattleRepository");
++
++const PERSONAL = path.join(__dirname, "..", "data", "personal-poems.json");
++const matchesPath = () => path.resolve(process.cwd(), process.env.STORE_PATH || "./server/data/matches.json");
++const plain = value => JSON.parse(JSON.stringify(value));
++
++function assertUnique(records, getId, label) {
++  const ids = records.map(getId);
++  if (ids.some(id => id === null || id === undefined || id === "")) {
++    throw new Error(`${label} contains a missing legacy ID`);
++  }
++  if (new Set(ids).size !== ids.length) {
++    throw new Error(`${label} contains duplicate legacy IDs`);
++  }
++}
++
++function validateSources(curated, personal, history) {
++  if (!Array.isArray(curated) || !Array.isArray(personal.poems)
++      || !Array.isArray(history.matches) || !Array.isArray(history.rounds)) {
++    throw new Error("A source JSON file does not have the expected arrays");
++  }
++  assertUnique(curated, entry => entry.id, "Curated source");
++  assertUnique(personal.poems, poem => poem.id, "Personal poem source");
++  if (personal.poems.some(poem => !Array.isArray(poem.stanzas))) {
++    throw new Error("A personal poem does not have a stanzas array");
++  }
++  const stanzas = personal.poems.flatMap(poem => poem.stanzas);
++  assertUnique(stanzas, stanza => stanza.id, "Personal stanza source");
++  assertUnique(history.matches, match => match.id, "Match source");
++  assertUnique(history.rounds, round => round.id, "Round source");
++  return stanzas;
++}
++
++async function insertPoem(db, poem) {
++  const { rows } = await db.query(
++    `INSERT INTO poems (legacy_source, legacy_id, title, normalized_title, poet_id, submitted_by_user_id,
++       literary_period_id, poem_form, language_variant, provenance_status, visibility, publication_status,
++       copyright_status, battle_eligible, battle_categories, is_standalone_eligible, source_url,
++       needs_verification, published_at, legacy_data)
++     VALUES ($1,$2,$3,$4,$5,$6,(SELECT id FROM literary_periods WHERE slug=$7),$8,$9,$10,$11,$12,$13,$14,$15,
++       $16,$17,$18, CASE WHEN $12='published' THEN now() END, $19)
++     ON CONFLICT (legacy_source, legacy_id) DO NOTHING RETURNING id`,
++    [poem.source, poem.legacyId, poem.title ?? null, normalizeText(poem.title), poem.poetId, poem.ownerId,
++      poem.period, poem.form, poem.language, poem.provenance, poem.visibility, poem.status, poem.copyright,
++      poem.battle, poem.categories, poem.standalone, poem.sourceUrl, poem.needsVerification,
++      JSON.stringify(poem.sourceData)]);
++  return rows[0]?.id ?? null;
++}
++
++async function insertVerse(db, poemId, verse) {
++  await db.query(
++    `INSERT INTO verses (poem_id, legacy_verse_id, verse_order, unit_type, sadr, ajuz, text, normalized_text,
++       bahr_id, rhyme_letter, verification_status, rhyme_status, is_standalone_eligible, legacy_data)
++     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,(SELECT id FROM meters WHERE arabic_name=$9),$10,$11,$12,$13,$14)`,
++    [poemId, verse.id, verse.order, verse.unit, verse.sadr, verse.ajuz, verse.text,
++      normalizeText(verse.text), verse.bahr, verse.rhyme, verse.bahrStatus || "unknown",
++      verse.rhymeStatus || "unknown", verse.standalone, JSON.stringify(verse.raw)]);
++}
++
++async function importCurated(db, entries) {
++  for (const entry of entries) {
++    const policy = policyFor(entry);
++    const poetId = await getOrCreatePoet(db, entry.poet, policy.period);
++    const poemId = await insertPoem(db, {
++      source: "curated", legacyId: entry.id, title: entry.poem, poetId, ownerId: null,
++      period: policy.period, form: entry.type, language: entry.languageVariant,
++      provenance: policy.provenanceStatus, visibility: policy.visibility,
++      status: policy.publicationStatus, copyright: policy.copyrightStatus,
++      battle: policy.battleEligible, categories: policy.battleCategories,
++      standalone: entry.standalone === true, sourceUrl: entry.source_url || null,
++      needsVerification: entry.needsVerification !== false, sourceData: entry
++    });
++    if (poemId) {
++      await insertVerse(db, poemId, {
++        id: entry.id, order: 1, unit: entry.type, sadr: entry.sadr ?? null,
++        ajuz: entry.ajuz ?? null, text: entry.text ?? `${entry.sadr}\n${entry.ajuz}`,
++        bahr: entry.bahr, rhyme: entry.rhyme ?? null, bahrStatus: entry.bahrStatus,
++        rhymeStatus: entry.rhymeStatus, standalone: entry.standalone === true, raw: entry
++      });
++    }
++  }
++}
++
++async function importPersonal(db, data) {
++  const ownerId = await ensureOwner(db);
++  for (const poem of data.poems) {
++    const poemId = await insertPoem(db, {
++      source: "personal", legacyId: poem.id, title: poem.title, poetId: null, ownerId,
++      period: "contemporary", form: "stanza", language: poem.languageVariant,
++      provenance: "user_submitted", visibility: "private", status: "draft", copyright: "unknown",
++      battle: false, categories: [], standalone: false, sourceUrl: null,
++      needsVerification: true, sourceData: poem
++    });
++    if (!poemId) continue;
++    for (const stanza of poem.stanzas) {
++      await insertVerse(db, poemId, {
++        id: stanza.id, order: stanza.stanzaOrder, unit: "stanza", sadr: null, ajuz: null,
++        text: stanza.text, bahr: stanza.bahr, rhyme: stanza.rhyme ?? null,
++        bahrStatus: stanza.bahrStatus, rhymeStatus: stanza.rhymeStatus,
++        standalone: false, raw: stanza
++      });
++    }
++  }
++}
++
++async function importBattles(db, history) {
++  for (const match of history.matches) {
++    await battles.saveMatch(match, db, { insertOnly: true, legacySource: "matches.json" });
++  }
++  for (const round of history.rounds) {
++    await battles.saveRound(round, db, { insertOnly: true, legacySource: "matches.json" });
++  }
++}
++
++async function verifyBattleImportBaseline(db) {
++  for (const table of ["matches", "battle_rounds"]) {
++    const { rows } = await db.query(
++      `SELECT count(*)::int AS total,
++         count(*) FILTER (WHERE legacy_source = $1)::int AS imported
++       FROM ${table}`, ["matches.json"]);
++    if (rows[0].imported === 0 && rows[0].total !== 0) {
++      throw new Error(`${table} is not empty before its first legacy import`);
++    }
++  }
++}
++
++async function verify(db, curated, personal, history, stanzas) {
++  const errors = [];
++  const check = (condition, message) => { if (!condition) errors.push(message); };
++  const count = async (sql, args) => Number((await db.query(sql, args)).rows[0].count);
++  const load = async source => (await db.query(
++    `SELECT v.*, p.title, p.normalized_title, p.language_variant, p.poem_form, p.provenance_status,
++       p.legacy_data AS poem_data, p.visibility, p.publication_status, p.copyright_status,
++       p.battle_eligible, p.battle_categories, p.is_standalone_eligible AS poem_standalone,
++       p.source_url AS poem_source_url, p.needs_verification AS poem_needs_verification,
++       p.legacy_id AS poem_legacy_id, p.submitted_by_user_id, po.name AS poet, lp.slug AS period,
++       m.arabic_name AS bahr
++     FROM verses v JOIN poems p ON p.id = v.poem_id
++     LEFT JOIN poets po ON po.id = p.poet_id
++     LEFT JOIN literary_periods lp ON lp.id = p.literary_period_id
++     LEFT JOIN meters m ON m.id = v.bahr_id
++     WHERE p.legacy_source = $1 ORDER BY v.legacy_verse_id`, [source])).rows;
++
++  check(await count("SELECT count(*) FROM poems WHERE legacy_source = 'curated'") === curated.length,
++    "curated poem count mismatch");
++  const curatedRows = await load("curated");
++  check(curatedRows.length === curated.length, "curated verse count mismatch");
++  check(new Set(curatedRows.map(row => row.legacy_verse_id)).size === curatedRows.length,
++    "duplicate curated legacy verse IDs in destination");
++  for (const entry of curated) {
++    const row = curatedRows.find(record => record.legacy_verse_id === entry.id);
++    const policy = policyFor(entry);
++    const text = entry.text ?? `${entry.sadr}\n${entry.ajuz}`;
++    check(row && row.legacy_verse_id === entry.id && row.poem_legacy_id === entry.id
++      && row.sadr === (entry.sadr ?? null) && row.ajuz === (entry.ajuz ?? null)
++      && row.text === text && row.normalized_text === normalizeText(text)
++      && row.verse_order === 1 && row.unit_type === entry.type
++      && row.poet === entry.poet && row.title === entry.poem
++      && row.normalized_title === normalizeText(entry.poem)
++      && row.language_variant === entry.languageVariant && row.poem_form === entry.type
++      && row.period === policy.period && row.provenance_status === policy.provenanceStatus
++      && row.visibility === policy.visibility && row.publication_status === policy.publicationStatus
++      && row.copyright_status === policy.copyrightStatus
++      && row.battle_eligible === policy.battleEligible
++      && isDeepStrictEqual(row.battle_categories, policy.battleCategories)
++      && row.poem_standalone === (entry.standalone === true)
++      && row.poem_source_url === (entry.source_url || null)
++      && row.poem_needs_verification === (entry.needsVerification !== false)
++      && row.bahr === (entry.bahr || null)
++      && row.rhyme_letter === (entry.rhyme ?? null)
++      && row.verification_status === (entry.bahrStatus || "unknown")
++      && row.rhyme_status === (entry.rhymeStatus || "unknown")
++      && row.is_standalone_eligible === (entry.standalone === true)
++      && isDeepStrictEqual(row.legacy_data, plain(entry))
++      && isDeepStrictEqual(row.poem_data, plain(entry)), `curated ${entry.id}: mismatch`);
++  }
++
++  check(await count("SELECT count(*) FROM poems WHERE legacy_source = 'personal'") === personal.poems.length,
++    "personal poem count mismatch");
++  const personalRows = await load("personal");
++  check(personalRows.length === stanzas.length, "personal stanza count mismatch");
++  check(new Set(personalRows.map(row => row.legacy_verse_id)).size === personalRows.length,
++    "duplicate personal stanza IDs in destination");
++  check(new Set(personalRows.map(row => row.poem_id)).size === personal.poems.length,
++    "personal poem relationship count mismatch");
++  for (const poem of personal.poems) {
++    const poemRows = personalRows.filter(row => row.poem_legacy_id === poem.id);
++    check(poemRows.length === poem.stanzas.length, `personal poem ${poem.id}: stanza count mismatch`);
++    for (const row of poemRows) {
++      check(row.title === poem.title && row.normalized_title === normalizeText(poem.title)
++        && row.language_variant === poem.languageVariant
++        && row.poem_legacy_id === poem.id
++        && row.poem_form === "stanza" && row.provenance_status === "user_submitted"
++        && row.visibility === "private" && row.publication_status === "draft"
++        && row.copyright_status === "unknown" && !row.battle_eligible
++        && row.battle_categories.length === 0 && !row.poem_standalone
++        && row.submitted_by_user_id !== null
++        && isDeepStrictEqual(row.poem_data, plain(poem)), `personal poem ${poem.id}: metadata mismatch`);
++    }
++  }
++  for (const stanza of stanzas) {
++    const row = personalRows.find(record => record.legacy_verse_id === stanza.id);
++    check(row && row.text === stanza.text && row.verse_order === stanza.stanzaOrder
++      && row.normalized_text === normalizeText(stanza.text) && row.unit_type === "stanza"
++      && row.sadr === null && row.ajuz === null
++      && row.bahr === (stanza.bahr || null)
++      && row.rhyme_letter === (stanza.rhyme ?? null)
++      && row.verification_status === (stanza.bahrStatus || "unknown")
++      && row.rhyme_status === (stanza.rhymeStatus || "unknown")
++      && !row.is_standalone_eligible
++      && isDeepStrictEqual(row.legacy_data, plain(stanza)), `personal stanza ${stanza.id}: mismatch`);
++  }
++
++  for (const [table, records] of [["matches", history.matches], ["battle_rounds", history.rounds]]) {
++    const { rows } = await db.query(
++      `SELECT id, data FROM ${table} WHERE legacy_source = $1`, ["matches.json"]);
++    const sourceIds = new Set(records.map(record => record.id));
++    const destination = new Map(rows.map(row => [row.id, row.data]));
++    check(sourceIds.size === records.length, `${table}: duplicate source IDs`);
++    check(destination.size === rows.length, `${table}: duplicate destination IDs`);
++    check(rows.length === records.length, `${table}: unexpected extra or missing records`);
++    check([...destination.keys()].every(id => sourceIds.has(id)), `${table}: unexpected destination ID`);
++    for (const record of records) {
++      check(destination.has(record.id)
++        && isDeepStrictEqual(destination.get(record.id), plain(record)), `${table} ${record.id}: content mismatch`);
++    }
++  }
++
++  if (errors.length) {
++    throw new Error(`Verification failed (transaction rolled back):\n  ${errors.slice(0, 30).join("\n  ")}`);
++  }
++}
++
++async function runImport() {
++  const curated = seedEntries();
++  const personal = JSON.parse(fs.readFileSync(PERSONAL, "utf8"));
++  const file = matchesPath();
++  if (!fs.existsSync(file)) throw new Error(`Match history not found at configured STORE_PATH: ${file}`);
++  const history = JSON.parse(fs.readFileSync(file, "utf8"));
++  const stanzas = validateSources(curated, personal, history);
++
++  await withTransaction(async db => {
++    await assertAdminTarget(db);
++    await verifyBattleImportBaseline(db);
++    await importCurated(db, curated);
++    await importPersonal(db, personal);
++    await importBattles(db, history);
++    await verify(db, curated, personal, history, stanzas);
++  });
++
++  return {
++    curatedPoems: curated.length,
++    curatedVerses: curated.length,
++    personalPoems: personal.poems.length,
++    personalStanzas: stanzas.length,
++    matches: history.matches.length,
++    rounds: history.rounds.length
++  };
++}
++
++module.exports = { runImport };
++
++if (require.main === module) {
++  runImport()
++    .then(counts => console.log("Imported and verified against source-file counts:", counts))
++    .catch(err => { console.error(err.message || err.code); process.exitCode = 1; })
++    .finally(closePool);
++}
+diff --git a/server/db/migrate.js b/server/db/migrate.js
+new file mode 100644
+index 0000000..ca5cf37
+--- /dev/null
++++ b/server/db/migrate.js
+@@ -0,0 +1,35 @@
++require("dotenv").config();
++const fs = require("fs");
++const path = require("path");
++const { withTransaction, closePool } = require("./pool");
++const { assertAdminTarget } = require("./config");
++
++const DIR = path.join(__dirname, "migrations");
++
++async function migrate() {
++  return withTransaction(async client => {
++    await assertAdminTarget(client);
++    await client.query("SELECT pg_advisory_xact_lock(hashtext('maidan_migrate'))");
++    await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
++      version TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
++    const { rows } = await client.query("SELECT version FROM schema_migrations");
++    const done = new Set(rows.map(row => row.version));
++    const applied = [];
++    for (const file of fs.readdirSync(DIR).filter(name => name.endsWith(".sql")).sort()) {
++      if (done.has(file)) continue;
++      await client.query(fs.readFileSync(path.join(DIR, file), "utf8"));
++      await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [file]);
++      applied.push(file);
++    }
++    return applied;
++  });
++}
++
++module.exports = { migrate };
++
++if (require.main === module) {
++  migrate()
++    .then(applied => console.log(applied.length ? `Applied: ${applied.join(", ")}` : "Schema already up to date."))
++    .catch(err => { console.error("Migration failed:", err.message || err.code); process.exitCode = 1; })
++    .finally(closePool);
++}
+diff --git a/server/db/migrations/001_initial_schema.sql b/server/db/migrations/001_initial_schema.sql
+new file mode 100644
+index 0000000..b1b6260
+--- /dev/null
++++ b/server/db/migrations/001_initial_schema.sql
+@@ -0,0 +1,180 @@
++CREATE TABLE users (
++  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
++  username TEXT NOT NULL UNIQUE,
++  display_name TEXT NOT NULL,
++  email TEXT UNIQUE,
++  password_hash TEXT,
++  role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('owner','admin','moderator','member')),
++  account_status TEXT NOT NULL DEFAULT 'active' CHECK (account_status IN ('active','suspended','pending')),
++  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
++  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
++);
++
++CREATE TABLE literary_periods (
++  id SERIAL PRIMARY KEY,
++  slug TEXT NOT NULL UNIQUE,
++  broad_category TEXT NOT NULL CHECK (broad_category IN ('classical','post_classical','modern','contemporary','unknown')),
++  name_ar TEXT NOT NULL,
++  name_en TEXT NOT NULL,
++  display_order INT NOT NULL
++);
++
++CREATE TABLE poets (
++  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
++  user_id UUID UNIQUE REFERENCES users(id) ON DELETE SET NULL,
++  name TEXT NOT NULL UNIQUE,
++  normalized_name TEXT NOT NULL,
++  alternative_names TEXT[] NOT NULL DEFAULT '{}',
++  biography TEXT,
++  birth_year INT,
++  death_year INT,
++  literary_period_id INT NOT NULL REFERENCES literary_periods(id),
++  attribution_status TEXT NOT NULL DEFAULT 'unknown'
++    CHECK (attribution_status IN ('verified','attributed','anonymous','unknown','disputed','community')),
++  is_anonymous BOOLEAN NOT NULL DEFAULT false,
++  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
++  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
++);
++
++CREATE TABLE meters (
++  id SERIAL PRIMARY KEY,
++  slug TEXT NOT NULL UNIQUE,
++  arabic_name TEXT NOT NULL UNIQUE,
++  transliterated_name TEXT NOT NULL,
++  description TEXT
++);
++
++CREATE TABLE sources (
++  id SERIAL PRIMARY KEY,
++  slug TEXT NOT NULL UNIQUE,
++  source_name TEXT NOT NULL,
++  source_url TEXT,
++  dataset_name TEXT,
++  license_information TEXT,
++  attribution_information TEXT,
++  access_date DATE,
++  notes TEXT,
++  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
++);
++
++CREATE TABLE poems (
++  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
++  legacy_source TEXT,
++  legacy_id INT,
++  title TEXT,
++  normalized_title TEXT,
++  poet_id UUID REFERENCES poets(id) ON DELETE SET NULL,
++  submitted_by_user_id UUID REFERENCES users(id) ON DELETE RESTRICT,
++  literary_period_id INT NOT NULL REFERENCES literary_periods(id),
++  poem_form TEXT NOT NULL DEFAULT 'bayt' CHECK (poem_form IN ('bayt','qasida','stanza','free_verse')),
++  language_variant TEXT NOT NULL DEFAULT 'classical',
++  provenance_status TEXT NOT NULL CHECK (provenance_status IN
++    ('verified_historical','attributed','anonymous','unknown','disputed','user_submitted','dataset_import')),
++  visibility TEXT NOT NULL DEFAULT 'private' CHECK (visibility IN ('private','public')),
++  publication_status TEXT NOT NULL DEFAULT 'draft'
++    CHECK (publication_status IN ('draft','pending_review','published','rejected','archived')),
++  copyright_status TEXT NOT NULL DEFAULT 'unknown'
++    CHECK (copyright_status IN ('public_domain','permission_required','licensed','unknown','restricted')),
++  battle_eligible BOOLEAN NOT NULL DEFAULT false,
++  battle_categories TEXT[] NOT NULL DEFAULT '{}'
++    CHECK (battle_categories <@ ARRAY['classical','modern','mixed','community']::TEXT[]),
++  ranked_battle_eligible BOOLEAN NOT NULL DEFAULT false,
++  author_battle_opt_in BOOLEAN NOT NULL DEFAULT false,
++  moderation_approved BOOLEAN NOT NULL DEFAULT false,
++  is_standalone_eligible BOOLEAN NOT NULL DEFAULT false,
++  source_id INT REFERENCES sources(id) ON DELETE SET NULL,
++  source_url TEXT,
++  needs_verification BOOLEAN NOT NULL DEFAULT false,
++  notes TEXT,
++  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
++  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
++  published_at TIMESTAMPTZ,
++  legacy_data JSONB,
++  UNIQUE (legacy_source, legacy_id),
++  CONSTRAINT user_poem_has_owner CHECK (provenance_status <> 'user_submitted' OR submitted_by_user_id IS NOT NULL),
++  CONSTRAINT battle_requires_public CHECK (
++    NOT battle_eligible OR (visibility = 'public' AND publication_status = 'published'
++      AND copyright_status NOT IN ('restricted','permission_required'))),
++  CONSTRAINT ranked_requires_battle CHECK (NOT ranked_battle_eligible OR battle_eligible),
++  CONSTRAINT community_requires_consent CHECK (
++    NOT ('community' = ANY(battle_categories)) OR (author_battle_opt_in AND moderation_approved
++      AND battle_eligible AND visibility = 'public' AND publication_status = 'published')),
++  CONSTRAINT submitted_poem_battle_requires_review CHECK (
++    provenance_status <> 'user_submitted' OR NOT battle_eligible
++      OR (author_battle_opt_in AND moderation_approved))
++);
++CREATE INDEX poems_public_idx ON poems (literary_period_id) WHERE visibility = 'public' AND publication_status = 'published';
++
++CREATE TABLE verses (
++  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
++  poem_id UUID NOT NULL REFERENCES poems(id) ON DELETE CASCADE,
++  legacy_verse_id INT UNIQUE,
++  verse_order INT NOT NULL CHECK (verse_order > 0),
++  unit_type TEXT NOT NULL DEFAULT 'bayt' CHECK (unit_type IN ('bayt','stanza')),
++  sadr TEXT,
++  ajuz TEXT,
++  text TEXT NOT NULL,
++  normalized_text TEXT NOT NULL,
++  bahr_id INT REFERENCES meters(id) ON DELETE SET NULL,
++  rhyme_letter TEXT,
++  verification_status TEXT NOT NULL DEFAULT 'unknown' CHECK (verification_status IN ('verified','probable','unverified','unknown')),
++  rhyme_status TEXT NOT NULL DEFAULT 'unknown' CHECK (rhyme_status IN ('verified','probable','unverified','unknown')),
++  is_standalone_eligible BOOLEAN NOT NULL DEFAULT false,
++  legacy_data JSONB,
++  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
++  UNIQUE (poem_id, verse_order)
++);
++
++CREATE TABLE themes (
++  id SERIAL PRIMARY KEY,
++  slug TEXT NOT NULL UNIQUE,
++  name_ar TEXT NOT NULL,
++  name_en TEXT NOT NULL
++);
++CREATE TABLE poem_themes (
++  poem_id UUID NOT NULL REFERENCES poems(id) ON DELETE CASCADE,
++  theme_id INT NOT NULL REFERENCES themes(id) ON DELETE CASCADE,
++  PRIMARY KEY (poem_id, theme_id)
++);
++
++CREATE TABLE poem_moderation_events (
++  id BIGSERIAL PRIMARY KEY,
++  poem_id UUID NOT NULL REFERENCES poems(id) ON DELETE CASCADE,
++  reviewer_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
++  action TEXT NOT NULL,
++  previous_status TEXT,
++  new_status TEXT,
++  notes TEXT,
++  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
++);
++
++-- Match ids are TEXT so a malformed id in a URL yields "not found" rather than a cast error.
++-- "data" holds the complete original record; the other columns are projections for querying.
++CREATE TABLE matches (
++  id TEXT PRIMARY KEY,
++  legacy_source TEXT,
++  mode TEXT,
++  status TEXT,
++  source_verse_id TEXT,
++  current_round INT,
++  winner TEXT,
++  player_mean NUMERIC,
++  ai_mean NUMERIC,
++  created_at TIMESTAMPTZ,
++  completed_at TIMESTAMPTZ,
++  data JSONB NOT NULL
++);
++CREATE TABLE battle_rounds (
++  id TEXT PRIMARY KEY,
++  match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
++  round_number INT NOT NULL CHECK (round_number > 0),
++  status TEXT,
++  player_score NUMERIC,
++  ai_score NUMERIC,
++  round_winner TEXT,
++  created_at TIMESTAMPTZ,
++  completed_at TIMESTAMPTZ,
++  legacy_source TEXT,
++  data JSONB NOT NULL,
++  UNIQUE (match_id, round_number)
++);
+diff --git a/server/db/migrations/002_reference_data.sql b/server/db/migrations/002_reference_data.sql
+new file mode 100644
+index 0000000..4644d54
+--- /dev/null
++++ b/server/db/migrations/002_reference_data.sql
+@@ -0,0 +1,24 @@
++INSERT INTO literary_periods (slug, broad_category, name_ar, name_en, display_order) VALUES
++ ('pre_islamic','classical','الجاهلي','Pre-Islamic',1),
++ ('islamic','classical','صدر الإسلام','Early Islamic',2),
++ ('umayyad','classical','الأموي','Umayyad',3),
++ ('abbasid','classical','العباسي','Abbasid',4),
++ ('andalusian','classical','الأندلسي','Andalusian',5),
++ ('mamluk','post_classical','المملوكي','Mamluk',6),
++ ('ottoman','post_classical','العثماني','Ottoman',7),
++ ('nahda','modern','عصر النهضة','Nahda',8),
++ ('modern','modern','الحديث','Modern',9),
++ ('contemporary','contemporary','المعاصر','Contemporary',10),
++ ('unknown','unknown','غير معروف','Unknown',11);
++
++INSERT INTO meters (slug, arabic_name, transliterated_name) VALUES
++ ('tawil','بحر الطويل','al-Tawil'), ('madid','بحر المديد','al-Madid'), ('basit','بحر البسيط','al-Basit'),
++ ('wafir','بحر الوافر','al-Wafir'), ('kamil','بحر الكامل','al-Kamil'), ('hazaj','بحر الهزج','al-Hazaj'),
++ ('rajaz','بحر الرجز','al-Rajaz'), ('ramal','بحر الرمل','al-Ramal'), ('sari','بحر السريع','al-Sari'),
++ ('munsarih','بحر المنسرح','al-Munsarih'), ('khafif','بحر الخفيف','al-Khafif'), ('mudari','بحر المضارع','al-Mudari'),
++ ('muqtadab','بحر المقتضب','al-Muqtadab'), ('mujtath','بحر المجتث','al-Mujtath'),
++ ('mutaqarib','بحر المتقارب','al-Mutaqarib'), ('mutadarik','بحر المتدارك','al-Mutadarik');
++
++INSERT INTO themes (slug, name_ar, name_en) VALUES
++ ('love','الحب','Love'), ('wisdom','الحكمة','Wisdom'), ('grief','الرثاء','Grief'), ('courage','الشجاعة','Courage'),
++ ('nature','الطبيعة','Nature'), ('religion','الدين','Religion'), ('society','المجتمع','Society'), ('identity','الهوية','Identity');
+diff --git a/server/db/pool.js b/server/db/pool.js
+new file mode 100644
+index 0000000..eb683a0
+--- /dev/null
++++ b/server/db/pool.js
+@@ -0,0 +1,38 @@
++const { Pool } = require('pg');
++const { dbConfig } = require('./config');
++
++let pool = null;
++
++function getPool() {
++  if (!pool) {
++    pool = new Pool({ ...dbConfig(), connectionTimeoutMillis: 5000 });
++    // An idle-client error must not crash the process. Messages carry no credentials.
++    pool.on('error', err => console.error('[db] idle client error:', err.message));
++  }
++  return pool;
++}
++
++async function withTransaction(fn) {
++  const client = await getPool().connect();
++  try {
++    await client.query('BEGIN');
++    const result = await fn(client);
++    await client.query('COMMIT');
++    return result;
++  } catch (err) {
++    await client.query('ROLLBACK').catch(() => {});
++    throw err;
++  } finally {
++    client.release();
++  }
++}
++
++async function closePool() {
++  if (pool) {
++    const current = pool;
++    pool = null;
++    await current.end();
++  }
++}
++
++module.exports = { getPool, withTransaction, closePool };
+diff --git a/server/index.js b/server/index.js
+index 7ddb839..e33201a 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -6,6 +6,17 @@ const path = require('path');
+ const app = express();
+ app.use(express.json());
+ 
++// The generator's data comes from the active backend, never from a static copy.
++app.get('/verses.js', async (req, res, next) => {
++  try {
++    const verses = await require('./routes/poetry').loadPublicVerses();
++    res.set('Cache-Control', 'no-store').type('application/javascript')
++      .send(`const VERSES = ${JSON.stringify(verses)};\n`);
++  } catch (err) {
++    next(err);
++  }
++});
++
+ // Serve only the approved frontend assets.
+ app.use(express.static(path.join(__dirname, '..', 'public')));
+ 
+diff --git a/server/lib/corpus.js b/server/lib/corpus.js
+new file mode 100644
+index 0000000..8e52b45
+--- /dev/null
++++ b/server/lib/corpus.js
+@@ -0,0 +1,23 @@
++const { policyFor } = require("./publicationPolicy");
++
++function seedEntries() {
++  return require("../data/seed/curated-verses.js");
++}
++
++function publishedSeedEntries() {
++  return seedEntries().filter(entry => {
++    const policy = policyFor(entry);
++    return policy.visibility === "public" && policy.publicationStatus === "published";
++  });
++}
++
++function battleSeedEntries({ mode = "casual" } = {}) {
++  if (mode !== "casual") return [];
++  return seedEntries().filter(entry => {
++    const policy = policyFor(entry);
++    return policy.visibility === "public" && policy.publicationStatus === "published"
++      && policy.battleEligible;
++  });
++}
++
++module.exports = { seedEntries, publishedSeedEntries, battleSeedEntries };
+diff --git a/server/lib/privacy.js b/server/lib/privacy.js
+new file mode 100644
+index 0000000..31220cd
+--- /dev/null
++++ b/server/lib/privacy.js
+@@ -0,0 +1,33 @@
++const { usePostgres } = require("../db/config");
++
++function matchesSnapshot(verse, snapshot) {
++  if (String(verse.id) !== String(snapshot.id)) return false;
++  let hasText = false;
++  if (snapshot.sadr !== undefined) {
++    hasText = true;
++    if ((verse.sadr ?? null) !== snapshot.sadr) return false;
++  }
++  if (snapshot.ajuz !== undefined) {
++    hasText = true;
++    if ((verse.ajuz ?? null) !== snapshot.ajuz) return false;
++  }
++  if (snapshot.text !== undefined && snapshot.text !== null) {
++    hasText = true;
++    const fullText = verse.text ?? `${verse.sadr || ""}\n${verse.ajuz || ""}`;
++    if (fullText !== snapshot.text) return false;
++  }
++  return hasText;
++}
++
++async function isPrivateSnapshot(snapshot, mode = "casual") {
++  if (!snapshot) return true;
++  if (snapshot.provenance === "user_generated" || snapshot.poet === "الشاعر") return true;
++  if (usePostgres()) {
++    const repository = require("../repositories/poetryRepository");
++    return !(await repository.isAllowedBattleSnapshot(snapshot, mode));
++  }
++  const { battleSeedEntries } = require("./corpus");
++  return !battleSeedEntries({ mode }).some(verse => matchesSnapshot(verse, snapshot));
++}
++
++module.exports = { isPrivateSnapshot };
+diff --git a/server/lib/publicationPolicy.js b/server/lib/publicationPolicy.js
+new file mode 100644
+index 0000000..07ce067
+--- /dev/null
++++ b/server/lib/publicationPolicy.js
+@@ -0,0 +1,22 @@
++/**
++ * Curated entries stay private until an explicit, reviewed per-ID override is added.
++ * Publication and battle eligibility are separate metadata decisions.
++ */
++const POLICY_OVERRIDES = new Map();
++
++function policyFor(entry) {
++  const id = Number(entry.id);
++  const reviewed = POLICY_OVERRIDES.get(id) || {};
++  return {
++    period: reviewed.period || 'unknown',
++    visibility: reviewed.visibility || 'private',
++    publicationStatus: reviewed.publicationStatus || 'pending_review',
++    copyrightStatus: reviewed.copyrightStatus || 'unknown',
++    provenanceStatus: reviewed.provenanceStatus || 'unknown',
++    battleEligible: reviewed.battleEligible === true,
++    battleCategories: Array.isArray(reviewed.battleCategories) ? [...reviewed.battleCategories] : [],
++    rankedEligible: reviewed.rankedEligible === true
++  };
++}
++
++module.exports = { policyFor };
+diff --git a/server/lib/textSearch.js b/server/lib/textSearch.js
+new file mode 100644
+index 0000000..a3ba7fb
+--- /dev/null
++++ b/server/lib/textSearch.js
+@@ -0,0 +1,11 @@
++// Search-index copy only. Stored poetry text is never altered.
++function normalizeText(s) {
++  return String(s || '')
++    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u0640]/g, '')
++    .replace(/[أإآٱ]/g, 'ا')
++    .replace(/ى/g, 'ي')
++    .replace(/\s+/g, ' ')
++    .trim();
++}
++
++module.exports = { normalizeText };
+diff --git a/server/repositories/battleRepository.js b/server/repositories/battleRepository.js
+new file mode 100644
+index 0000000..ba3d89c
+--- /dev/null
++++ b/server/repositories/battleRepository.js
+@@ -0,0 +1,4 @@
++const { usePostgres } = require('../db/config');
++
++// Chosen once at startup. No silent fallback: a database failure surfaces as an error.
++module.exports = usePostgres() ? require('./pgBattleRepository') : require('../lib/store');
+diff --git a/server/repositories/pgBattleRepository.js b/server/repositories/pgBattleRepository.js
+new file mode 100644
+index 0000000..9a7b68b
+--- /dev/null
++++ b/server/repositories/pgBattleRepository.js
+@@ -0,0 +1,59 @@
++const { getPool } = require('../db/pool');
++
++const num = v => (typeof v === 'number' ? v : null);
++
++async function saveMatch(match, db = getPool(), { insertOnly = false, legacySource = null } = {}) {
++  if (!match || !match.id) throw new Error('Match must have an id');
++  const conflict = insertOnly ? 'DO NOTHING' : `DO UPDATE SET mode=EXCLUDED.mode, status=EXCLUDED.status,
++    source_verse_id=EXCLUDED.source_verse_id, current_round=EXCLUDED.current_round, winner=EXCLUDED.winner,
++    player_mean=EXCLUDED.player_mean, ai_mean=EXCLUDED.ai_mean, created_at=EXCLUDED.created_at,
++    completed_at=EXCLUDED.completed_at, data=EXCLUDED.data`;
++  await db.query(
++    `INSERT INTO matches (id, mode, status, source_verse_id, current_round, winner, player_mean, ai_mean,
++       created_at, completed_at, legacy_source, data)
++     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (id) ${conflict}`,
++    [match.id, match.mode ?? null, match.status ?? null,
++      match.sourceVerseId != null ? String(match.sourceVerseId) : null,
++      match.currentRound ?? null, match.winner ?? null, num(match.playerMean), num(match.aiMean),
++      match.createdAt ?? null, match.completedAt ?? null, legacySource, JSON.stringify(match)]);
++  return { ...match };
++}
++
++async function saveRound(round, db = getPool(), { insertOnly = false, legacySource = null } = {}) {
++  if (!round || !round.id) throw new Error('Round must have an id');
++  const conflict = insertOnly ? 'DO NOTHING' : `DO UPDATE SET match_id=EXCLUDED.match_id,
++    round_number=EXCLUDED.round_number, status=EXCLUDED.status, player_score=EXCLUDED.player_score,
++    ai_score=EXCLUDED.ai_score, round_winner=EXCLUDED.round_winner, created_at=EXCLUDED.created_at,
++    completed_at=EXCLUDED.completed_at, data=EXCLUDED.data`;
++  await db.query(
++    `INSERT INTO battle_rounds (id, match_id, round_number, status, player_score, ai_score, round_winner,
++       created_at, completed_at, legacy_source, data)
++     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (id) ${conflict}`,
++    [round.id, round.matchId, round.roundNumber, round.status ?? null, num(round.playerScore),
++      num(round.aiScore), round.roundWinner ?? null, round.createdAt ?? null, round.completedAt ?? null,
++      legacySource, JSON.stringify(round)]);
++  return { ...round };
++}
++
++async function getMatch(id) {
++  const { rows } = await getPool().query('SELECT data FROM matches WHERE id = $1', [id]);
++  return rows[0]?.data ?? null;
++}
++
++async function getRound(id) {
++  const { rows } = await getPool().query('SELECT data FROM battle_rounds WHERE id = $1', [id]);
++  return rows[0]?.data ?? null;
++}
++
++async function getRoundsForMatch(matchId) {
++  const { rows } = await getPool().query(
++    'SELECT data FROM battle_rounds WHERE match_id = $1 ORDER BY round_number', [matchId]);
++  return rows.map(r => r.data);
++}
++
++async function getAllMatches() {
++  const { rows } = await getPool().query('SELECT data FROM matches ORDER BY created_at, id');
++  return rows.map(r => r.data);
++}
++
++module.exports = { saveMatch, saveRound, getMatch, getRound, getRoundsForMatch, getAllMatches };
+diff --git a/server/repositories/poetRepository.js b/server/repositories/poetRepository.js
+new file mode 100644
+index 0000000..a375166
+--- /dev/null
++++ b/server/repositories/poetRepository.js
+@@ -0,0 +1,13 @@
++const { normalizeText } = require('../lib/textSearch');
++
++async function getOrCreatePoet(db, name, periodSlug) {
++  await db.query(
++    `INSERT INTO poets (name, normalized_name, literary_period_id)
++     SELECT $1, $2, id FROM literary_periods WHERE slug = $3
++     ON CONFLICT (name) DO NOTHING`,
++    [name, normalizeText(name), periodSlug]);
++  const { rows } = await db.query('SELECT id FROM poets WHERE name = $1', [name]);
++  return rows[0].id;
++}
++
++module.exports = { getOrCreatePoet };
+diff --git a/server/repositories/poetryRepository.js b/server/repositories/poetryRepository.js
+new file mode 100644
+index 0000000..ca65113
+--- /dev/null
++++ b/server/repositories/poetryRepository.js
+@@ -0,0 +1,84 @@
++const { getPool, withTransaction } = require("../db/pool");
++
++const PUBLIC = "p.visibility = 'public' AND p.publication_status = 'published'";
++const SELECT = `
++  SELECT v.legacy_data, v.sadr, v.ajuz, v.text, v.unit_type, v.legacy_verse_id, v.id AS verse_id,
++         p.title, po.name AS poet, m.arabic_name AS bahr, v.verification_status,
++         v.rhyme_letter, v.rhyme_status, v.is_standalone_eligible, p.needs_verification, p.source_url
++  FROM verses v
++  JOIN poems p ON p.id = v.poem_id
++  LEFT JOIN poets po ON po.id = p.poet_id
++  LEFT JOIN meters m ON m.id = v.bahr_id
++  WHERE ${PUBLIC}`;
++
++function toVerse(row) {
++  const stanza = row.unit_type === "stanza";
++  return {
++    ...(row.legacy_data || { provenance: "community" }),
++    id: row.legacy_verse_id ?? row.verse_id,
++    type: row.unit_type,
++    poet: row.poet,
++    poem: row.title,
++    ...(stanza ? { text: row.text } : { sadr: row.sadr, ajuz: row.ajuz }),
++    bahr: row.bahr,
++    bahrStatus: row.verification_status,
++    rhyme: row.rhyme_letter,
++    rhymeStatus: row.rhyme_status,
++    standalone: row.is_standalone_eligible,
++    needsVerification: row.needs_verification,
++    source_url: row.source_url || ""
++  };
++}
++
++async function listPublicVerses() {
++  const { rows } = await getPool().query(`${SELECT} ORDER BY v.legacy_verse_id, p.created_at, v.verse_order`);
++  return rows.map(toVerse);
++}
++
++async function listBattleVerses(category = "mixed", mode = "casual") {
++  if (!["casual", "ranked"].includes(mode)) return [];
++  const { rows } = await getPool().query(
++    `${SELECT} AND p.battle_eligible AND $1 = ANY(p.battle_categories)
++       AND ($2 <> 'ranked' OR (p.ranked_battle_eligible
++         AND v.verification_status = 'verified' AND NOT p.needs_verification))
++       ORDER BY v.legacy_verse_id`,
++    [category, mode]);
++  return rows.map(toVerse);
++}
++
++async function isAllowedBattleSnapshot(snapshot, mode = "casual") {
++  if (!snapshot || snapshot.id === undefined || !["casual", "ranked"].includes(mode)) return false;
++  const { rows } = await getPool().query(
++    `${SELECT} AND p.battle_eligible AND ($2 <> 'ranked' OR (p.ranked_battle_eligible
++       AND v.verification_status = 'verified' AND NOT p.needs_verification))
++       AND (v.legacy_verse_id::text = $1 OR v.id::text = $1)`,
++    [String(snapshot.id), mode]);
++  return rows.some(row => {
++    const stanza = row.unit_type === "stanza";
++    if (snapshot.sadr !== undefined && (row.sadr ?? null) !== snapshot.sadr) return false;
++    if (snapshot.ajuz !== undefined && (row.ajuz ?? null) !== snapshot.ajuz) return false;
++    if (snapshot.text !== undefined && snapshot.text !== null) {
++      const fullText = stanza ? row.text : `${row.sadr || ""}\n${row.ajuz || ""}`;
++      if (fullText !== snapshot.text) return false;
++    }
++    return snapshot.sadr !== undefined || snapshot.ajuz !== undefined || snapshot.text !== undefined;
++  });
++}
++
++async function publishPoem(poemId, actorId) {
++  return withTransaction(async db => {
++    const { rows } = await db.query(
++      "SELECT publication_status, submitted_by_user_id FROM poems WHERE id = $1 FOR UPDATE", [poemId]);
++    if (!rows[0] || !actorId || rows[0].submitted_by_user_id !== actorId) {
++      throw new Error("Poem not found or not owned by actor");
++    }
++    await db.query(
++      `UPDATE poems SET visibility = 'public', publication_status = 'published',
++       published_at = now(), updated_at = now() WHERE id = $1`, [poemId]);
++    await db.query(
++      `INSERT INTO poem_moderation_events (poem_id, reviewer_user_id, action, previous_status, new_status)
++       VALUES ($1, $2, 'owner_publish', $3, 'published')`, [poemId, actorId, rows[0].publication_status]);
++  });
++}
++
++module.exports = { listPublicVerses, listBattleVerses, isAllowedBattleSnapshot, publishPoem };
+diff --git a/server/repositories/userRepository.js b/server/repositories/userRepository.js
+new file mode 100644
+index 0000000..b405bc1
+--- /dev/null
++++ b/server/repositories/userRepository.js
+@@ -0,0 +1,9 @@
++async function ensureOwner(db) {
++  await db.query(
++    `INSERT INTO users (username, display_name, role) VALUES ('owner', 'Owner', 'owner')
++     ON CONFLICT (username) DO NOTHING`);
++  const { rows } = await db.query("SELECT id FROM users WHERE username = 'owner'");
++  return rows[0].id;
++}
++
++module.exports = { ensureOwner };
+diff --git a/server/routes/battles.js b/server/routes/battles.js
+index 7c6928c..90b5be6 100644
+--- a/server/routes/battles.js
++++ b/server/routes/battles.js
+@@ -15,8 +15,9 @@ const {
+   getMatch,
+   saveRound,
+   getRoundsForMatch
+-} = require('../lib/store');
+-const { selectChallenge } = require('./poetry');
++} = require('../repositories/battleRepository');
++const { getChallenge } = require('./poetry');
++const { isPrivateSnapshot } = require('../lib/privacy');
+ 
+ const router = express.Router();
+ 
+@@ -83,7 +84,7 @@ router.post('/', battleLimiter, async (req, res, next) => {
+ 
+     const { mode, source, difficulty, hintsEnabled } = parseResult.data;
+ 
+-    const sourceVerse = selectChallenge({ source, mode, difficulty });
++    const sourceVerse = await getChallenge({ source, mode, difficulty });
+     if (!sourceVerse) {
+       return res.status(404).json({
+         error: {
+@@ -141,7 +142,8 @@ router.post('/', battleLimiter, async (req, res, next) => {
+ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, async (req, res, next) => {
+   try {
+     const match = await getMatch(req.params.matchId);
+-    if (!match) {
++    // A match built on private poetry is reported as absent; its stored data is kept.
++    if (!match || await isPrivateSnapshot(match.sourceVerse, match.mode)) {
+       return res.status(404).json({
+         error: {
+           code: 'MATCH_NOT_FOUND',
+@@ -507,7 +509,8 @@ router.post('/:matchId/rounds/:roundNumber/player-verse', submissionLimiter, asy
+ router.get('/:matchId', async (req, res, next) => {
+   try {
+     const match = await getMatch(req.params.matchId);
+-    if (!match) {
++    // A match built on private poetry is reported as absent; its stored data is kept.
++    if (!match || await isPrivateSnapshot(match.sourceVerse, match.mode)) {
+       return res.status(404).json({
+         error: {
+           code: 'MATCH_NOT_FOUND',
+@@ -546,7 +549,8 @@ router.get('/:matchId', async (req, res, next) => {
+ router.post('/:matchId/abandon', async (req, res, next) => {
+   try {
+     const match = await getMatch(req.params.matchId);
+-    if (!match) {
++    // A match built on private poetry is reported as absent; its stored data is kept.
++    if (!match || await isPrivateSnapshot(match.sourceVerse, match.mode)) {
+       return res.status(404).json({
+         error: {
+           code: 'MATCH_NOT_FOUND',
+diff --git a/server/routes/poetry.js b/server/routes/poetry.js
+index 51d50f8..bd29beb 100644
+--- a/server/routes/poetry.js
++++ b/server/routes/poetry.js
+@@ -1,5 +1,7 @@
+ const express = require('express');
+ const router = express.Router();
++const { publishedSeedEntries, battleSeedEntries } = require('../lib/corpus');
++const { usePostgres } = require('../db/config');
+ 
+ const PRIVATE_POET_MARKERS = new Set(['الشاعر', '—']);
+ 
+@@ -17,8 +19,12 @@ function isPublicVerse(v) {
+  * Loads the public poetry corpus, excluding any personal/unpublished entries.
+  */
+ function getPublicVerses() {
+-  const VERSES = require('../../public/verses.js');
+-  return VERSES.filter(isPublicVerse);
++  return publishedSeedEntries().filter(isPublicVerse);
++}
++
++async function loadPublicVerses() {
++  if (!usePostgres()) return getPublicVerses();
++  return require('../repositories/poetryRepository').listPublicVerses();
+ }
+ 
+ function getBaytParts(v) {
+@@ -61,8 +67,8 @@ function formatPoetryVerse(v) {
+   };
+ }
+ 
+-function selectRandomVerse({ excludeId = null } = {}) {
+-  const pool = getPublicVerses().filter(v => v.standalone === true);
++function selectRandomVerse({ excludeId = null, verses = getPublicVerses() } = {}) {
++  const pool = verses.filter(v => v.standalone === true);
+   if (pool.length === 0) return null;
+ 
+   const candidates = (excludeId !== null && pool.length > 1)
+@@ -86,8 +92,8 @@ function selectRandomVerse({ excludeId = null } = {}) {
+   };
+ }
+ 
+-function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'beginner' } = {}) {
+-  let filtered = getPublicVerses();
++function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'beginner', verses = battleSeedEntries({ mode }) } = {}) {
++  let filtered = verses;
+ 
+   // 1. Filter by provenance (personal poems are already excluded by getPublicVerses)
+   if (source === 'curated') {
+@@ -113,9 +119,18 @@ function selectChallenge({ source = 'mixed', mode = 'casual', difficulty = 'begi
+   return formatPoetryVerse(selected);
+ }
+ 
++// Battle prompts require explicit eligibility, which is separate from being public.
++async function getChallenge(options) {
++  if (!usePostgres()) return selectChallenge({ ...options, verses: battleSeedEntries({ mode: options.mode }) });
++  const verses = await require('../repositories/poetryRepository').listBattleVerses('mixed', options.mode);
++  return selectChallenge({ ...options, verses });
++}
++
+ // GET /api/poetry/random
+-router.get('/random', (req, res) => {
+-  const verse = selectRandomVerse({ excludeId: req.query.excludeId || null });
++router.get('/random', async (req, res, next) => {
++  let verses;
++  try { verses = await loadPublicVerses(); } catch (err) { return next(err); }
++  const verse = selectRandomVerse({ excludeId: req.query.excludeId || null, verses });
+   if (!verse) {
+     return res.status(404).json({
+       error: {
+@@ -130,10 +145,11 @@ router.get('/random', (req, res) => {
+ });
+ 
+ // GET /api/poetry/challenge
+-router.get('/challenge', (req, res) => {
++router.get('/challenge', async (req, res, next) => {
+   const { source = 'mixed', mode = 'casual', difficulty = 'beginner' } = req.query;
+ 
+-  const verse = selectChallenge({ source, mode, difficulty });
++  let verse;
++  try { verse = await getChallenge({ source, mode, difficulty }); } catch (err) { return next(err); }
+   if (!verse) {
+     return res.status(404).json({
+       error: {
+@@ -150,6 +166,8 @@ router.get('/challenge', (req, res) => {
+ module.exports = router;
+ module.exports.isPublicVerse = isPublicVerse;
+ module.exports.getPublicVerses = getPublicVerses;
++module.exports.loadPublicVerses = loadPublicVerses;
++module.exports.getChallenge = getChallenge;
+ module.exports.selectRandomVerse = selectRandomVerse;
+ module.exports.selectChallenge = selectChallenge;
+ module.exports.formatPoetryVerse = formatPoetryVerse;
+diff --git a/tests/db.test.js b/tests/db.test.js
+new file mode 100644
+index 0000000..1a300e9
+--- /dev/null
++++ b/tests/db.test.js
+@@ -0,0 +1,311 @@
++require("dotenv").config();
++const test = require("node:test");
++const assert = require("node:assert/strict");
++const fs = require("node:fs");
++const path = require("node:path");
++const crypto = require("node:crypto");
++const { Client } = require("pg");
++const { dbConfig, assertAdminTarget } = require("../server/db/config");
++
++const url = process.env.TEST_DATABASE_URL;
++const configuredName = process.env.TEST_DATABASE_NAME;
++const disposableAck = process.env.TEST_DATABASE_DISPOSABLE;
++const hasAnyTestSetting = Boolean(url || configuredName || disposableAck);
++const expectedName = "maidan_al_shiir_test";
++const matchesPath = path.resolve(__dirname, "..", "server", "data", "matches.json");
++const personalPath = path.resolve(__dirname, "..", "server", "data", "personal-poems.json");
++
++test("database config requires explicit SSL for remote hosts and keeps loopback local", () => {
++  assert.equal(dbConfig({
++    DATABASE_URL: "postgresql://user@127.0.0.1:5432/maidan"
++  }).ssl, false);
++  assert.throws(() => dbConfig({
++    DATABASE_URL: "postgresql://user@db.example:5432/maidan"
++  }), /PGSSLMODE=require or verify-full/);
++  assert.equal(dbConfig({
++    DATABASE_URL: "postgresql://user@db.example:5432/maidan?sslmode=verify-full"
++  }).ssl.rejectUnauthorized, true);
++  assert.equal(dbConfig({
++    PGHOST: "db.example",
++    PGDATABASE: "maidan",
++    PGUSER: "user",
++    PGSSLMODE: "require"
++  }).ssl.rejectUnauthorized, false);
++});
++
++test("administrative target guard enforces database, role, and loopback", async () => {
++  const clientFor = target => ({ query: async () => ({ rows: [target] }) });
++  const base = {
++    database: "maidan",
++    username: "app",
++    server_address: "127.0.0.1",
++    is_superuser: false
++  };
++  await assert.rejects(assertAdminTarget(clientFor(base), {}), /DB_EXPECTED_DATABASE/);
++  await assert.rejects(assertAdminTarget(clientFor(base), { DB_EXPECTED_DATABASE: "other" }),
++    /does not match/);
++  await assert.rejects(assertAdminTarget(clientFor({ ...base, is_superuser: true }),
++    { DB_EXPECTED_DATABASE: "maidan" }), /must not use a PostgreSQL superuser/);
++  await assert.rejects(assertAdminTarget(clientFor({ ...base, server_address: "10.0.0.5" }),
++    { DB_EXPECTED_DATABASE: "maidan" }), /require a loopback/);
++  assert.deepEqual(await assertAdminTarget(clientFor(base), { DB_EXPECTED_DATABASE: "maidan" }), base);
++});
++
++function validateTestUrl(value) {
++  const target = new URL(value);
++  assert.ok(["postgres:", "postgresql:"].includes(target.protocol),
++    "TEST_DATABASE_URL must be PostgreSQL");
++  assert.equal(configuredName, expectedName,
++    "TEST_DATABASE_NAME must be maidan_al_shiir_test");
++  assert.equal(decodeURIComponent(target.pathname.slice(1)), expectedName,
++    "TEST_DATABASE_URL must target maidan_al_shiir_test");
++  assert.ok(["localhost", "127.0.0.1", "::1", "[::1]"].includes(target.hostname.toLowerCase()),
++    "TEST_DATABASE_URL must use localhost");
++  assert.ok(target.port && Number(target.port) > 0 && Number(target.port) <= 65535,
++    "TEST_DATABASE_URL must specify a valid local port");
++  assert.ok(target.username, "TEST_DATABASE_URL must specify a login");
++  assert.equal(disposableAck, "I_UNDERSTAND_THIS_IS_DISPOSABLE",
++    "TEST_DATABASE_DISPOSABLE acknowledgement is required");
++  for (const key of ["options", "service", "host"]) {
++    assert.equal(target.searchParams.has(key), false,
++      `TEST_DATABASE_URL must not override ${key}`);
++  }
++  return target;
++}
++
++test("PostgreSQL integration", {
++  skip: hasAnyTestSetting ? false : "Dedicated local test database not configured"
++}, async t => {
++  assert.ok(url && configuredName && disposableAck,
++    "All disposable database settings are required");
++  const target = validateTestUrl(url);
++  const sourceHistory = JSON.parse(fs.readFileSync(matchesPath, "utf8"));
++  assert.ok(Array.isArray(sourceHistory.matches) && Array.isArray(sourceHistory.rounds),
++    "Actual matches.json must contain matches and rounds arrays");
++  const personal = JSON.parse(fs.readFileSync(personalPath, "utf8"));
++  assert.ok(Array.isArray(personal.poems), "personal-poems.json must contain a poems array");
++
++  const schema = `m3_test_${crypto.randomBytes(8).toString("hex")}`;
++  const adminClient = new Client({
++    connectionString: target.toString(),
++    connectionTimeoutMillis: 5000
++  });
++  let schemaCreated = false;
++  let connected = false;
++  let closePool = null;
++
++  try {
++    await adminClient.connect();
++    connected = true;
++    const identity = (await adminClient.query(`
++      SELECT current_database() AS database,
++             inet_server_addr()::text AS server_address,
++             current_setting('server_version_num') AS server_version,
++             COALESCE((SELECT rolsuper FROM pg_roles WHERE rolname = current_user), false) AS is_superuser
++    `)).rows[0];
++    assert.equal(identity.database, expectedName, "Connected to an unexpected database");
++    assert.ok(["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(identity.server_address),
++      "PostgreSQL server address is not loopback");
++    assert.equal(identity.is_superuser, false,
++      "The test login must not be a PostgreSQL superuser");
++    assert.match(identity.server_version, /^18\d{4,}$/, "PostgreSQL 18 is required");
++
++    await adminClient.query(`CREATE SCHEMA "${schema}"`);
++    schemaCreated = true;
++    target.searchParams.set("options", `-c search_path=${schema},public`);
++    process.env.DATABASE_URL = target.toString();
++    process.env.DB_EXPECTED_DATABASE = expectedName;
++    process.env.DATA_BACKEND = "postgres";
++    process.env.STORE_PATH = matchesPath;
++
++    const { getPool, closePool: close } = require("../server/db/pool");
++    closePool = close;
++    const { migrate } = require("../server/db/migrate");
++    const { runImport } = require("../server/db/import");
++    const poetry = require("../server/repositories/poetryRepository");
++    const battles = require("../server/repositories/pgBattleRepository");
++    const q = async (sql, args) => (await getPool().query(sql, args)).rows;
++
++    assert.equal((await q("SELECT current_schema() AS schema"))[0].schema, schema,
++      "Test connection escaped its owned schema");
++
++    await t.test("migrations apply once", async () => {
++      assert.equal((await migrate()).length, 2);
++      assert.deepEqual(await migrate(), []);
++    });
++
++    await t.test("imports actual sources exactly and is repeatable", async () => {
++      const first = await runImport();
++      assert.deepEqual(first, {
++        curatedPoems: 39,
++        curatedVerses: 39,
++        personalPoems: personal.poems.length,
++        personalStanzas: personal.poems.reduce((n, poem) => n + poem.stanzas.length, 0),
++        matches: sourceHistory.matches.length,
++        rounds: sourceHistory.rounds.length
++      });
++
++      const counts = async () => (await q(`SELECT
++        (SELECT count(*) FROM poems WHERE legacy_source='curated') AS curated_poems,
++        (SELECT count(*) FROM verses v JOIN poems p ON p.id=v.poem_id WHERE p.legacy_source='curated') AS curated_verses,
++        (SELECT count(*) FROM poems WHERE legacy_source='personal') AS personal_poems,
++        (SELECT count(*) FROM verses v JOIN poems p ON p.id=v.poem_id WHERE p.legacy_source='personal') AS personal_stanzas,
++        (SELECT count(*) FROM matches WHERE legacy_source='matches.json') AS matches,
++        (SELECT count(*) FROM battle_rounds WHERE legacy_source='matches.json') AS rounds`))[0];
++      const before = await counts();
++      assert.equal(Number(before.curated_poems), first.curatedPoems);
++      assert.equal(Number(before.curated_verses), first.curatedVerses);
++      assert.equal(Number(before.personal_poems), first.personalPoems);
++      assert.equal(Number(before.personal_stanzas), first.personalStanzas);
++      assert.equal(Number(before.matches), sourceHistory.matches.length);
++      assert.equal(Number(before.rounds), sourceHistory.rounds.length);
++
++      for (const match of sourceHistory.matches) {
++        assert.deepEqual(await battles.getMatch(match.id), match);
++      }
++      for (const round of sourceHistory.rounds) {
++        assert.deepEqual(await battles.getRound(round.id), round);
++      }
++
++      const firstMatch = sourceHistory.matches[0];
++      await q("UPDATE matches SET data = data || $1::jsonb WHERE id = $2",
++        [JSON.stringify({ verification_probe: true }), firstMatch.id]);
++      await assert.rejects(runImport(), /Verification failed/,
++        "A conflicting record must not be silently accepted or overwritten");
++      assert.equal((await battles.getMatch(firstMatch.id)).verification_probe, true,
++        "Failed import must leave the pre-existing mismatched row untouched");
++      await q("UPDATE matches SET data = $1::jsonb WHERE id = $2",
++        [JSON.stringify(firstMatch), firstMatch.id]);
++
++      await runImport();
++      assert.deepEqual(await counts(), before, "Repeat import must not create duplicates");
++    });
++
++    await t.test("private curated poems stay out of public and random endpoints", async () => {
++      const seed = require("../server/data/seed/curated-verses");
++      const privateEntry = seed.find(verse => verse.id === 1);
++      const privateText = `${privateEntry.sadr}\n${privateEntry.ajuz}`;
++      assert.equal((await poetry.listPublicVerses()).length, 0);
++      assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 0);
++      const app = require("../server/index");
++      const server = await new Promise(resolve => {
++        const listening = app.listen(0, () => resolve(listening));
++      });
++      const base = `http://127.0.0.1:${server.address().port}`;
++      try {
++        const random = await fetch(`${base}/api/poetry/random`);
++        assert.equal(random.status, 404);
++        assert.equal((await random.text()).includes(privateText), false);
++        const challenge = await fetch(`${base}/api/poetry/challenge`);
++        assert.equal(challenge.status, 404);
++        assert.equal((await challenge.text()).includes(privateText), false);
++        const versesJs = await fetch(`${base}/verses.js`).then(response => response.text());
++        const served = new Function(`${versesJs}; return VERSES;`)();
++        assert.deepEqual(served, []);
++        const serialized = JSON.stringify(served);
++        for (const verse of seed) {
++          assert.equal(serialized.includes(String(verse.id)), false);
++          for (const text of [verse.sadr, verse.ajuz, verse.text]) {
++            if (text) assert.equal(serialized.includes(text), false);
++          }
++        }
++        for (const poem of personal.poems) {
++          assert.equal(serialized.includes(String(poem.id)), false);
++          assert.equal(serialized.includes(poem.title), false);
++          for (const stanza of poem.stanzas) {
++            assert.equal(serialized.includes(String(stanza.id)), false);
++            assert.equal(serialized.includes(stanza.text), false);
++          }
++        }
++      } finally {
++        await new Promise(resolve => server.close(resolve));
++      }
++    });
++
++    await t.test("publication and battle eligibility require separate metadata", async () => {
++      await q("UPDATE poems SET visibility='public' WHERE legacy_source='curated' AND legacy_id=1");
++      assert.equal((await poetry.listPublicVerses()).length, 0,
++        "Visibility without published status must remain hidden");
++      await q(`UPDATE poems SET publication_status='published', copyright_status='public_domain'
++        WHERE legacy_source='curated' AND legacy_id=1`);
++      const publicVerses = await poetry.listPublicVerses();
++      assert.equal(publicVerses.length, 1);
++      assert.equal(String(publicVerses[0].id), "1");
++      assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 0,
++        "Publication must not grant battle eligibility");
++      await q(`UPDATE poems SET battle_eligible=true, battle_categories=ARRAY['mixed']::text[]
++        WHERE legacy_source='curated' AND legacy_id=1`);
++      assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 1);
++      assert.equal((await poetry.listBattleVerses("mixed", "ranked")).length, 0);
++      assert.equal((await poetry.listBattleVerses("community", "casual")).length, 0);
++      await assert.rejects(q(
++        "UPDATE poems SET battle_categories = ARRAY['community']::text[] WHERE legacy_source='personal' AND legacy_id=1"),
++      /community_requires_consent/);
++      await assert.rejects(q(
++        "UPDATE poems SET battle_eligible=true WHERE legacy_source='personal' AND legacy_id=1"),
++      /battle_requires_public|submitted_poem_battle_requires_review/);
++    });
++
++    await t.test("private match snapshots are hidden from retrieval and rejected by actions", async () => {
++      const privateEntry = require("../server/data/seed/curated-verses").find(verse => verse.id === 2);
++      const privateText = `${privateEntry.sadr}\n${privateEntry.ajuz}`;
++      const matchId = "m3-test-private-snapshot";
++      await battles.saveMatch({
++        id: matchId,
++        mode: "casual",
++        status: "completed",
++        sourceVerseId: String(privateEntry.id),
++        sourceVerse: {
++          id: privateEntry.id,
++          sadr: privateEntry.sadr,
++          ajuz: privateEntry.ajuz,
++          text: privateText,
++          poet: privateEntry.poet,
++          provenance: "curated"
++        }
++      });
++      const app = require("../server/index");
++      const server = await new Promise(resolve => {
++        const listening = app.listen(0, () => resolve(listening));
++      });
++      const base = `http://127.0.0.1:${server.address().port}`;
++      try {
++        const retrieval = await fetch(`${base}/api/battles/${matchId}`);
++        assert.equal(retrieval.status, 404);
++        assert.equal((await retrieval.text()).includes(privateText), false);
++        const submission = await fetch(`${base}/api/battles/${matchId}/rounds/1/player-verse`, {
++          method: "POST",
++          headers: { "content-type": "application/json" },
++          body: JSON.stringify({ verse: "test" })
++        });
++        assert.equal(submission.status, 404);
++        assert.equal((await submission.text()).includes(privateText), false);
++        const abandonment = await fetch(`${base}/api/battles/${matchId}/abandon`, { method: "POST" });
++        assert.equal(abandonment.status, 404);
++        assert.equal((await abandonment.text()).includes(privateText), false);
++      } finally {
++        await new Promise(resolve => server.close(resolve));
++      }
++    });
++
++    await t.test("publishing a personal draft does not grant battle eligibility", async () => {
++      const [poem] = await q(
++        "SELECT id, submitted_by_user_id AS owner FROM poems WHERE legacy_source='personal' AND legacy_id=1");
++      const { publishPoem } = require("../server/repositories/poetryRepository");
++      await assert.rejects(publishPoem(poem.id, null), /not owned/);
++      await publishPoem(poem.id, poem.owner);
++      assert.equal((await poetry.listPublicVerses()).length, 1 + personal.poems[0].stanzas.length);
++      assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 1);
++    });
++  } finally {
++    try {
++      if (closePool) await closePool();
++    } finally {
++      try {
++        if (schemaCreated) await adminClient.query(`DROP SCHEMA "${schema}" CASCADE`);
++      } finally {
++        if (connected) await adminClient.end();
++      }
++    }
++  }
++});
+diff --git a/tests/generator.test.js b/tests/generator.test.js
+index 18feb8c..2bcc984 100644
+--- a/tests/generator.test.js
++++ b/tests/generator.test.js
+@@ -6,7 +6,8 @@ const os = require('node:os');
+ const path = require('node:path');
+ const express = require('express');
+ 
+-const VERSES = require('../public/verses');
++process.env.DATA_BACKEND = 'file';
++const VERSES = require('../server/data/seed/curated-verses');
+ const {
+   isPublicStandaloneVerse,
+   getPublicPool,
+@@ -33,3 +34,3 @@
+
+-test('verses.js exports non-empty array of public-only valid verses', () => {
++test('curated seed retains all 39 source entries without changing their shape', () => {
+   assert.ok(Array.isArray(VERSES));
+@@ -113,15 +114,6 @@
+-test('selectChallenge selects valid challenges for casual mode and excludes personal poems in all sources', () => {
+-  for (const source of ['mixed', 'curated', 'existing_generator']) {
+-    for (let i = 0; i < 60; i++) {
+-      const challenge = selectChallenge({ source, mode: 'casual' });
+-      assert.ok(challenge);
+-      assert.equal(challenge.type, 'bayt');
+-      assert.ok(challenge.sadr);
+-      assert.ok(challenge.ajuz);
+-      assert.notEqual(challenge.provenance, 'user_generated');
+-      assert.equal(PERSONAL_TITLES.includes(challenge.poemTitle), false);
+-      assert.ok(Number(challenge.id) < 100);
+-    }
+-  }
+-});
++test('unapproved curated entries remain unavailable to public challenges', () => {
++  for (const source of ['mixed', 'curated', 'existing_generator']) {
++    assert.equal(selectChallenge({ source, mode: 'casual' }), null);
++  }
++});
+ 
+@@ -133,4 +125,4 @@
+ test('selectChallenge handles source filtering accurately', () => {
+   const curated = selectChallenge({ source: 'curated', mode: 'casual' });
+-  assert.equal(curated.provenance, 'curated');
++  assert.equal(curated, null);
+ });
+@@ -137,13 +129,7 @@ test('selectChallenge handles source filtering accurately', () => {
+ 
+-test('selectRandomVerse returns public standalone verses and respects excludeId', () => {
++test('selectRandomVerse withholds curated entries until approval', () => {
+   const publicList = getPublicVerses();
+-  assert.equal(publicList.length, 39);
++  assert.equal(publicList.length, 0);
+ 
+-  for (let i = 0; i < 50; i++) {
+-    const verse = selectRandomVerse({ excludeId: 1 });
+-    assert.ok(verse);
+-    assert.notEqual(verse.id, 1);
+-    assert.notEqual(verse.provenance, 'user_generated');
+-    assert.equal(PERSONAL_TITLES.includes(verse.poem), false);
+-  }
++  assert.equal(selectRandomVerse(), null);
+ });
+@@ -197,7 +183,7 @@ test('HTTP routes serve generator page, block private file access, and isolate e
+ 
+   const app = express();
+   app.use(express.json());
+-  app.use(express.static(path.join(__dirname, '..', 'public')));
++  app.use(require('../server/index')); // real app: dynamic /verses.js and static files
+   app.use('/api/poetry', require('../server/routes/poetry'));
+   app.use('/api/battles', require('../server/routes/battles'));
+ 
+@@ -218,6 +204,16 @@ test('HTTP routes serve generator page, block private file access, and isolate e
+     assert.equal(genHtml.includes('src="verses.js"'), true);
+     assert.equal(genHtml.includes('src="app.js"'), true);
+ 
++    const versesJs = await fetch(`${baseUrl}/verses.js`).then(r => r.text());
++    const served = new Function(`${versesJs}; return VERSES;`)();
++    assert.deepEqual(served, []);
++    const servedText = JSON.stringify(served);
++    for (const verse of VERSES) {
++      assert.equal(servedText.includes(String(verse.id)), false);
++      assert.equal(servedText.includes(verse.sadr || verse.text || ''), false);
++      assert.equal(servedText.includes(verse.ajuz || ''), false);
++    }
++
+     const privateRes1 = await fetch(`${baseUrl}/personal-poems.json`);
+     assert.equal(privateRes1.status, 404);
+     const privateRes2 = await fetch(`${baseUrl}/data/personal-poems.json`);
+@@ -226,12 +222,3 @@
+-    for (let i = 0; i < 20; i++) {
+-      const randData = await fetch(`${baseUrl}/api/poetry/random`).then(r => r.json());
+-      assert.ok(randData.verse);
+-      assert.notEqual(randData.verse.provenance, 'user_generated');
+-      assert.equal(PERSONAL_TITLES.includes(randData.verse.poem), false);
+-
+-      const chalData = await fetch(`${baseUrl}/api/poetry/challenge?source=mixed&mode=casual`).then(r => r.json());
+-      assert.ok(chalData.verse);
+-      assert.notEqual(chalData.verse.provenance, 'user_generated');
+-      assert.equal(PERSONAL_TITLES.includes(chalData.verse.poemTitle), false);
+-    }
++    assert.equal((await fetch(`${baseUrl}/api/poetry/random`)).status, 404);
++    assert.equal((await fetch(`${baseUrl}/api/poetry/challenge?source=mixed&mode=casual`)).status, 404);
+ 
+@@ -238,10 +225,7 @@
+-    const battleRes = await fetch(`${baseUrl}/api/battles`, {
+-      method: 'POST',
+-      headers: { 'content-type': 'application/json' },
+-      body: JSON.stringify({ mode: 'casual', source: 'mixed', difficulty: 'beginner' })
+-    });
+-    assert.equal(battleRes.status, 201);
+-    const battleData = await battleRes.json();
+-    assert.notEqual(battleData.sourceVerse.provenance, 'user_generated');
+-    assert.equal(PERSONAL_TITLES.includes(battleData.sourceVerse.poemTitle), false);
++    const battleRes = await fetch(`${baseUrl}/api/battles`, {
++      method: 'POST',
++      headers: { 'content-type': 'application/json' },
++      body: JSON.stringify({ mode: 'casual', source: 'mixed', difficulty: 'beginner' })
++    });
++    assert.equal(battleRes.status, 404);
+   } finally {

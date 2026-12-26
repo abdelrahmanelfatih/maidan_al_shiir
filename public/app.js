@@ -1,47 +1,49 @@
-const PRIVATE_POET_MARKERS = new Set(["الشاعر", "—"]);
-
-function isPublicStandaloneVerse(verse) {
-  return Boolean(
-    verse &&
-    verse.standalone === true &&
-    verse.provenance !== "user_generated" &&
-    !PRIVATE_POET_MARKERS.has(verse.poet)
-  );
-}
-
-function getPublicPool(verses) {
-  return Array.isArray(verses) ? verses.filter(isPublicStandaloneVerse) : [];
-}
-
-function pickRandomFromPool(pool, lastId = null) {
-  if (!Array.isArray(pool) || pool.length === 0) return null;
-  const candidates = pool.length > 1 ? pool.filter((v) => v.id !== lastId) : pool;
-  const active = candidates.length > 0 ? candidates : pool;
-  return active[Math.floor(Math.random() * active.length)];
+async function requestRandomVerse(lastId = null, fetcher = fetch) {
+  const query = lastId === null ? "" : `?excludeId=${encodeURIComponent(lastId)}`;
+  let response;
+  try {
+    response = await fetcher(`/api/poetry/random${query}`, {
+      headers: { Accept: "application/json" }
+    });
+  } catch {
+    throw new Error("تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى.");
+  }
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("تعذر قراءة استجابة الخادم.");
+  }
+  if (!response.ok) {
+    const error = new Error(data?.error?.message || "تعذر تحميل بيت الشعر.");
+    error.code = data?.error?.code;
+    throw error;
+  }
+  if (!data?.verse) throw new Error("لم يُرجع الخادم بيتًا شعريًا صالحًا.");
+  return data.verse;
 }
 
 function formatVerseDisplay(verse) {
   if (!verse) {
     return {
       mode: "empty",
-      sadr: "لا توجد أبيات",
+      sadr: "لا توجد أبيات منشورة ومتاحة حاليًا",
       ajuz: "",
       stanza: "",
-      attribution: "أضف أبياتًا في verses.js"
+      attribution: ""
     };
   }
 
-  const poet = PRIVATE_POET_MARKERS.has(verse.poet)
-    ? "مجهول"
-    : (verse.poet || "مجهول");
-  const attribution = verse.poem ? `${poet} — ${verse.poem}` : poet;
+  const poet = verse.poet || "مجهول";
+  const poem = verse.poem || verse.poemTitle;
+  const attribution = poem ? `${poet} — ${poem}` : poet;
 
   if (verse.type === "stanza" || (!verse.sadr && !verse.ajuz && verse.text)) {
     return {
       mode: "stanza",
       sadr: "",
       ajuz: "",
-      stanza: String(verse.text || "").trim(),
+      stanza: String(verse.text || ""),
       attribution
     };
   }
@@ -63,20 +65,36 @@ if (typeof document !== "undefined") {
   const attributionEl = document.getElementById("attribution");
   const nextBtn       = document.getElementById("next");
 
-  const sourceVerses = typeof VERSES !== "undefined" ? VERSES : [];
-  const pool = getPublicPool(sourceVerses);
-  console.log(`[bayt] loaded ${sourceVerses.length} verses, ${pool.length} standalone`);
-
   let lastId = null;
 
-  function showVerse() {
-    const verse = pickRandomFromPool(pool, lastId);
-    if (verse) {
+  async function showVerse() {
+    nextBtn.disabled = true;
+    baytEl.setAttribute("aria-busy", "true");
+    sadrEl.textContent = "جاري تحميل بيت الشعر...";
+    ajuzEl.textContent = "";
+    stanzaEl.textContent = "";
+    attributionEl.textContent = "";
+
+    let display;
+    try {
+      const verse = await requestRandomVerse(lastId);
       lastId = verse.id;
-      console.log("[bayt] showing", verse);
+      display = formatVerseDisplay(verse);
+    } catch (err) {
+      display = err.code === "NO_VERSE_AVAILABLE"
+        ? formatVerseDisplay(null)
+        : {
+          mode: "error",
+          sadr: "تعذر تحميل بيت الشعر",
+          ajuz: "",
+          stanza: "",
+          attribution: err.message || "يرجى المحاولة مرة أخرى."
+        };
+    } finally {
+      nextBtn.disabled = false;
+      baytEl.setAttribute("aria-busy", "false");
     }
 
-    const display = formatVerseDisplay(verse);
     if (display.mode === "stanza") {
       baytEl.classList.add("is-stanza");
     } else {
@@ -97,9 +115,7 @@ if (typeof document !== "undefined") {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
-    isPublicStandaloneVerse,
-    getPublicPool,
-    pickRandomFromPool,
+    requestRandomVerse,
     formatVerseDisplay
   };
 }

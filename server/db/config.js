@@ -58,7 +58,7 @@ function sslConfig(host, mode) {
 }
 
 function usePostgres(env = process.env) {
-  const backend = env.DATA_BACKEND || "file";
+  const backend = env.DATA_BACKEND || "postgres";
   if (!VALID_BACKENDS.has(backend)) {
     throw new Error('DATA_BACKEND must be "file" or "postgres"');
   }

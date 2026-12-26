@@ -1,12 +1,15 @@
 const { getPool, withTransaction } = require("../db/pool");
+const { PUBLIC_POEM_ELIGIBILITY_SQL } = require("../lib/publicationEligibility");
 
-const PUBLIC = "p.visibility = 'public' AND p.publication_status = 'published'";
+const PUBLIC = PUBLIC_POEM_ELIGIBILITY_SQL;
 const SELECT = `
   SELECT v.legacy_data, v.sadr, v.ajuz, v.text, v.unit_type, v.legacy_verse_id, v.id AS verse_id,
          p.title, po.name AS poet, m.arabic_name AS bahr, v.verification_status,
-         v.rhyme_letter, v.rhyme_status, v.is_standalone_eligible, p.needs_verification, p.source_url
+         v.rhyme_letter, v.rhyme_status, v.is_standalone_eligible, p.needs_verification,
+         COALESCE(NULLIF(BTRIM(p.source_url), ''), NULLIF(BTRIM(s.source_url), '')) AS source_url
   FROM verses v
   JOIN poems p ON p.id = v.poem_id
+  LEFT JOIN sources s ON s.id = p.source_id
   LEFT JOIN poets po ON po.id = p.poet_id
   LEFT JOIN meters m ON m.id = v.bahr_id
   WHERE ${PUBLIC}`;
@@ -30,8 +33,9 @@ function toVerse(row) {
   };
 }
 
-async function listPublicVerses() {
-  const { rows } = await getPool().query(`${SELECT} ORDER BY v.legacy_verse_id, p.created_at, v.verse_order`);
+async function listPublicVerses({ standaloneOnly = false } = {}) {
+  const filter = standaloneOnly ? 'AND v.is_standalone_eligible IS TRUE' : '';
+  const { rows } = await getPool().query(`${SELECT} ${filter} ORDER BY v.legacy_verse_id, p.created_at, v.verse_order`);
   return rows.map(toVerse);
 }
 

@@ -1,0 +1,363 @@
+/* ── Maidan al-Shiir — Shared Academic & Literary Theme ── */
+:root {
+  --bg-parchment: #f5f2ea;
+  --bg-sand: #ebe6d9;
+  --bg-card: #fcfbf7;
+  --olive-deep: #1e3126;
+  --emerald-deep: #0f4c3a;
+  --emerald-mid: #1a634d;
+  --charcoal: #1c2220;
+  --muted-ink: #57635e;
+  --gold: #c89b3c;
+  --gold-soft: rgba(200, 155, 60, 0.16);
+  --border-subtle: rgba(30, 49, 38, 0.14);
+  --border-strong: rgba(30, 49, 38, 0.28);
+  --shadow-card: 0 8px 28px rgba(24, 36, 29, 0.06);
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(200, 155, 60, 0.09), transparent 28rem),
+    radial-gradient(circle at 88% 14%, rgba(15, 76, 58, 0.07), transparent 26rem),
+    linear-gradient(180deg, var(--bg-parchment) 0%, var(--bg-sand) 100%);
+  color: var(--charcoal);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  line-height: 1.7;
+  direction: rtl;
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  width: min(1160px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 20px 0 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Unified Top Navigation ── */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  background: rgba(252, 251, 247, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 18px rgba(24, 36, 29, 0.04);
+  backdrop-filter: blur(8px);
+  flex-wrap: wrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-emblem {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--olive-deep);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-family: "Amiri", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-ar {
+  font-family: "Amiri", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--olive-deep);
+  line-height: 1.1;
+}
+
+.brand-en {
+  font-size: 0.72rem;
+  color: var(--muted-ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  border: 1px solid transparent;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-item:hover {
+  background: rgba(15, 76, 58, 0.08);
+  color: var(--emerald-deep);
+}
+
+.nav-item.active {
+  background: var(--olive-deep);
+  color: #fcfbf7;
+  border-color: var(--olive-deep);
+}
+
+.nav-item.active .nav-en-sub {
+  color: var(--gold);
+}
+
+.nav-en-sub {
+  font-size: 0.72rem;
+  color: var(--muted-ink);
+  font-weight: 400;
+}
+
+/* ── Status Badges ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.live {
+  background: rgba(15, 76, 58, 0.12);
+  color: var(--emerald-deep);
+  border: 1px solid rgba(15, 76, 58, 0.28);
+}
+
+.status-badge.prototype {
+  background: var(--gold-soft);
+  color: #7c580f;
+  border: 1px solid rgba(200, 155, 60, 0.45);
+}
+
+.status-badge.demo-fallback {
+  background: #fff5e0;
+  color: #7c5209;
+  border: 1px solid #d9a74a;
+}
+
+.status-dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #17805d;
+}
+
+.status-dot-proto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ── Literary Verse Presentation ── */
+.verse-bayt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 3rem;
+  align-items: baseline;
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  line-height: 2.1;
+  color: var(--charcoal);
+  direction: rtl;
+}
+
+.verse-sadr {
+  text-align: right;
+  word-break: keep-all;
+}
+
+.verse-ajuz {
+  text-align: left;
+  word-break: keep-all;
+}
+
+.verse-stanza {
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 2.1;
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* ── Cards & Buttons ── */
+.lit-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.page-header-block {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  margin: 0;
+  font-family: "Amiri", serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  color: var(--olive-deep);
+  line-height: 1.25;
+}
+
+.page-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted-ink);
+  font-size: 1rem;
+  max-width: 72ch;
+}
+
+.btn-lit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-lit:hover {
+  transform: translateY(-1px);
+}
+
+.btn-lit-primary {
+  background: var(--emerald-deep);
+  color: #fcfbf7;
+  border-color: var(--emerald-deep);
+}
+
+.btn-lit-primary:hover {
+  background: var(--olive-deep);
+}
+
+.btn-lit-gold {
+  background: var(--gold);
+  color: var(--olive-deep);
+  border-color: var(--gold);
+}
+
+.btn-lit-outline {
+  background: transparent;
+  color: var(--olive-deep);
+  border-color: var(--border-strong);
+}
+
+.btn-lit-outline:hover {
+  background: rgba(30, 49, 38, 0.06);
+}
+
+/* ── Prototype Notice Banner ── */
+.proto-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-md);
+  background: #fbf6e8;
+  border: 1px solid rgba(200, 155, 60, 0.5);
+  color: #5b4109;
+  font-size: 0.92rem;
+}
+
+.proto-notice strong {
+  color: #422e04;
+}
+
+/* ── Footer ── */
+.site-footer {
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted-ink);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: calc(100% - 24px);
+  }
+  .site-nav {
+    padding: 12px 14px;
+  }
+  .verse-bayt {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .verse-sadr,
+  .verse-ajuz {
+    text-align: center;
+  }
+  .lit-card {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="أضف قصيدتك — نموذج أولي لواجهة مشاركة القصائد ومعاينتها في ميدان الشعر.">
+  <title>ميدان الشعر — منبر (Minbar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .submit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--olive-deep);
+      font-size: 0.94rem;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--charcoal);
+    }
+
+    .form-field textarea {
+      min-height: 155px;
+      font-family: "Amiri", serif;
+      font-size: 1.25rem;
+      line-height: 1.9;
+      resize: vertical;
+    }
+
+    .field-hint {
+      margin: 5px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted-ink);
+    }
+
+    .preview-card {
+      background: linear-gradient(160deg, #fcfbf7 0%, #f3efe4 100%);
+      border: 1px solid rgba(200, 155, 60, 0.45);
+    }
+
+    .preview-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .preview-title {
+      margin: 6px 0 4px;
+      font-family: "Amiri", serif;
+      font-size: 1.75rem;
+      color: var(--olive-deep);
+    }
+
+    .preview-author {
+      margin: 0;
+      color: var(--muted-ink);
+      font-size: 0.94rem;
+    }
+
+    .preview-body {
+      display: grid;
+      gap: 12px;
+      min-height: 140px;
+    }
+
+    .preview-line-bayt {
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(30, 49, 38, 0.12);
+    }
+
+    .drafts-section {
+      margin-bottom: 28px;
+    }
+
+    .drafts-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 840px) {
+      .submit-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-nav" aria-label="التنقل الرئيسي">
+      <a class="brand-link" href="index.html">
+        <span class="brand-emblem" aria-hidden="true">م</span>
+        <span class="brand-text">
+          <span class="brand-ar">ميدان الشعر</span>
+          <span class="brand-en">Maidan al-Shi'r</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-item" href="battle.html">ميدان <span class="nav-en-sub">Maydan</span></a>
+        <a class="nav-item" href="collection.html">ديوان <span class="nav-en-sub">Diwan</span></a>
+        <a class="nav-item" href="learn.html">مشكاة <span class="nav-en-sub">Mishkah</span></a>
+        <a class="nav-item active" href="submit.html">منبر <span class="nav-en-sub">Minbar</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header-block">
+        <div class="page-header-top">
+          <h1 class="page-title">منبر — أضف قصيدتك</h1>
+          <span class="status-badge prototype"><span class="status-dot-proto"></span>نموذج أولي — قيد التطوير (Prototype)</span>
+        </div>
+        <p class="page-subtitle">
+          تصوّر لواجهة مشاركة الشعراء بإبداعاتهم في المنصة، مع معاينة فورية لطريقة عرض الصدر والعجز والبيانات المرجعية.
+        </p>
+      </section>
+
+      <div class="proto-notice">
+        <span class="status-badge prototype">تنبيه أكاديمي</span>
+        <div>
+          <strong>ميزة قيد التطوير:</strong> هذه الواجهة نموذج أولي يعتمد على الحالة المحلية في المتصفح فقط (Local State)
+          لأغراض العرض والتجربة. لا يتم حفظ المشاركات في قاعدة البيانات أو نشرها للعموم حاليًا ريثما تكتمل بوابة المراجعة والتحقق.
+        </div>
+      </div>
+
+      <section class="submit-layout">
+        <form id="poem-submit-form" class="lit-card">
+          <div class="form-field">
+            <label for="poem-title">عنوان القصيدة</label>
+            <input type="text" id="poem-title" placeholder="مثال: تحية إلى الضاد" required>
+          </div>
+
+          <div class="form-field">
+            <label for="poet-name">اسم الشاعر أو اللقب الأدبي</label>
+            <input type="text" id="poet-name" placeholder="مثال: شاعر مشارك" required>
+          </div>
+
+          <div class="form-field">
+            <label for="poem-style">النمط والغرض الشعري</label>
+            <select id="poem-style">
+              <option value="عمودي كلاسيكي">شعر عمودي (شطران)</option>
+              <option value="شعر التفعيلة">شعر التفعيلة (الحديث)</option>
+              <option value="قصيدة نثر">قصيدة نثر / وجداني</option>
+              <option value="حكمة وأدب">حكمة وتأمل</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="poem-text">نص القصيدة</label>
+            <textarea id="poem-text" placeholder="اكتب كل بيت في سطر، وافصل بين الصدر والعجز بشرطة مائلة (/) مثل:&#10;على قدرِ أهلِ العزمِ تأتي العزائمُ / وتأتي على قدرِ الكرامِ المكارمُ" required></textarea>
+            <p class="field-hint">تلميح: استخدم الرمز <code>/</code> أو <code>*</code> للفصل بين الصدر والعجز في الشعر العمودي.</p>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn-lit btn-lit-primary">معاينة وإضافة لمسودة الجلسة</button>
+            <button type="button" id="btn-sample-poem" class="btn-lit btn-lit-outline">تعبئة مثال توضيحي</button>
+          </div>
+          <p id="submit-status-msg" class="field-hint" style="margin-top:10px; color: var(--emerald-deep); font-weight:600;"></p>
+        </form>
+
+        <aside class="lit-card preview-card" aria-label="معاينة القصيدة">
+          <div class="preview-header">
+            <span class="status-badge prototype" id="preview-style-badge">شعر عمودي</span>
+            <h2 class="preview-title" id="preview-title">عنوان القصيدة سيظهر هنا</h2>
+            <p class="preview-author" id="preview-author">بقلم: —</p>
+          </div>
+          <div class="preview-body" id="preview-body">
+            <p style="color: var(--muted-ink);">ابدأ بكتابة الأبيات في النموذج لمشاهدة التنسيق الأدبي المباشر...</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="drafts-section" id="drafts-section" hidden>
+        <div class="lit-card">
+          <h2 style="margin-top:0; font-family:'Amiri', serif; color: var(--olive-deep);">
+            معاينات الجلسة المحلية (غير محفوظة في قاعدة البيانات)
+          </h2>
+          <div id="drafts-grid" class="drafts-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>منبر — نموذج أولي للمعاينة المحلية فقط</span>
+      <span><a href="index.html">العودة إلى الرئيسية</a></span>
+    </footer>
+  </div>
+
+  <script src="submit.js"></script>
+</body>
+</html>

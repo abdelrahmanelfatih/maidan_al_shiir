@@ -13,6 +13,7 @@ function policyFor(entry) {
     publicationStatus: reviewed.publicationStatus || 'pending_review',
     copyrightStatus: reviewed.copyrightStatus || 'unknown',
     provenanceStatus: reviewed.provenanceStatus || 'unknown',
+    moderationApproved: reviewed.moderationApproved === true,
     battleEligible: reviewed.battleEligible === true,
     battleCategories: Array.isArray(reviewed.battleCategories) ? [...reviewed.battleCategories] : [],
     rankedEligible: reviewed.rankedEligible === true

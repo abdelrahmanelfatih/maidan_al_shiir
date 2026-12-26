@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { Client } = require("pg");
-const { dbConfig, assertAdminTarget, isLoopbackAddress } = require("../server/db/config");
+const { dbConfig, assertAdminTarget, isLoopbackAddress, usePostgres } = require("../server/db/config");
 
 const url = process.env.TEST_DATABASE_URL;
 const configuredName = process.env.TEST_DATABASE_NAME;
@@ -65,6 +65,12 @@ test("database config requires explicit SSL for remote hosts and keeps loopback 
     PGUSER: "user",
     PGSSLMODE: "require"
   }).ssl.rejectUnauthorized, false);
+});
+
+test("PostgreSQL is the default backend and file mode requires an explicit override", () => {
+  assert.equal(usePostgres({}), true);
+  assert.equal(usePostgres({ DATA_BACKEND: "postgres" }), true);
+  assert.equal(usePostgres({ DATA_BACKEND: "file" }), false);
 });
 
 test("administrative target guard enforces database, role, and loopback", async () => {
@@ -293,26 +299,19 @@ test("PostgreSQL integration", {
       try {
         const random = await fetch(`${base}/api/poetry/random`);
         assert.equal(random.status, 404);
-        assert.equal((await random.text()).includes(privateText), false);
+        const randomBody = await random.text();
+        assert.equal(randomBody.includes(privateText), false);
         const challenge = await fetch(`${base}/api/poetry/challenge`);
         assert.equal(challenge.status, 404);
-        assert.equal((await challenge.text()).includes(privateText), false);
-        const versesJs = await fetch(`${base}/verses.js`).then(response => response.text());
-        const served = new Function(`${versesJs}; return VERSES;`)();
-        assert.deepEqual(served, []);
-        const serialized = JSON.stringify(served);
-        for (const verse of seed) {
-          assert.equal(serialized.includes(String(verse.id)), false);
-          for (const text of [verse.sadr, verse.ajuz, verse.text]) {
-            if (text) assert.equal(serialized.includes(text), false);
-          }
-        }
+        const challengeBody = await challenge.text();
+        assert.equal(challengeBody.includes(privateText), false);
+        assert.equal((await fetch(`${base}/verses.js`)).status, 404);
         for (const poem of personal.poems) {
-          assert.equal(serialized.includes(String(poem.id)), false);
-          assert.equal(serialized.includes(poem.title), false);
+          assert.equal(randomBody.includes(poem.title), false);
+          assert.equal(challengeBody.includes(poem.title), false);
           for (const stanza of poem.stanzas) {
-            assert.equal(serialized.includes(String(stanza.id)), false);
-            assert.equal(serialized.includes(stanza.text), false);
+            assert.equal(randomBody.includes(stanza.text), false);
+            assert.equal(challengeBody.includes(stanza.text), false);
           }
         }
       } finally {
@@ -321,15 +320,56 @@ test("PostgreSQL integration", {
     });
 
     await t.test("publication and battle eligibility require separate metadata", async () => {
+      let sourceId;
       try {
         await q("UPDATE poems SET visibility='public' WHERE legacy_source='curated' AND legacy_id=1");
         assert.equal((await poetry.listPublicVerses()).length, 0,
           "Visibility without published status must remain hidden");
         await q(`UPDATE poems SET publication_status='published', copyright_status='public_domain'
           WHERE legacy_source='curated' AND legacy_id=1`);
+        assert.equal((await poetry.listPublicVerses()).length, 0,
+          "Publication status and copyright classification alone must not clear the evidence gates");
+
+        const [source] = await q(`INSERT INTO sources
+          (slug, source_name, source_url, license_information, attribution_information, notes)
+          VALUES ('m1-publication-preflight', 'M1 test source', 'https://example.test/source',
+            'Documented public-domain determination', 'Verified attribution citation',
+            'Primary-source provenance evidence')
+          RETURNING id`);
+        sourceId = source.id;
+        const { runPublicationPreflight } = require("../server/db/publication-preflight");
+        const initialPreflight = await runPublicationPreflight();
+        assert.equal(initialPreflight.publishedCandidates, 1);
+        assert.ok(initialPreflight.failures[0].reasons.includes("not_moderation_approved"));
+        assert.ok(initialPreflight.failures[0].reasons.includes("verification_incomplete"));
+        assert.ok(initialPreflight.failures[0].reasons.includes("source_record_missing"));
+
+        await q(`UPDATE poems SET provenance_status='verified_historical',
+            moderation_approved=true, needs_verification=false, source_id=$1,
+            notes='Primary-source provenance evidence'
+          WHERE legacy_source='curated' AND legacy_id=1`, [sourceId]);
         const publicVerses = await poetry.listPublicVerses();
         assert.equal(publicVerses.length, 1);
         assert.equal(String(publicVerses[0].id), "1");
+        const eligiblePreflight = await runPublicationPreflight();
+        assert.equal(eligiblePreflight.publishedCandidates, 1);
+        assert.equal(eligiblePreflight.eligible, 1);
+        assert.deepEqual(eligiblePreflight.failures, []);
+
+        const app = require("../server/index");
+        const server = await new Promise(resolve => {
+          const listening = app.listen(0, () => resolve(listening));
+        });
+        try {
+          const response = await fetch(`http://127.0.0.1:${server.address().port}/api/poetry/random`);
+          assert.equal(response.status, 200);
+          const { verse } = await response.json();
+          assert.equal(String(verse.id), "1");
+          assert.equal(verse.sadr, publicVerses[0].sadr);
+          assert.equal(verse.ajuz, publicVerses[0].ajuz);
+        } finally {
+          await new Promise(resolve => server.close(resolve));
+        }
         assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 0,
           "Publication must not grant battle eligibility");
         await q(`UPDATE poems SET battle_eligible=true, battle_categories=ARRAY['mixed']::text[]
@@ -346,12 +386,22 @@ test("PostgreSQL integration", {
       } finally {
         await q(`UPDATE poems
           SET visibility='private',
-              publication_status='draft',
+              publication_status='pending_review',
+              provenance_status='unknown',
               copyright_status='unknown',
+              moderation_approved=false,
+              needs_verification=true,
+              source_id=NULL,
+              source_url=NULL,
+              notes=NULL,
+              published_at=NULL,
               battle_eligible=false,
               battle_categories=ARRAY[]::text[],
               ranked_battle_eligible=false
           WHERE legacy_source='curated' AND legacy_id=1`);
+        if (sourceId !== undefined) {
+          await q("DELETE FROM sources WHERE id=$1", [sourceId]);
+        }
       }
     });
 
@@ -407,7 +457,8 @@ test("PostgreSQL integration", {
       try {
         await assert.rejects(publishPoem(poem.id, null), /not owned/);
         await publishPoem(poem.id, poem.owner);
-        assert.equal((await poetry.listPublicVerses()).length, personal.poems[0].stanzas.length);
+        assert.equal((await poetry.listPublicVerses()).length, 0,
+          "Owner publication must not bypass provenance and copyright clearance");
         assert.equal((await poetry.listBattleVerses("mixed", "casual")).length, 0,
           "Publishing must not grant battle eligibility");
       } finally {

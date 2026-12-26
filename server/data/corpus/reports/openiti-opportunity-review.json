@@ -1,0 +1,3481 @@
+{
+  "reviewedAt": "2026-12-26T05:22:51.703Z",
+  "release": "2025-1-9",
+  "workCount": 130,
+  "notes": [
+    "Ranking is triage, not a promise of yield or work-by-work literary judgement. Token totals include non-poetry. Author-name matches are only an overlap proxy.",
+    "Technical, attribution and literary status counts overlap and do not automatically identify standalone recoverable poems.",
+    "Work statuses record the initial audit; the acquisition manifest records current import state. The pending snapshot reflects the close of this acquisition pass and excludes drafts."
+  ],
+  "pendingSnapshot": {
+    "total": 9080,
+    "fannOrFlopRights": 6962,
+    "missingSource": 39,
+    "documentedContent": 2079,
+    "authenticityNotCleared": 7001,
+    "literaryReviewNotRecordedAsAccepted": 9080,
+    "boundaryNotCleared": 7001,
+    "integrityNotCleared": 7001
+  },
+  "followUpEvidence": {
+    "1332MahmudSamiBarudi.Diwan": {
+      "edition": "Hindawi 41969168, exact Hallberg archive witness",
+      "source": "https://www.hindawi.org/books/41969168/",
+      "disposition": "Processed via Hallberg, not the OpenITI transcription. Explicit edition-specific poem rubrics inside the rhyme chapters support standalone extraction. 339 extracted, 88 public, 6 pending and 245 duplicates."
+    },
+    "1364MacrufRusafi.Diwan": {
+      "edition": "Hindawi 51703160, exact Hallberg archive witness",
+      "disposition": "Processed through Hallberg; the separately indexed OpenITI transcription is not independently cleared."
+    },
+    "1341IsmacilSabri.Diwan": {
+      "edition": "Hindawi 83084604, exact Hallberg archive witness",
+      "disposition": "Processed through Hallberg; the separately indexed OpenITI transcription is not independently cleared."
+    },
+    "1356MuhammadTawfiqCali.Diwan": {
+      "edition": "Hindawi 75941839, exact Hallberg archive witness",
+      "disposition": "Processed through Hallberg; the separately indexed OpenITI transcription is not independently cleared."
+    },
+    "1351AhmadShawqi.Diwan": {
+      "edition": "Hindawi 70706142, exact Hallberg archive witness",
+      "disposition": "Partial yield from source-marked complete poems in the Hallberg edition; alternate OpenITI editions need separate corroboration."
+    },
+    "1304HaydarIbnSulaymanHilli.Diwan": {
+      "edition": "Duttprasad Press, 1894",
+      "source": "https://dar.bibalex.org/ar/Search/ExactResults.aspx?format_Id=1&publisher=Duttprasad+Press",
+      "disposition": "Earlier edition identified; no audited clean transcription matched. The 1950 Arabic Collections Online witness is separately edited and commented."
+    },
+    "1338AbuMuslimBahlani.Diwan": {
+      "edition": "Al-Maktaba al-Arabiya, Egypt, 1938",
+      "source": "https://maqsurah.com/home/item_detail/82433",
+      "disposition": "Earlier edition identified; no audited clean transcription matched to the indexed electronic version."
+    }
+  },
+  "works": [
+    {
+      "work": "0597IbnMubarakBaghdadi.MuntahaTalab",
+      "title": "منتهى الطلب من أشعار العرب",
+      "selectedVersion": "0597IbnMubarakBaghdadi.MuntahaTalab.JK010732-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 181278,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0597IbnMubarakBaghdadi.MuntahaTalab.JK010732-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0597IbnMubarakBaghdadi/0597IbnMubarakBaghdadi.MuntahaTalab/0597IbnMubarakBaghdadi.MuntahaTalab.JK010732-ara1"
+        },
+        {
+          "version": "0597IbnMubarakBaghdadi.MuntahaTalab.Shamela0000732-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0597IbnMubarakBaghdadi/0597IbnMubarakBaghdadi.MuntahaTalab/0597IbnMubarakBaghdadi.MuntahaTalab.Shamela0000732-ara1"
+        }
+      ],
+      "potential": "high if independently cleared",
+      "significance": "major classical anthology of approximately 1,000 odes as described by compiler; release may not contain all",
+      "rights": "held; the modern printed edition and circulation of its transcription require edition identification and rights clearance",
+      "transcription": "machine-readable, verse separators and named introductions; no full comparison",
+      "extraction": "promising with attribution and explicit meter-introduction adapter; embedded page continuations and prose require validation",
+      "overlap": "high; compiler explicitly reused major early anthologies and poet collections",
+      "evidence": "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/6184667/"
+    },
+    {
+      "work": "1349JibranKhalilJibran.Diwan",
+      "title": "ديوان خليل جبران :: ديوان جبران خليل جبران :: ديوان جبران خليل جبران ",
+      "selectedVersion": "1349JibranKhalilJibran.Diwan.ShamAY0037946-ara1",
+      "status": "genre_review",
+      "metadataTokens": 211592,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1349JibranKhalilJibran.Diwan.ShamAY0037946-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1349JibranKhalilJibran/1349JibranKhalilJibran.Diwan/1349JibranKhalilJibran.Diwan.ShamAY0037946-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0502IbnCaliTabriziShaybani.DiwanHamasa",
+      "title": "ديوان الحماسة",
+      "selectedVersion": "0502IbnCaliTabriziShaybani.DiwanHamasa.JK001099-ara1",
+      "status": "genre_review",
+      "metadataTokens": 196896,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0502IbnCaliTabriziShaybani.DiwanHamasa.JK001099-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "بيروت :: دار القلم",
+          "repositoryPath": "data/0502IbnCaliTabriziShaybani/0502IbnCaliTabriziShaybani.DiwanHamasa/0502IbnCaliTabriziShaybani.DiwanHamasa.JK001099-ara1"
+        },
+        {
+          "version": "0502IbnCaliTabriziShaybani.DiwanHamasa.Shamela0006907-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "دار القلم - بيروت",
+          "repositoryPath": "data/0502IbnCaliTabriziShaybani/0502IbnCaliTabriziShaybani.DiwanHamasa/0502IbnCaliTabriziShaybani.DiwanHamasa.Shamela0006907-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "major Hamasa recension, with classical commentary",
+      "rights": "identified edition requires clearance",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "separate quotations from poems; resolve authorship and completeness per unit",
+      "overlap": "probable high anthology overlap; unmeasured"
+    },
+    {
+      "work": "0436SharifMurtada.Diwan",
+      "title": "ديوان الشريف المرتضى  :: ديوان الشريف المرتضى",
+      "selectedVersion": "0436SharifMurtada.Diwan.ShamAY0037891-ara1",
+      "status": "genre_review",
+      "metadataTokens": 124588,
+      "matchingPoetPublicPoems": 497,
+      "versions": [
+        {
+          "version": "0436SharifMurtada.Diwan.ShamAY0037891-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0436SharifMurtada/0436SharifMurtada.Diwan/0436SharifMurtada.Diwan.ShamAY0037891-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "1377CabdRahmanShukri.Diwan",
+      "title": "ديوان عبد الرحمن شكري",
+      "selectedVersion": "1377CabdRahmanShukri.Diwan.Hindawi057460391-ara1",
+      "status": "genre_review",
+      "metadataTokens": 102139,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1377CabdRahmanShukri.Diwan.Hindawi057460391-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1377CabdRahmanShukri/1377CabdRahmanShukri.Diwan/1377CabdRahmanShukri.Diwan.Hindawi057460391-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1338AbuMuslimBahlani.Diwan",
+      "title": "ديوان أبي مسلم ناصر بن سالم الرواحي",
+      "selectedVersion": "1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653-ara1",
+      "status": "genre_review",
+      "metadataTokens": 97524,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1338AbuMuslimBahlani/1338AbuMuslimBahlani.Diwan/1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1364MacrufRusafi.Diwan",
+      "title": "ديوان معروف الرَّصافي",
+      "selectedVersion": "1364MacrufRusafi.Diwan.Hindawi051703160-ara1",
+      "status": "edition_rights_review",
+      "metadataTokens": 86644,
+      "matchingPoetPublicPoems": 80,
+      "versions": [
+        {
+          "version": "1364MacrufRusafi.Diwan.Hindawi051703160-ara1",
+          "status": "edition_rights_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "مصطفى الغلاييني",
+          "repositoryPath": "data/1364MacrufRusafi/1364MacrufRusafi.Diwan/1364MacrufRusafi.Diwan.Hindawi051703160-ara1"
+        },
+        {
+          "version": "1364MacrufRusafi.Diwan.JK007642-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1364MacrufRusafi/1364MacrufRusafi.Diwan/1364MacrufRusafi.Diwan.JK007642-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "1304HaydarIbnSulaymanHilli.Diwan",
+      "title": "ديوان حيدر بن سليمان الحلي",
+      "selectedVersion": "1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945-ara1",
+      "status": "edition_rights_review",
+      "metadataTokens": 73562,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1304HaydarIbnSulaymanHilli.Diwan.JK007638-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1304HaydarIbnSulaymanHilli/1304HaydarIbnSulaymanHilli.Diwan/1304HaydarIbnSulaymanHilli.Diwan.JK007638-ara1"
+        },
+        {
+          "version": "1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945-ara1",
+          "status": "edition_rights_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1304HaydarIbnSulaymanHilli/1304HaydarIbnSulaymanHilli.Diwan/1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945-ara1"
+        },
+        {
+          "version": "1304HaydarIbnSulaymanHilli.Diwan.Shia004662Vols-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "علي الخاقاني",
+          "repositoryPath": "data/1304HaydarIbnSulaymanHilli/1304HaydarIbnSulaymanHilli.Diwan/1304HaydarIbnSulaymanHilli.Diwan.Shia004662Vols-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1332MahmudSamiBarudi.Diwan",
+      "title": "ديوان محمود سامي البارودي",
+      "selectedVersion": "1332MahmudSamiBarudi.Diwan.Hindawi041969168-ara1",
+      "status": "genre_review",
+      "metadataTokens": 65199,
+      "matchingPoetPublicPoems": 304,
+      "versions": [
+        {
+          "version": "1332MahmudSamiBarudi.Diwan.Hindawi041969168-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1332MahmudSamiBarudi/1332MahmudSamiBarudi.Diwan/1332MahmudSamiBarudi.Diwan.Hindawi041969168-ara1"
+        },
+        {
+          "version": "1332MahmudSamiBarudi.Diwan.ShamAY0037857-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1332MahmudSamiBarudi/1332MahmudSamiBarudi.Diwan/1332MahmudSamiBarudi.Diwan.ShamAY0037857-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "1351AhmadShawqi.Diwan",
+      "title": "ديوان أحمد شوقي :: ديوان أحمد شوقي ",
+      "selectedVersion": "1351AhmadShawqi.Diwan.ShamAY0037923-ara1",
+      "status": "genre_review",
+      "metadataTokens": 63749,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1351AhmadShawqi.Diwan.ShamAY0037923-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1351AhmadShawqi/1351AhmadShawqi.Diwan/1351AhmadShawqi.Diwan.ShamAY0037923-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1341IsmacilSabri.Diwan",
+      "title": "ديوان إسماعيل صبري",
+      "selectedVersion": "1341IsmacilSabri.Diwan.Hindawi083084604-ara1",
+      "status": "genre_review",
+      "metadataTokens": 60866,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1341IsmacilSabri.Diwan.Hindawi083084604-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1341IsmacilSabri/1341IsmacilSabri.Diwan/1341IsmacilSabri.Diwan.Hindawi083084604-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1420CabdAllahBaraduni.Diwan",
+      "title": "ديوان عبدالله البردوني",
+      "selectedVersion": "1420CabdAllahBaraduni.Diwan.Zaydiyya0000467-ara1",
+      "status": "genre_review",
+      "metadataTokens": 57628,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1420CabdAllahBaraduni.Diwan.Zaydiyya0000467-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1420CabdAllahBaraduni/1420CabdAllahBaraduni.Diwan/1420CabdAllahBaraduni.Diwan.Zaydiyya0000467-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1356MuhammadTawfiqCali.Diwan",
+      "title": "ديوان توفيق",
+      "selectedVersion": "1356MuhammadTawfiqCali.Diwan.Hindawi075941839-ara1",
+      "status": "genre_review",
+      "metadataTokens": 50618,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1356MuhammadTawfiqCali.Diwan.Hindawi075941839-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1356MuhammadTawfiqCali/1356MuhammadTawfiqCali.Diwan/1356MuhammadTawfiqCali.Diwan.Hindawi075941839-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1341AbuBakrIbnShihab.Diwan",
+      "title": "ديوان ابن شهاب",
+      "selectedVersion": "1341AbuBakrIbnShihab.Diwan.ShamAY0037872-ara1",
+      "status": "genre_review",
+      "metadataTokens": 44654,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1341AbuBakrIbnShihab.Diwan.ShamAY0037872-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1341AbuBakrIbnShihab/1341AbuBakrIbnShihab.Diwan/1341AbuBakrIbnShihab.Diwan.ShamAY0037872-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0457IbnAbiHasina.Diwan",
+      "title": "ديوان ابن أبي حصينة",
+      "selectedVersion": "0457IbnAbiHasina.Diwan.Sham19Y0148536-ara1",
+      "status": "genre_review",
+      "metadataTokens": 41743,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0457IbnAbiHasina.Diwan.Sham19Y0148536-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "محمد أسعد طلس :: الثانية، 1419 هـ - 1999 م. :: دار صادر - بيروت",
+          "repositoryPath": "data/0457IbnAbiHasina/0457IbnAbiHasina.Diwan/0457IbnAbiHasina.Diwan.Sham19Y0148536-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1305MuhsinAbuHubb.Diwan",
+      "title": "Diwan",
+      "selectedVersion": "1305MuhsinAbuHubb.Diwan.Rafed0001633-ara1",
+      "status": "genre_review",
+      "metadataTokens": 39123,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1305MuhsinAbuHubb.Diwan.Rafed0001633-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "جليل كريم أبو الحبّ :: 1 :: بيت العلم للنابهين",
+          "repositoryPath": "data/1305MuhsinAbuHubb/1305MuhsinAbuHubb.Diwan/1305MuhsinAbuHubb.Diwan.Rafed0001633-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1368ShakibArslan.Diwan",
+      "title": "ديوان الأمير شكيب أرسلان",
+      "selectedVersion": "1368ShakibArslan.Diwan.Hindawi086427138-ara1",
+      "status": "genre_review",
+      "metadataTokens": 38510,
+      "matchingPoetPublicPoems": 83,
+      "versions": [
+        {
+          "version": "1368ShakibArslan.Diwan.Hindawi086427138-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1368ShakibArslan/1368ShakibArslan.Diwan/1368ShakibArslan.Diwan.Hindawi086427138-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "0656BahaDinZuhayr.Diwan",
+      "title": "ديوان بهاء الدين  :: ديوان بهاء الدين",
+      "selectedVersion": "0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1",
+      "status": "genre_review",
+      "metadataTokens": 34867,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0656BahaDinZuhayr/0656BahaDinZuhayr.Diwan/0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1328AbuHudaSayyadi.Diwan",
+      "title": "ديوان أبي الهدى الصيادي :: ديوان أبي الهدى الصيادي ",
+      "selectedVersion": "1328AbuHudaSayyadi.Diwan.ShamAY0037820-ara1",
+      "status": "edition_rights_review",
+      "metadataTokens": 30761,
+      "matchingPoetPublicPoems": 120,
+      "versions": [
+        {
+          "version": "1328AbuHudaSayyadi.Diwan.JK007631-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1328AbuHudaSayyadi/1328AbuHudaSayyadi.Diwan/1328AbuHudaSayyadi.Diwan.JK007631-ara1"
+        },
+        {
+          "version": "1328AbuHudaSayyadi.Diwan.ShamAY0037820-ara1",
+          "status": "edition_rights_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1328AbuHudaSayyadi/1328AbuHudaSayyadi.Diwan/1328AbuHudaSayyadi.Diwan.ShamAY0037820-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "1324IbnNasifNasraniYaziji.Diwan",
+      "title": "ديوان إبراهيم اليازجي :: ديوان إبراهيم اليازجي ",
+      "selectedVersion": "1324IbnNasifNasraniYaziji.Diwan.ShamAY0037937-ara1",
+      "status": "genre_review",
+      "metadataTokens": 22302,
+      "matchingPoetPublicPoems": 275,
+      "versions": [
+        {
+          "version": "1324IbnNasifNasraniYaziji.Diwan.ShamAY0037937-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1324IbnNasifNasraniYaziji/1324IbnNasifNasraniYaziji.Diwan/1324IbnNasifNasraniYaziji.Diwan.ShamAY0037937-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "0852IbnHajarCasqalani.Diwan",
+      "title": "Dīwān Shaykh al-Islām Ibn Ḥajar al-ʿAsqalānī",
+      "selectedVersion": "0852IbnHajarCasqalani.Diwan.MMS00018-ara1",
+      "status": "genre_review",
+      "metadataTokens": 21558,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0852IbnHajarCasqalani.Diwan.MMS00018-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "Firdaws Nūr ʿAlī Ḥusayn :: Dār al-Faḍīla",
+          "repositoryPath": "data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.Diwan/0852IbnHajarCasqalani.Diwan.MMS00018-ara1"
+        }
+      ],
+      "potential": "medium if independently cleared",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0486AbuAsbaghGharnati.DiwanAhkamKubra",
+      "title": "ديوان الأحكام الكبرى أو الإعلام بنوازل الأحكام وقطر من سير الحكام",
+      "selectedVersion": "0486AbuAsbaghGharnati.DiwanAhkamKubra.Sham19Y0014593-ara1",
+      "status": "genre_review",
+      "metadataTokens": 235061,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0486AbuAsbaghGharnati.DiwanAhkamKubra.Sham19Y0014593-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "يحيي مراد :: 1428 ه - 2007 م :: دار الحديث، القاهرة - جمهورية مصر العربية",
+          "repositoryPath": "data/0486AbuAsbaghGharnati/0486AbuAsbaghGharnati.DiwanAhkamKubra/0486AbuAsbaghGharnati.DiwanAhkamKubra.Sham19Y0014593-ara1"
+        },
+        {
+          "version": "0486AbuAsbaghGharnati.DiwanAhkamKubra.ShamAY0034231-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "يحيي مراد",
+          "repositoryPath": "data/0486AbuAsbaghGharnati/0486AbuAsbaghGharnati.DiwanAhkamKubra/0486AbuAsbaghGharnati.DiwanAhkamKubra.ShamAY0034231-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0837IbnHijjaHamawi.KhizanatAdab",
+      "title": "خزانة الأدب وغاية الأرب",
+      "selectedVersion": "0837IbnHijjaHamawi.KhizanatAdab.JK001305-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 196822,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0837IbnHijjaHamawi.KhizanatAdab.JK001305-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عصام شقيو :: بيروت :: 1987م :: دار ومكتبة الهلال",
+          "repositoryPath": "data/0837IbnHijjaHamawi/0837IbnHijjaHamawi.KhizanatAdab/0837IbnHijjaHamawi.KhizanatAdab.JK001305-ara1"
+        },
+        {
+          "version": "0837IbnHijjaHamawi.KhizanatAdab.Shamela0008675-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عصام شقيو :: دار ومكتبة الهلال-بيروت، دار البحار-بيروت",
+          "repositoryPath": "data/0837IbnHijjaHamawi/0837IbnHijjaHamawi.KhizanatAdab/0837IbnHijjaHamawi.KhizanatAdab.Shamela0008675-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0475MahmudKashghari.DiwanLughatTurk",
+      "title": "Diwan Lughat Turk",
+      "selectedVersion": "0475MahmudKashghari.DiwanLughatTurk.Kraken220806202730-ara1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 150314,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0475MahmudKashghari.DiwanLughatTurk.Kraken220806202730-ara1",
+          "status": "language_or_transcription_hold",
+          "language": "ara",
+          "uncorrectedOcr": "True",
+          "edition": "http://www.worldcat.org/oclc/11157679",
+          "repositoryPath": "data/0475MahmudKashghari/0475MahmudKashghari.DiwanLughatTurk/0475MahmudKashghari.DiwanLughatTurk.Kraken220806202730-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "uncorrected OCR",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0395AbuHilalCaskari.DiwanMacani",
+      "title": "ديوان المعاني",
+      "selectedVersion": "0395AbuHilalCaskari.DiwanMacani.Shamela0006909-ara1",
+      "status": "genre_review",
+      "metadataTokens": 126571,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0395AbuHilalCaskari.DiwanMacani.JK006921-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "بيروت :: دار الجيل",
+          "repositoryPath": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.DiwanMacani/0395AbuHilalCaskari.DiwanMacani.JK006921-ara1"
+        },
+        {
+          "version": "0395AbuHilalCaskari.DiwanMacani.Shamela0006909-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "http://www.worldcat.org/oclc/222208375 :: دار الجيل - بيروت",
+          "repositoryPath": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.DiwanMacani/0395AbuHilalCaskari.DiwanMacani.Shamela0006909-ara1.completed"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic",
+      "title": "حاشية العطار على جمع الجوامع",
+      "selectedVersion": "1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic.JK007102-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 96751,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic.JK007102-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "لبنان/ بيروت :: 1420هـ - 1999م :: دار الكتب العلمية",
+          "repositoryPath": "data/1250IbnMuhammadCattarShafici/1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic/1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic.JK007102-ara1"
+        },
+        {
+          "version": "1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic.Shamela0021608-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "دار الكتب العلمية",
+          "repositoryPath": "data/1250IbnMuhammadCattarShafici/1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic/1250IbnMuhammadCattarShafici.HashiyaCalaJamcJawamic.Shamela0021608-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0470MuayyadFiDinShirazi.Diwan",
+      "title": "Diwan",
+      "selectedVersion": "0470MuayyadFiDinShirazi.Diwan.Kraken210904174302-ara1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 87483,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0470MuayyadFiDinShirazi.Diwan.Kraken210904174302-ara1",
+          "status": "language_or_transcription_hold",
+          "language": "ara",
+          "uncorrectedOcr": "True",
+          "edition": null,
+          "repositoryPath": "data/0470MuayyadFiDinShirazi/0470MuayyadFiDinShirazi.Diwan/0470MuayyadFiDinShirazi.Diwan.Kraken210904174302-ara1"
+        }
+      ],
+      "potential": "low before transcription review",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "uncorrected OCR",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0449AbuCalaMacarri.FusulWaGhayat",
+      "title": "الفصول والغايات",
+      "selectedVersion": "0449AbuCalaMacarri.FusulWaGhayat.JK010612-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 83748,
+      "matchingPoetPublicPoems": 2292,
+      "versions": [
+        {
+          "version": "0449AbuCalaMacarri.FusulWaGhayat.JK010612-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.FusulWaGhayat/0449AbuCalaMacarri.FusulWaGhayat.JK010612-ara1"
+        },
+        {
+          "version": "0449AbuCalaMacarri.FusulWaGhayat.Shamela0000612-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.FusulWaGhayat/0449AbuCalaMacarri.FusulWaGhayat.Shamela0000612-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0413AbuIshaqHusri.JamcJawahir",
+      "title": "جمع الجواهر في الملح والنوادر",
+      "selectedVersion": "0413AbuIshaqHusri.JamcJawahir.JK010621-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 76149,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0413AbuIshaqHusri.JamcJawahir.JK010621-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0413AbuIshaqHusri/0413AbuIshaqHusri.JamcJawahir/0413AbuIshaqHusri.JamcJawahir.JK010621-ara1"
+        },
+        {
+          "version": "0413AbuIshaqHusri.JamcJawahir.Shamela0000621-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0413AbuIshaqHusri/0413AbuIshaqHusri.JamcJawahir/0413AbuIshaqHusri.JamcJawahir.Shamela0000621-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0362SariRaffa.MuhibbWaMahbub",
+      "title": "المحب والمحبوب و المشموم و المشروب",
+      "selectedVersion": "0362SariRaffa.MuhibbWaMahbub.JK010731-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 72963,
+      "matchingPoetPublicPoems": 427,
+      "versions": [
+        {
+          "version": "0362SariRaffa.MuhibbWaMahbub.JK010731-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0362SariRaffa/0362SariRaffa.MuhibbWaMahbub/0362SariRaffa.MuhibbWaMahbub.JK010731-ara1"
+        },
+        {
+          "version": "0362SariRaffa.MuhibbWaMahbub.Shamela0000731-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0362SariRaffa/0362SariRaffa.MuhibbWaMahbub/0362SariRaffa.MuhibbWaMahbub.Shamela0000731-ara1"
+        }
+      ],
+      "potential": "low as complete poems",
+      "significance": "classical thematic anthology",
+      "rights": "identified modern edition requires corroboration and rights evidence",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "prose and short quotations; no verified poem boundaries or source-specific authorship",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0659SadrDinBasri.Hamasa",
+      "title": "الحماسة البصرية",
+      "selectedVersion": "0659SadrDinBasri.Hamasa.JK006907-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 71534,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0659SadrDinBasri.Hamasa.JK006907-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "مختار الدين أحمد :: بيروت :: 1403هـ- 1983م :: عالم الكتب",
+          "repositoryPath": "data/0659SadrDinBasri/0659SadrDinBasri.Hamasa/0659SadrDinBasri.Hamasa.JK006907-ara1"
+        },
+        {
+          "version": "0659SadrDinBasri.Hamasa.Shamela0006901-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "مختار الدين أحمد :: عالم الكتب - بيروت",
+          "repositoryPath": "data/0659SadrDinBasri/0659SadrDinBasri.Hamasa/0659SadrDinBasri.Hamasa.Shamela0006901-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0725Anonymous.DiwanHudhaliyyin",
+      "title": "ديوان الهذليين",
+      "selectedVersion": "0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904-ara1",
+      "status": "genre_review",
+      "metadataTokens": 71044,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "1385 ه - 1965 م :: الدار القومية للطباعة والنشر، القاهرة - جمهورية مصر العربية",
+          "repositoryPath": "data/0725Anonymous/0725Anonymous.DiwanHudhaliyyin/0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1364AhmadMuharram.DiwanMajdIslam",
+      "title": "ديوان مجد الإسلام",
+      "selectedVersion": "1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802-ara1",
+      "status": "genre_review",
+      "metadataTokens": 69167,
+      "matchingPoetPublicPoems": 283,
+      "versions": [
+        {
+          "version": "1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1364AhmadMuharram/1364AhmadMuharram.DiwanMajdIslam/1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0609AbuCabbasJarrawi.HamasaMaghribiyya",
+      "title": "الحماسة المغربية :: (الحماسة المغربية) مختصر كتاب صفوة الأدب ونخبة ديوان العرب",
+      "selectedVersion": "0609AbuCabbasJarrawi.HamasaMaghribiyya.JK006908-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 69123,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0609AbuCabbasJarrawi.HamasaMaghribiyya.JK006908-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "محمد رضوان الداية :: بيروت :: 1991م :: دار الفكر المعاصر",
+          "repositoryPath": "data/0609AbuCabbasJarrawi/0609AbuCabbasJarrawi.HamasaMaghribiyya/0609AbuCabbasJarrawi.HamasaMaghribiyya.JK006908-ara1"
+        },
+        {
+          "version": "0609AbuCabbasJarrawi.HamasaMaghribiyya.Shamela0006902-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "محمد رضوان الداية :: دار الفكر المعاصر - بيروت",
+          "repositoryPath": "data/0609AbuCabbasJarrawi/0609AbuCabbasJarrawi.HamasaMaghribiyya/0609AbuCabbasJarrawi.HamasaMaghribiyya.Shamela0006902-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1147CabdAllahSancani.TarikhYaman",
+      "title": "تاريخ اليمن ظلال القرن الحادي عشر الهجري- السابع عشر الميلادي/ تاريخ طبق الحلوى وصحاف المن والسلوى :: تاريخ اليمن",
+      "selectedVersion": "1147CabdAllahSancani.TarikhYaman.JK001483-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 68460,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1147CabdAllahSancani.TarikhYaman.JK001483-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "محمد عبد الرحيم جازم :: بيروت :: 1405/ 1985م :: دار المسيرة",
+          "repositoryPath": "data/1147CabdAllahSancani/1147CabdAllahSancani.TarikhYaman/1147CabdAllahSancani.TarikhYaman.JK001483-ara1"
+        },
+        {
+          "version": "1147CabdAllahSancani.TarikhYaman.Shamela0006640-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "محمد عبد الرحيم جازم :: دار المسيرة - بيروت",
+          "repositoryPath": "data/1147CabdAllahSancani/1147CabdAllahSancani.TarikhYaman/1147CabdAllahSancani.TarikhYaman.Shamela0006640-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1368CaliJarim.DiwanCaliJarim",
+      "title": "ديوان علي الجارم",
+      "selectedVersion": "1368CaliJarim.DiwanCaliJarim.Hindawi048252913-ara1",
+      "status": "genre_review",
+      "metadataTokens": 63877,
+      "matchingPoetPublicPoems": 55,
+      "versions": [
+        {
+          "version": "1368CaliJarim.DiwanCaliJarim.Hindawi048252913-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1368CaliJarim/1368CaliJarim.DiwanCaliJarim/1368CaliJarim.DiwanCaliJarim.Hindawi048252913-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0748Dhahabi.DiwanDucafa",
+      "title": "ديوان الضعفاء والمتروكين و خلق من المجهولين و¶    ثقات فيهم لين",
+      "selectedVersion": "0748Dhahabi.DiwanDucafa.Shamela0096955-ara1",
+      "status": "genre_review",
+      "metadataTokens": 61171,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0748Dhahabi.DiwanDucafa.Shamela0096955-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "http://www.worldcat.org/oclc/4771277265 :: حماد بن محمد الأنصاري :: مكتبة النهضة الحديثة - مكة",
+          "repositoryPath": "data/0748Dhahabi/0748Dhahabi.DiwanDucafa/0748Dhahabi.DiwanDucafa.Shamela0096955-ara1.mARkdown"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0492AbuMurshidMacarri.TafsirAbyat",
+      "title": "تفسير أبيات المعاني من شعر أبي الطيب المتنبي",
+      "selectedVersion": "0492AbuMurshidMacarri.TafsirAbyat.JK010780-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 59319,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0492AbuMurshidMacarri.TafsirAbyat.JK010780-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0492AbuMurshidMacarri/0492AbuMurshidMacarri.TafsirAbyat/0492AbuMurshidMacarri.TafsirAbyat.JK010780-ara1"
+        },
+        {
+          "version": "0492AbuMurshidMacarri.TafsirAbyat.Shamela0000780-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0492AbuMurshidMacarri/0492AbuMurshidMacarri.TafsirAbyat/0492AbuMurshidMacarri.TafsirAbyat.Shamela0000780-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0701IbnNasrAllahJazari.Maqamat",
+      "title": "المقامات الزينية",
+      "selectedVersion": "0701IbnNasrAllahJazari.Maqamat.JK010644-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 58346,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0701IbnNasrAllahJazari.Maqamat.JK010644-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0701IbnNasrAllahJazari/0701IbnNasrAllahJazari.Maqamat/0701IbnNasrAllahJazari.Maqamat.JK010644-ara1"
+        },
+        {
+          "version": "0701IbnNasrAllahJazari.Maqamat.Shamela0000644-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0701IbnNasrAllahJazari/0701IbnNasrAllahJazari.Maqamat/0701IbnNasrAllahJazari.Maqamat.Shamela0000644-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1368CaliMahmudTaha.DiwanCaliMahmudTaha",
+      "title": "ديوان علي محمود طه",
+      "selectedVersion": "1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963-ara1",
+      "status": "genre_review",
+      "metadataTokens": 57598,
+      "matchingPoetPublicPoems": 104,
+      "versions": [
+        {
+          "version": "1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1368CaliMahmudTaha/1368CaliMahmudTaha.DiwanCaliMahmudTaha/1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0466IbnSinanKhafaji.SirrFasaha",
+      "title": "سر الفصاحة",
+      "selectedVersion": "0466IbnSinanKhafaji.SirrFasaha.JK001090-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 55590,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0466IbnSinanKhafaji.SirrFasaha.JK001090-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "بيروت :: 1402هـ 1982م :: دار الكتب العلمية",
+          "repositoryPath": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.SirrFasaha/0466IbnSinanKhafaji.SirrFasaha.JK001090-ara1"
+        },
+        {
+          "version": "0466IbnSinanKhafaji.SirrFasaha.Rafed0002077-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "داود غطاشة الشّوابكة :: 1 :: دار الفكر ناشرون وموزعون",
+          "repositoryPath": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.SirrFasaha/0466IbnSinanKhafaji.SirrFasaha.Rafed0002077-ara1"
+        },
+        {
+          "version": "0466IbnSinanKhafaji.SirrFasaha.Shamela0011239-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "دار الكتب العلمية",
+          "repositoryPath": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.SirrFasaha/0466IbnSinanKhafaji.SirrFasaha.Shamela0011239-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1211KazimUzri.DiwanUzri",
+      "title": "ديوان الأزري الكبير",
+      "selectedVersion": "1211KazimUzri.DiwanUzri.Shia004045-ara1",
+      "status": "genre_review",
+      "metadataTokens": 53806,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1211KazimUzri.DiwanUzri.Shia004045-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "تحقيق وتقديم وتكملة: شاكر هادي شكر :: 1400 - 1980 م",
+          "repositoryPath": "data/1211KazimUzri/1211KazimUzri.DiwanUzri/1211KazimUzri.DiwanUzri.Shia004045-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0776IbnAbiHajala.DiwanSababa",
+      "title": "ديوان الصبابة",
+      "selectedVersion": "0776IbnAbiHajala.DiwanSababa.Shamela0000580-ara1",
+      "status": "genre_review",
+      "metadataTokens": 51553,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0776IbnAbiHajala.DiwanSababa.JK010580-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0776IbnAbiHajala/0776IbnAbiHajala.DiwanSababa/0776IbnAbiHajala.DiwanSababa.JK010580-ara1"
+        },
+        {
+          "version": "0776IbnAbiHajala.DiwanSababa.Shamela0000580-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0776IbnAbiHajala/0776IbnAbiHajala.DiwanSababa/0776IbnAbiHajala.DiwanSababa.Shamela0000580-ara1.completed"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0561CabdQadirJilani.Diwan",
+      "title": "Diwan",
+      "selectedVersion": "0561CabdQadirJilani.Diwan.Kraken22021606121600-ara1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 45191,
+      "matchingPoetPublicPoems": 7,
+      "versions": [
+        {
+          "version": "0561CabdQadirJilani.Diwan.Kraken22021606121600-ara1",
+          "status": "language_or_transcription_hold",
+          "language": "ara",
+          "uncorrectedOcr": "True",
+          "edition": "http://www.worldcat.org/oclc/4770512022",
+          "repositoryPath": "data/0561CabdQadirJilani/0561CabdQadirJilani.Diwan/0561CabdQadirJilani.Diwan.Kraken22021606121600-ara1"
+        }
+      ],
+      "potential": "low before transcription review",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "uncorrected OCR",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "0449AbuCalaMacarri.RisalatGhufran",
+      "title": "رسالة الغفران",
+      "selectedVersion": "0449AbuCalaMacarri.RisalatGhufran.JK009234-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 44499,
+      "matchingPoetPublicPoems": 2292,
+      "versions": [
+        {
+          "version": "0449AbuCalaMacarri.RisalatGhufran.JK009234-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "علي حسن فاعور :: بيروت / لبنان :: 1422 هـ -2001 م :: دار الكتب العلمية",
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.RisalatGhufran/0449AbuCalaMacarri.RisalatGhufran.JK009234-ara1"
+        },
+        {
+          "version": "0449AbuCalaMacarri.RisalatGhufran.ShamAY0033783-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "علي حسن فاعور :: لا يوجد :: دار الكتب العلمية - بيروت / لبنان - 1422 ه -2001 م",
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.RisalatGhufran/0449AbuCalaMacarri.RisalatGhufran.ShamAY0033783-ara1"
+        },
+        {
+          "version": "0449AbuCalaMacarri.RisalatGhufran.Shamela0001589-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "مطبعة (أمين هندية) بالموسكي (شارع المهدي بالأزبكية) - مصر",
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.RisalatGhufran/0449AbuCalaMacarri.RisalatGhufran.Shamela0001589-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1383CabbasMahmudCaqqad.DiwanMinDawawin",
+      "title": "ديوان من دواوين",
+      "selectedVersion": "1383CabbasMahmudCaqqad.DiwanMinDawawin.Hindawi025183186-ara1",
+      "status": "genre_review",
+      "metadataTokens": 41828,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1383CabbasMahmudCaqqad.DiwanMinDawawin.Hindawi025183186-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1383CabbasMahmudCaqqad/1383CabbasMahmudCaqqad.DiwanMinDawawin/1383CabbasMahmudCaqqad.DiwanMinDawawin.Hindawi025183186-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0170AbuZaydQurashi.JamharatAshcarCarab",
+      "title": "جمهرة أشعار العرب",
+      "selectedVersion": "0170AbuZaydQurashi.JamharatAshcarCarab.JK006912-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 38410,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0170AbuZaydQurashi.JamharatAshcarCarab.JK006912-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عمر فاروق الطباع :: بيروت :: دار الأرقم",
+          "repositoryPath": "data/0170AbuZaydQurashi/0170AbuZaydQurashi.JamharatAshcarCarab/0170AbuZaydQurashi.JamharatAshcarCarab.JK006912-ara1"
+        },
+        {
+          "version": "0170AbuZaydQurashi.JamharatAshcarCarab.Shamela0001487-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "علي محمد البجادي :: نهضة مصر للطباعة والنشر والتوزيع",
+          "repositoryPath": "data/0170AbuZaydQurashi/0170AbuZaydQurashi.JamharatAshcarCarab/0170AbuZaydQurashi.JamharatAshcarCarab.Shamela0001487-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1368IbrahimCabdQadirMazini.DiwanMazini",
+      "title": "ديوان المازني",
+      "selectedVersion": "1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026-ara1",
+      "status": "genre_review",
+      "metadataTokens": 35104,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1368IbrahimCabdQadirMazini/1368IbrahimCabdQadirMazini.DiwanMazini/1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya",
+      "title": "التذكرة السعدية",
+      "selectedVersion": "0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya.JK010743-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 31043,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya.JK010743-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0702IbnCabdRahmanCubaydi/0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya/0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya.JK010743-ara1"
+        },
+        {
+          "version": "0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya.Shamela0000743-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0702IbnCabdRahmanCubaydi/0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya/0702IbnCabdRahmanCubaydi.TadhkiraSacdiyya.Shamela0000743-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0440IbnMuhammadHimyari.Badic",
+      "title": "البديع في وصف الربيع",
+      "selectedVersion": "0440IbnMuhammadHimyari.Badic.JK010723-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 24086,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0440IbnMuhammadHimyari.Badic.JK010723-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0440IbnMuhammadHimyari/0440IbnMuhammadHimyari.Badic/0440IbnMuhammadHimyari.Badic.JK010723-ara1"
+        },
+        {
+          "version": "0440IbnMuhammadHimyari.Badic.Shamela0001704-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0440IbnMuhammadHimyari/0440IbnMuhammadHimyari.Badic/0440IbnMuhammadHimyari.Badic.Shamela0001704-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0275Sukkari.DiwanAbiAswadDuali",
+      "title": "ديوان أبي الأسود الدؤلي",
+      "selectedVersion": "0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539-ara1",
+      "status": "genre_review",
+      "metadataTokens": 20689,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "محمد حسن آل ياسين :: الثانية، 1998 م - 1418 ه :: دار ومكتبة الهلال - بيروت، لبنان",
+          "repositoryPath": "data/0275Sukkari/0275Sukkari.DiwanAbiAswadDuali/0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1378CabdWahhabCazzam.DiwanAsrarWaRumuz",
+      "title": "ديوان الأسرار والرموز",
+      "selectedVersion": "1378CabdWahhabCazzam.DiwanAsrarWaRumuz.Hindawi082053596-ara1",
+      "status": "genre_review",
+      "metadataTokens": 19716,
+      "matchingPoetPublicPoems": 47,
+      "versions": [
+        {
+          "version": "1378CabdWahhabCazzam.DiwanAsrarWaRumuz.Hindawi082053596-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1378CabdWahhabCazzam/1378CabdWahhabCazzam.DiwanAsrarWaRumuz/1378CabdWahhabCazzam.DiwanAsrarWaRumuz.Hindawi082053596-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0173SayyidHimyari.Diwan",
+      "title": "ديوان السيد الحميري :: ديوان السيد الحميري ",
+      "selectedVersion": "0173SayyidHimyari.Diwan.ShamAY0037888-ara1",
+      "status": "genre_review",
+      "metadataTokens": 17878,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0173SayyidHimyari.Diwan.ShamAY0037888-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0173SayyidHimyari/0173SayyidHimyari.Diwan/0173SayyidHimyari.Diwan.ShamAY0037888-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1370NabawiyyaMusa.Diwan",
+      "title": "ديوان السيدة نبوية موسى",
+      "selectedVersion": "1370NabawiyyaMusa.Diwan.Hindawi059424964-ara1",
+      "status": "genre_review",
+      "metadataTokens": 16849,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1370NabawiyyaMusa.Diwan.Hindawi059424964-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1370NabawiyyaMusa/1370NabawiyyaMusa.Diwan/1370NabawiyyaMusa.Diwan.Hindawi059424964-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1370CabdCazizFahmi.Diwan",
+      "title": "ديوان عزيز",
+      "selectedVersion": "1370CabdCazizFahmi.Diwan.Hindawi017957071-ara1",
+      "status": "genre_review",
+      "metadataTokens": 16756,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1370CabdCazizFahmi.Diwan.Hindawi017957071-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1370CabdCazizFahmi/1370CabdCazizFahmi.Diwan/1370CabdCazizFahmi.Diwan.Hindawi017957071-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1383CabbasMahmudCaqqad.DiwanCabirSabil",
+      "title": "ديوان عابر سبيل",
+      "selectedVersion": "1383CabbasMahmudCaqqad.DiwanCabirSabil.Hindawi028570839-ara1",
+      "status": "genre_review",
+      "metadataTokens": 12770,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1383CabbasMahmudCaqqad.DiwanCabirSabil.Hindawi028570839-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1383CabbasMahmudCaqqad/1383CabbasMahmudCaqqad.DiwanCabirSabil/1383CabbasMahmudCaqqad.DiwanCabirSabil.Hindawi028570839-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0528HakamIbnAbiSalt.Diwan",
+      "title": "ديوان الحكم بن أبي الصلت :: ديوان الحكم بن أبي الصلت ",
+      "selectedVersion": "0528HakamIbnAbiSalt.Diwan.ShamAY0037851-ara1",
+      "status": "genre_review",
+      "metadataTokens": 12540,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0528HakamIbnAbiSalt.Diwan.ShamAY0037851-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0528HakamIbnAbiSalt/0528HakamIbnAbiSalt.Diwan/0528HakamIbnAbiSalt.Diwan.ShamAY0037851-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0837IbnHijjaHamawi.BulughAmal",
+      "title": "بلوغ الأمل في فن الزجل",
+      "selectedVersion": "0837IbnHijjaHamawi.BulughAmal.JK010567-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 11614,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0837IbnHijjaHamawi.BulughAmal.JK010567-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0837IbnHijjaHamawi/0837IbnHijjaHamawi.BulughAmal/0837IbnHijjaHamawi.BulughAmal.JK010567-ara1"
+        },
+        {
+          "version": "0837IbnHijjaHamawi.BulughAmal.Shamela0000567-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0837IbnHijjaHamawi/0837IbnHijjaHamawi.BulughAmal/0837IbnHijjaHamawi.BulughAmal.Shamela0000567-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1450CabdCazizMaqalih.Diwan",
+      "title": "ديوان د عبدالعزيز المقالح",
+      "selectedVersion": "1450CabdCazizMaqalih.Diwan.Zaydiyya0000466-ara1",
+      "status": "genre_review",
+      "metadataTokens": 10775,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1450CabdCazizMaqalih.Diwan.Zaydiyya0000466-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1450CabdCazizMaqalih/1450CabdCazizMaqalih.Diwan/1450CabdCazizMaqalih.Diwan.Zaydiyya0000466-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0608IbnSanaMulk.DarTiraz",
+      "title": "دار الطراز في عمل الموشحات",
+      "selectedVersion": "0608IbnSanaMulk.DarTiraz.JK010570-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 10610,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0608IbnSanaMulk.DarTiraz.JK010570-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0608IbnSanaMulk/0608IbnSanaMulk.DarTiraz/0608IbnSanaMulk.DarTiraz.JK010570-ara1"
+        },
+        {
+          "version": "0608IbnSanaMulk.DarTiraz.Shamela0023119-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "دار الفكر",
+          "repositoryPath": "data/0608IbnSanaMulk/0608IbnSanaMulk.DarTiraz/0608IbnSanaMulk.DarTiraz.Shamela0023119-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1292MuhammadNassarCiraqi.DiwanNassariyyat",
+      "title": "ديوان النصاريات",
+      "selectedVersion": "1292MuhammadNassarCiraqi.DiwanNassariyyat.Shia004661-ara1",
+      "status": "genre_review",
+      "metadataTokens": 8895,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1292MuhammadNassarCiraqi.DiwanNassariyyat.Shia004661-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "1331",
+          "repositoryPath": "data/1292MuhammadNassarCiraqi/1292MuhammadNassarCiraqi.DiwanNassariyyat/1292MuhammadNassarCiraqi.DiwanNassariyyat.Shia004661-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0426IbnShuhaydAshjaci.Diwan",
+      "title": "ديوان ابن شهيد  :: ديوان ابن شهيد",
+      "selectedVersion": "0426IbnShuhaydAshjaci.Diwan.ShamAY0037873-ara1",
+      "status": "edition_rights_review",
+      "metadataTokens": 8024,
+      "matchingPoetPublicPoems": 69,
+      "versions": [
+        {
+          "version": "0426IbnShuhaydAshjaci.Diwan.JK007570-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0426IbnShuhaydAshjaci/0426IbnShuhaydAshjaci.Diwan/0426IbnShuhaydAshjaci.Diwan.JK007570-ara1"
+        },
+        {
+          "version": "0426IbnShuhaydAshjaci.Diwan.ShamAY0037873-ara1",
+          "status": "edition_rights_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0426IbnShuhaydAshjaci/0426IbnShuhaydAshjaci.Diwan/0426IbnShuhaydAshjaci.Diwan.ShamAY0037873-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "1339MuhammadTaymur.Diwan",
+      "title": "ديوان تيمور",
+      "selectedVersion": "1339MuhammadTaymur.Diwan.Hindawi064273975-ara1",
+      "status": "genre_review",
+      "metadataTokens": 7658,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1339MuhammadTaymur.Diwan.Hindawi064273975-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1339MuhammadTaymur/1339MuhammadTaymur.Diwan/1339MuhammadTaymur.Diwan.Hindawi064273975-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "1348FawziMacluf.DiwanFawziMacluf",
+      "title": "ديوان فوزي المعلوف",
+      "selectedVersion": "1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585-ara1",
+      "status": "genre_review",
+      "metadataTokens": 7658,
+      "matchingPoetPublicPoems": 69,
+      "versions": [
+        {
+          "version": "1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "None",
+          "repositoryPath": "data/1348FawziMacluf/1348FawziMacluf.DiwanFawziMacluf/1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0426IbnShuhaydAshjaci.TawabicWaZawabic",
+      "title": "رسالة التوابع والزوابع",
+      "selectedVersion": "0426IbnShuhaydAshjaci.TawabicWaZawabic.JK010545-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 7537,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0426IbnShuhaydAshjaci.TawabicWaZawabic.JK010545-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0426IbnShuhaydAshjaci/0426IbnShuhaydAshjaci.TawabicWaZawabic/0426IbnShuhaydAshjaci.TawabicWaZawabic.JK010545-ara1"
+        },
+        {
+          "version": "0426IbnShuhaydAshjaci.TawabicWaZawabic.Shamela0012858-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "دار صادر للطباعة والنشر، بيروت - لبنان",
+          "repositoryPath": "data/0426IbnShuhaydAshjaci/0426IbnShuhaydAshjaci.TawabicWaZawabic/0426IbnShuhaydAshjaci.TawabicWaZawabic.Shamela0012858-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "1264CaliNabhaniTanufi.Diwan",
+      "title": "ديوان التنوفي لعلي النبهاني",
+      "selectedVersion": "1264CaliNabhaniTanufi.Diwan.ShamIbadiyya0000654-ara1",
+      "status": "genre_review",
+      "metadataTokens": 7475,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1264CaliNabhaniTanufi.Diwan.ShamIbadiyya0000654-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1264CaliNabhaniTanufi/1264CaliNabhaniTanufi.Diwan/1264CaliNabhaniTanufi.Diwan.ShamIbadiyya0000654-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0692IbnCabdZahir.Diwan",
+      "title": "Diwan",
+      "selectedVersion": "0692IbnCabdZahir.Diwan.GVDB20221231-ara1",
+      "status": "genre_review",
+      "metadataTokens": 6593,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0692IbnCabdZahir.Diwan.GVDB20221231-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "https://www.worldcat.org/title/24377402",
+          "repositoryPath": "data/0692IbnCabdZahir/0692IbnCabdZahir.Diwan/0692IbnCabdZahir.Diwan.GVDB20221231-ara1.completed"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0380Khalidiyyan.Diwan",
+      "title": "ديوان الخالديان",
+      "selectedVersion": "0380Khalidiyyan.Diwan.ShamAY0037826-ara1",
+      "status": "genre_review",
+      "metadataTokens": 6592,
+      "matchingPoetPublicPoems": 130,
+      "versions": [
+        {
+          "version": "0380Khalidiyyan.Diwan.ShamAY0037826-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0380Khalidiyyan/0380Khalidiyyan.Diwan/0380Khalidiyyan.Diwan.ShamAY0037826-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "0063AbuDihbilJumahi.Diwan",
+      "title": "ديوان أبي دهبل الجمحي :: ديوان أبي دهبل الجمحي (رواية أبي عمرو الشيباني)",
+      "selectedVersion": "0063AbuDihbilJumahi.Diwan.Sham19Y0149016-ara1",
+      "status": "genre_review",
+      "metadataTokens": 5886,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0063AbuDihbilJumahi.Diwan.Sham19Y0149016-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عبد العظيم عبد المحسن :: الأولى، 1392 ه - 1972 م :: مطبعة القضاء في النجف الأشرف",
+          "repositoryPath": "data/0063AbuDihbilJumahi/0063AbuDihbilJumahi.Diwan/0063AbuDihbilJumahi.Diwan.Sham19Y0149016-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0239CumaraIbnCaqil.Diwan",
+      "title": "ديوان عمارة بن عقيل :: ديوان عمارة بن عقيل (المتوفي: 239 ه)",
+      "selectedVersion": "0239CumaraIbnCaqil.Diwan.Sham19Y0149872-ara1",
+      "status": "genre_review",
+      "metadataTokens": 4361,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0239CumaraIbnCaqil.Diwan.Sham19Y0149872-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "الأولى، 1973 م. :: ساعدت وزارة الإعلام على نشره.",
+          "repositoryPath": "data/0239CumaraIbnCaqil/0239CumaraIbnCaqil.Diwan/0239CumaraIbnCaqil.Diwan.Sham19Y0149872-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0449AbuCalaMacarri.RisalatMalaika",
+      "title": "رسالة الملائكة",
+      "selectedVersion": "0449AbuCalaMacarri.RisalatMalaika.JK009294-ara1",
+      "status": "anthology_or_mixed_genre_review",
+      "metadataTokens": 3615,
+      "matchingPoetPublicPoems": 2292,
+      "versions": [
+        {
+          "version": "0449AbuCalaMacarri.RisalatMalaika.JK009294-ara1",
+          "status": "anthology_or_mixed_genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عبد العزيز الميمني :: بيروت / لبنان :: 1424هـ-2003م :: دار الكتب العلمية",
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.RisalatMalaika/0449AbuCalaMacarri.RisalatMalaika.JK009294-ara1"
+        },
+        {
+          "version": "0449AbuCalaMacarri.RisalatMalaika.Sham19Y0018276-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "1412 ه - 1992 م. :: دار صادر - بيروت",
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.RisalatMalaika/0449AbuCalaMacarri.RisalatMalaika.Sham19Y0018276-ara1"
+        },
+        {
+          "version": "0449AbuCalaMacarri.RisalatMalaika.Shamela0012817-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عبد العزيز الميمني :: دار الكتب العلمية - بيروت / لبنان",
+          "repositoryPath": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.RisalatMalaika/0449AbuCalaMacarri.RisalatMalaika.Shamela0012817-ara1"
+        }
+      ],
+      "potential": "limited until standalone boundaries and authorship are proven",
+      "significance": "literary significance not assessed; title or tags do not prove poetry",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires work/author-level boundaries before parsing",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0001Shanfara.Diwan",
+      "title": "ديوان الشنفرى  :: ديوان الشنفرى",
+      "selectedVersion": "0001Shanfara.Diwan.ShamAY0037893-ara1",
+      "status": "edition_rights_review",
+      "metadataTokens": 2164,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0001Shanfara.Diwan.JK007509-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1"
+        },
+        {
+          "version": "0001Shanfara.Diwan.ShamAY0037893-ara1",
+          "status": "edition_rights_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.ShamAY0037893-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0060SuwaydIbnAbiKahil.Diwan",
+      "title": "ديوان سويد بن أبي كاهل اليشكري",
+      "selectedVersion": "0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485-ara1",
+      "status": "genre_review",
+      "metadataTokens": 1803,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485-ara1",
+          "status": "genre_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "الأولى، 1972 م :: ساعدت وزارة الإعلام على نشره",
+          "repositoryPath": "data/0060SuwaydIbnAbiKahil/0060SuwaydIbnAbiKahil.Diwan/0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485-ara1"
+        }
+      ],
+      "potential": "low expected volume",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not cleared for this version or edition",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "requires edition evidence and sample of explicit boundaries",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0400IbnMuhammadBusti.QasidatCunwanHukm",
+      "title": "قصيدة عنوان الحكم",
+      "selectedVersion": "0400IbnMuhammadBusti.QasidatCunwanHukm.JK000037-ara1",
+      "status": "edition_rights_review",
+      "metadataTokens": 710,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0400IbnMuhammadBusti.QasidatCunwanHukm.JK000037-ara1",
+          "status": "edition_rights_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عبد الفتاح أبو غدة :: حلب :: 1404 - 1984 :: مكتب المطبوعات الإسلامية",
+          "repositoryPath": "data/0400IbnMuhammadBusti/0400IbnMuhammadBusti.QasidatCunwanHukm/0400IbnMuhammadBusti.QasidatCunwanHukm.JK000037-ara1"
+        },
+        {
+          "version": "0400IbnMuhammadBusti.QasidatCunwanHukm.Shamela0006873-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "عبد الفتاح أبو غدة :: مكتب المطبوعات الإسلامية - حلب",
+          "repositoryPath": "data/0400IbnMuhammadBusti/0400IbnMuhammadBusti.QasidatCunwanHukm/0400IbnMuhammadBusti.QasidatCunwanHukm.Shamela0006873-ara1"
+        }
+      ],
+      "potential": "low",
+      "significance": "named classical didactic qasida",
+      "rights": "1984 edited edition remains held",
+      "transcription": "cleaned metadata flag; fidelity not independently verified",
+      "extraction": "one poem, not a large collection",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0001LaqitIbnYacmur.Diwan",
+      "title": "ديوان لقيط بن يعمر الإيادي",
+      "selectedVersion": "0001LaqitIbnYacmur.Diwan.JK007528-ara1",
+      "status": "boundary_review",
+      "metadataTokens": 688,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0001LaqitIbnYacmur.Diwan.JK007528-ara1",
+          "status": "boundary_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0001LaqitIbnYacmur/0001LaqitIbnYacmur.Diwan/0001LaqitIbnYacmur.Diwan.JK007528-ara1"
+        },
+        {
+          "version": "0001LaqitIbnYacmur.Diwan.ShamAY0037835-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0001LaqitIbnYacmur/0001LaqitIbnYacmur.Diwan/0001LaqitIbnYacmur.Diwan.ShamAY0037835-ara1"
+        }
+      ],
+      "potential": "low",
+      "significance": "early Arabic poetry, including the attested warning ode",
+      "rights": "primary uses established JK terms; secondary has no identified edition",
+      "transcription": "both contain the same missing or out-of-order text, although secondary lacks artificial numbering",
+      "extraction": "primary and alternate witnesses agree on the four-verse preface; the numbered main ode and terminal fragment are not safely extractable",
+      "resolution": "one four-verse excerpt imported and published; two unresolved units were not entered as poems",
+      "overlap": "no exact poet-name match; duplicate risk unmeasured"
+    },
+    {
+      "work": "0001CamrIbnKulthum.Diwan",
+      "title": "ديوان عمرو بن كلثوم",
+      "selectedVersion": "0001CamrIbnKulthum.Diwan.JK007524-ara1",
+      "status": "boundary_review",
+      "metadataTokens": 76,
+      "matchingPoetPublicPoems": 1,
+      "versions": [
+        {
+          "version": "0001CamrIbnKulthum.Diwan.JK007524-ara1",
+          "status": "boundary_review",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0001CamrIbnKulthum/0001CamrIbnKulthum.Diwan/0001CamrIbnKulthum.Diwan.JK007524-ara1"
+        },
+        {
+          "version": "0001CamrIbnKulthum.Diwan.ShamAY0037904-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/0001CamrIbnKulthum/0001CamrIbnKulthum.Diwan/0001CamrIbnKulthum.Diwan.ShamAY0037904-ara1"
+        }
+      ],
+      "potential": "low",
+      "significance": "canonical early poet; indexed entry is not the Muallaqa",
+      "rights": "primary uses established JK terms; secondary has no identified edition",
+      "transcription": "missing halves and gaps in both",
+      "extraction": "blocked; both witnesses carry the same damaged or mixed lines",
+      "overlap": "likely overlap; matching normalized poet already in Diwan"
+    },
+    {
+      "work": "1088SaibTabrizi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1088SaibTabrizi.Diwan.PDL00095-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 1307049,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1088SaibTabrizi.Diwan.PDL00095-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/saeb/divan/",
+          "repositoryPath": "data/1088SaibTabrizi/1088SaibTabrizi.Diwan/1088SaibTabrizi.Diwan.PDL00095-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0672JalalDinRumi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0672JalalDinRumi.Diwan.PDL00047-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 631254,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0672JalalDinRumi.Diwan.PDL00047-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/rumi_moulavi/divan/",
+          "repositoryPath": "data/0672JalalDinRumi/0672JalalDinRumi.Diwan/0672JalalDinRumi.Diwan.PDL00047-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1133Bidil.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1133Bidil.Diwan.PDL00097-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 483466,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1133Bidil.Diwan.PDL00097-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/bidel/divan/",
+          "repositoryPath": "data/1133Bidil/1133Bidil.Diwan/1133Bidil.Diwan.PDL00097-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1270Qaani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1270Qaani.Diwan.PDL00099-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 304755,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1270Qaani.Diwan.PDL00099-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/ghaani/divan/",
+          "repositoryPath": "data/1270Qaani/1270Qaani.Diwan/1270Qaani.Diwan.PDL00099-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0921NizamAstarabadi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0921NizamAstarabadi.Diwan.AOCP20251117036-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 276598,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0921NizamAstarabadi.Diwan.AOCP20251117036-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/809182692",
+          "repositoryPath": "data/0921NizamAstarabadi/0921NizamAstarabadi.Diwan/0921NizamAstarabadi.Diwan.AOCP20251117036-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0595Khaqani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0595Khaqani.Diwan.PDL00020-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 254920,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0595Khaqani.Diwan.PDL00020-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/khaghani/divan/",
+          "repositoryPath": "data/0595Khaqani/0595Khaqani.Diwan/0595Khaqani.Diwan.PDL00020-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1081KhalilKashani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1081KhalilKashani.Diwan.AOCP20251117052Vols-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 252701,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1081KhalilKashani.Diwan.AOCP20251117052Vols-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": null,
+          "repositoryPath": "data/1081KhalilKashani/1081KhalilKashani.Diwan/1081KhalilKashani.Diwan.AOCP20251117052Vols-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0725AmirKhusraw.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0725AmirKhusraw.Diwan.PDL00056-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 239985,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0725AmirKhusraw.Diwan.PDL00056-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/khosro/divan/",
+          "repositoryPath": "data/0725AmirKhusraw/0725AmirKhusraw.Diwan/0725AmirKhusraw.Diwan.PDL00056-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0820NicmatAllahWali.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0820NicmatAllahWali.Diwan.PDL00076-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 215226,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0820NicmatAllahWali.Diwan.PDL00076-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/shahnematollah/divan/",
+          "repositoryPath": "data/0820NicmatAllahWali/0820NicmatAllahWali.Diwan/0820NicmatAllahWali.Diwan.PDL00076-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0525Sanai.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0525Sanai.Diwan.PDL00015-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 212411,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0525Sanai.Diwan.PDL00015-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/sanaee/divan/",
+          "repositoryPath": "data/0525Sanai/0525Sanai.Diwan/0525Sanai.Diwan.PDL00015-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0515MascudSacd.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0515MascudSacd.Diwan.PDL00013-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 205324,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0515MascudSacd.Diwan.PDL00013-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/masood/divan/",
+          "repositoryPath": "data/0515MascudSacd/0515MascudSacd.Diwan/0515MascudSacd.Diwan.PDL00013-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0749SayfFarghani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0749SayfFarghani.Diwan.PDL00064-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 198700,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0749SayfFarghani.Diwan.PDL00064-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/seyf/divan/",
+          "repositoryPath": "data/0749SayfFarghani/0749SayfFarghani.Diwan/0749SayfFarghani.Diwan.PDL00064-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0585Anwari.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0585Anwari.Diwan.PDL00019-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 189829,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0585Anwari.Diwan.PDL00019-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/anvari/divan/",
+          "repositoryPath": "data/0585Anwari/0585Anwari.Diwan/0585Anwari.Diwan.PDL00019-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0618FaridDinCattar.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0618FaridDinCattar.Diwan.PDL00031-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 162467,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0618FaridDinCattar.Diwan.PDL00031-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/attar/divan/",
+          "repositoryPath": "data/0618FaridDinCattar/0618FaridDinCattar.Diwan/0618FaridDinCattar.Diwan.PDL00031-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0996MuhtashamKashani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0996MuhtashamKashani.Diwan.PDL00084-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 162452,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0996MuhtashamKashani.Diwan.PDL00084-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/mohtasham/divan/",
+          "repositoryPath": "data/0996MuhtashamKashani/0996MuhtashamKashani.Diwan/0996MuhtashamKashani.Diwan.PDL00084-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0475NasirKhusraw.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0475NasirKhusraw.Diwan.PDL00010-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 156796,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0475NasirKhusraw.Diwan.PDL00010-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/naserkhosro/divan/",
+          "repositoryPath": "data/0475NasirKhusraw/0475NasirKhusraw.Diwan/0475NasirKhusraw.Diwan.PDL00010-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0481NasirKhusraw.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0481NasirKhusraw.Diwan.AOCP20251117004-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 156616,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0481NasirKhusraw.Diwan.AOCP20251117004-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/46664617",
+          "repositoryPath": "data/0481NasirKhusraw/0481NasirKhusraw.Diwan/0481NasirKhusraw.Diwan.AOCP20251117004-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0738AwhadiMaraghi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0738AwhadiMaraghi.Diwan.PDL00061-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 152531,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0738AwhadiMaraghi.Diwan.PDL00061-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/ouhadi/divan/",
+          "repositoryPath": "data/0738AwhadiMaraghi/0738AwhadiMaraghi.Diwan/0738AwhadiMaraghi.Diwan.PDL00061-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1091MuhammadMuhsinFaydKashani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1091MuhammadMuhsinFaydKashani.Diwan.PDL00096-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 148035,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1091MuhammadMuhsinFaydKashani.Diwan.PDL00096-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/feyz/divan/",
+          "repositoryPath": "data/1091MuhammadMuhsinFaydKashani/1091MuhammadMuhsinFaydKashani.Diwan/1091MuhammadMuhsinFaydKashani.Diwan.PDL00096-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0778SalmanSawaji.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0778SalmanSawaji.Diwan.PDL00069-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 144794,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0778SalmanSawaji.Diwan.PDL00069-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/salman/divan/",
+          "repositoryPath": "data/0778SalmanSawaji/0778SalmanSawaji.Diwan/0778SalmanSawaji.Diwan.PDL00069-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0429Farrukhi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0429Farrukhi.Diwan.PDL00005-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 135201,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0429Farrukhi.Diwan.PDL00005-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/farrokhi/divan/",
+          "repositoryPath": "data/0429Farrukhi/0429Farrukhi.Diwan/0429Farrukhi.Diwan.PDL00005-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0763KhajuKirmani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0763KhajuKirmani.Diwan.PDL00065-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 134585,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0763KhajuKirmani.Diwan.PDL00065-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/khajoo/divan/",
+          "repositoryPath": "data/0763KhajuKirmani/0763KhajuKirmani.Diwan/0763KhajuKirmani.Diwan.PDL00065-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0429FarrukhiSistani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0429FarrukhiSistani.Diwan.AOCP20251117003-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 115120,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0429FarrukhiSistani.Diwan.AOCP20251117003-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/21786714",
+          "repositoryPath": "data/0429FarrukhiSistani/0429FarrukhiSistani.Diwan/0429FarrukhiSistani.Diwan.AOCP20251117003-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0918BinaiHarawi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0918BinaiHarawi.Diwan.AOCP20251117035-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 96653,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0918BinaiHarawi.Diwan.AOCP20251117035-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/1363234831",
+          "repositoryPath": "data/0918BinaiHarawi/0918BinaiHarawi.Diwan/0918BinaiHarawi.Diwan.AOCP20251117035-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1098WaqariTabasiYazdi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1098WaqariTabasiYazdi.Diwan.AOCP20251117054-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 95391,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1098WaqariTabasiYazdi.Diwan.AOCP20251117054-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/1363235007",
+          "repositoryPath": "data/1098WaqariTabasiYazdi/1098WaqariTabasiYazdi.Diwan/1098WaqariTabasiYazdi.Diwan.AOCP20251117054-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1273Furughi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1273Furughi.Diwan.PDL00101-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 93291,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1273Furughi.Diwan.PDL00101-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/forooghi/divan/",
+          "repositoryPath": "data/1273Furughi/1273Furughi.Diwan/1273Furughi.Diwan.PDL00101-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0991WahshiBafqi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0991WahshiBafqi.Diwan.PDL00080-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 89284,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0991WahshiBafqi.Diwan.PDL00080-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/vahshi/divan/",
+          "repositoryPath": "data/0991WahshiBafqi/0991WahshiBafqi.Diwan/0991WahshiBafqi.Diwan.PDL00080-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1360ParwinIctisami.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1360ParwinIctisami.Diwan.PDL00110-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 75482,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1360ParwinIctisami.Diwan.PDL00110-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/parvin/divan/",
+          "repositoryPath": "data/1360ParwinIctisami/1360ParwinIctisami.Diwan/1360ParwinIctisami.Diwan.PDL00110-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1225FaniKhui.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1225FaniKhui.Diwan.AOCP20251117067-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 73644,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1225FaniKhui.Diwan.AOCP20251117067-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/1154068146",
+          "repositoryPath": "data/1225FaniKhui/1225FaniKhui.Diwan/1225FaniKhui.Diwan.AOCP20251117067-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0792Hafiz.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0792Hafiz.Diwan.PDL00072-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 73346,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0792Hafiz.Diwan.PDL00072-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/hafez/divan/",
+          "repositoryPath": "data/0792Hafiz/0792Hafiz.Diwan/0792Hafiz.Diwan.PDL00072-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0688FakhrDinCiraqi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0688FakhrDinCiraqi.Diwan.PDL00050-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 67301,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0688FakhrDinCiraqi.Diwan.PDL00050-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/eraghi/divan/",
+          "repositoryPath": "data/0688FakhrDinCiraqi/0688FakhrDinCiraqi.Diwan/0688FakhrDinCiraqi.Diwan.PDL00050-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0999OrfiShirazi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0999OrfiShirazi.Diwan.PDL00085-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 65933,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0999OrfiShirazi.Diwan.PDL00085-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/orfi/divan/",
+          "repositoryPath": "data/0999OrfiShirazi/0999OrfiShirazi.Diwan/0999OrfiShirazi.Diwan.PDL00085-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0774CabdMajidTabrizi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0774CabdMajidTabrizi.Diwan.AOCP20251117024-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 62188,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0774CabdMajidTabrizi.Diwan.AOCP20251117024-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/1268549384",
+          "repositoryPath": "data/0774CabdMajidTabrizi/0774CabdMajidTabrizi.Diwan/0774CabdMajidTabrizi.Diwan.AOCP20251117024-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1167IbnCabdRahmanGhazzi.DiwanIslam",
+      "title": "ديوان الإسلام",
+      "selectedVersion": "1167IbnCabdRahmanGhazzi.DiwanIslam.JK010378-ara1",
+      "status": "not_a_poetry_collection",
+      "metadataTokens": 52515,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1167IbnCabdRahmanGhazzi.DiwanIslam.JK010378-ara1",
+          "status": "not_a_poetry_collection",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": null,
+          "repositoryPath": "data/1167IbnCabdRahmanGhazzi/1167IbnCabdRahmanGhazzi.DiwanIslam/1167IbnCabdRahmanGhazzi.DiwanIslam.JK010378-ara1"
+        },
+        {
+          "version": "1167IbnCabdRahmanGhazzi.DiwanIslam.Shamela0001488-ara1",
+          "status": "alternate_version",
+          "language": "ara",
+          "uncorrectedOcr": "False",
+          "edition": "سيد كسروي حسن :: دار الكتب العلمية، بيروت - لبنان",
+          "repositoryPath": "data/1167IbnCabdRahmanGhazzi/1167IbnCabdRahmanGhazzi.DiwanIslam/1167IbnCabdRahmanGhazzi.DiwanIslam.Shamela0001488-ara1"
+        }
+      ],
+      "potential": "none as a diwan",
+      "significance": "historical chronicle",
+      "rights": "not promoted",
+      "transcription": "prose chronicle",
+      "extraction": "not a poetry source",
+      "overlap": "not measurable by compiler name"
+    },
+    {
+      "work": "0588KamalDinIsfahani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0588KamalDinIsfahani.Diwan.AOCP20251117009-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 51712,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0588KamalDinIsfahani.Diwan.AOCP20251117009-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/1268469988",
+          "repositoryPath": "data/0588KamalDinIsfahani/0588KamalDinIsfahani.Diwan/0588KamalDinIsfahani.Diwan.AOCP20251117009-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0625DacwidarQummi.Diwan",
+      "title": "Diwan",
+      "selectedVersion": "0625DacwidarQummi.Diwan.AOCP100009-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 51378,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0625DacwidarQummi.Diwan.AOCP100009-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": null,
+          "repositoryPath": "data/0625DacwidarQummi/0625DacwidarQummi.Diwan/0625DacwidarQummi.Diwan.AOCP100009-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0431Manushihri.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0431Manushihri.Diwan.PDL00006-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 38494,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0431Manushihri.Diwan.PDL00006-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/manoochehri/divan/",
+          "repositoryPath": "data/0431Manushihri/0431Manushihri.Diwan/0431Manushihri.Diwan.PDL00006-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0686ImamiHarawi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0686ImamiHarawi.Diwan.AOCP20251117014-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 34880,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0686ImamiHarawi.Diwan.AOCP20251117014-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/953638756",
+          "repositoryPath": "data/0686ImamiHarawi/0686ImamiHarawi.Diwan/0686ImamiHarawi.Diwan.AOCP20251117014-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0931SufiHarawi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0931SufiHarawi.Diwan.AOCP20251117037-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 32555,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0931SufiHarawi.Diwan.AOCP20251117037-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/262580707",
+          "repositoryPath": "data/0931SufiHarawi/0931SufiHarawi.Diwan/0931SufiHarawi.Diwan.AOCP20251117037-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0936BadrDinHilali.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0936BadrDinHilali.Diwan.PDL00078-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 30672,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0936BadrDinHilali.Diwan.PDL00078-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/helali/divan/",
+          "repositoryPath": "data/0936BadrDinHilali/0936BadrDinHilali.Diwan/0936BadrDinHilali.Diwan.PDL00078-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0775CubaydZakani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0775CubaydZakani.Diwan.PDL00067-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 30426,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0775CubaydZakani.Diwan.PDL00067-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/obeyd/divan/",
+          "repositoryPath": "data/0775CubaydZakani/0775CubaydZakani.Diwan/0775CubaydZakani.Diwan.PDL00067-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0440AbuSacidAbuKhayr.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0440AbuSacidAbuKhayr.Diwan.PDL00007-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 24561,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0440AbuSacidAbuKhayr.Diwan.PDL00007-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/abusaeed/divan/",
+          "repositoryPath": "data/0440AbuSacidAbuKhayr/0440AbuSacidAbuKhayr.Diwan/0440AbuSacidAbuKhayr.Diwan.PDL00007-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1198HatifIsfahani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1198HatifIsfahani.Diwan.PDL00098-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 24525,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1198HatifIsfahani.Diwan.PDL00098-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/hatef/divan/",
+          "repositoryPath": "data/1198HatifIsfahani/1198HatifIsfahani.Diwan/1198HatifIsfahani.Diwan.PDL00098-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0795HaydarShirazi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0795HaydarShirazi.Diwan.AOCP20251117025-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 18287,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0795HaydarShirazi.Diwan.AOCP20251117025-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": "https://search.worldcat.org/title/213937398",
+          "repositoryPath": "data/0795HaydarShirazi/0795HaydarShirazi.Diwan/0795HaydarShirazi.Diwan.AOCP20251117025-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1388RahiMucayyiri.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1388RahiMucayyiri.Diwan.PDL00111-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 16605,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1388RahiMucayyiri.Diwan.PDL00111-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/rahi/divan/",
+          "repositoryPath": "data/1388RahiMucayyiri/1388RahiMucayyiri.Diwan/1388RahiMucayyiri.Diwan.PDL00111-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1037RaziArtimani.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1037RaziArtimani.Diwan.PDL00090-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 16367,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1037RaziArtimani.Diwan.PDL00090-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/razi/divan/",
+          "repositoryPath": "data/1037RaziArtimani/1037RaziArtimani.Diwan/1037RaziArtimani.Diwan.PDL00090-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0329Rudaki.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0329Rudaki.Diwan.PDL00001-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 12573,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0329Rudaki.Diwan.PDL00001-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/roodaki/divan/",
+          "repositoryPath": "data/0329Rudaki/0329Rudaki.Diwan/0329Rudaki.Diwan.PDL00001-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0409BabaTahir.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0409BabaTahir.Diwan.PDL00003-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 10143,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0409BabaTahir.Diwan.PDL00003-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/babataher/divan/",
+          "repositoryPath": "data/0409BabaTahir/0409BabaTahir.Diwan/0409BabaTahir.Diwan.PDL00003-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1356Shatir.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1356Shatir.Diwan.PDL00102-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 10036,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1356Shatir.Diwan.PDL00102-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/shater/divan/",
+          "repositoryPath": "data/1356Shatir/1356Shatir.Diwan/1356Shatir.Diwan.PDL00102-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0667BabaAfzal.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0667BabaAfzal.Diwan.PDL00046-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 8028,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0667BabaAfzal.Diwan.PDL00046-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/babaafzal/divan/",
+          "repositoryPath": "data/0667BabaAfzal/0667BabaAfzal.Diwan/0667BabaAfzal.Diwan.PDL00046-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1031BahaDinCamili.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1031BahaDinCamili.Diwan.PDL00086-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 6527,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1031BahaDinCamili.Diwan.PDL00086-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/bahaee/divan/",
+          "repositoryPath": "data/1031BahaDinCamili/1031BahaDinCamili.Diwan/1031BahaDinCamili.Diwan.PDL00086-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0500Mahsati.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0500Mahsati.Diwan.PDL00012-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 5992,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0500Mahsati.Diwan.PDL00012-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/mahsati/divan/",
+          "repositoryPath": "data/0500Mahsati/0500Mahsati.Diwan/0500Mahsati.Diwan.PDL00012-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "0391KisaiMarwazi.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "0391KisaiMarwazi.Diwan.AOCP20251117002-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 4626,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "0391KisaiMarwazi.Diwan.AOCP20251117002-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "True",
+          "edition": null,
+          "repositoryPath": "data/0391KisaiMarwazi/0391KisaiMarwazi.Diwan/0391KisaiMarwazi.Diwan.AOCP20251117002-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    },
+    {
+      "work": "1407Khalili.Diwan",
+      "title": "ديوان",
+      "selectedVersion": "1407Khalili.Diwan.PDL00112-per1",
+      "status": "language_or_transcription_hold",
+      "metadataTokens": 1697,
+      "matchingPoetPublicPoems": 0,
+      "versions": [
+        {
+          "version": "1407Khalili.Diwan.PDL00112-per1",
+          "status": "language_or_transcription_hold",
+          "language": "per",
+          "uncorrectedOcr": "False",
+          "edition": "https://ganjoor.net/khalili/divan/",
+          "repositoryPath": "data/1407Khalili/1407Khalili.Diwan/1407Khalili.Diwan.PDL00112-per1"
+        }
+      ],
+      "potential": "none in Arabic scope",
+      "significance": "named collection or witness; editorial significance not independently rated",
+      "rights": "not in scope",
+      "transcription": "not evaluated for Arabic",
+      "extraction": "not in scope",
+      "overlap": "not measured"
+    }
+  ]
+}

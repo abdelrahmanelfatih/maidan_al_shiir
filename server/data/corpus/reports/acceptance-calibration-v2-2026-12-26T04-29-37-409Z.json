@@ -1,0 +1,21 @@
+{
+  "apply": true,
+  "legacyCandidates": 5308,
+  "eligibleToRestore": 4123,
+  "stillHeld": 1185,
+  "nonContentBlockers": 23,
+  "restored": 4123,
+  "publicScanned": 31772,
+  "newlyFlagged": 672,
+  "restricted": 672,
+  "retainedReasons": {
+    "sensitive_wine_context": 570,
+    "sensitive_explicit_sexual": 635,
+    "technical_unremoved_editorial_marker": 23
+  },
+  "newReasons": {
+    "sensitive_wine_context": 245,
+    "sensitive_explicit_sexual": 437,
+    "sensitive_group_abuse": 1
+  }
+}

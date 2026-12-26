@@ -1,77 +1,151 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose your mode in Maidan Al-Shiir, a growing home for Arabic poetry experiences.">
-  <title>Maidan Al-Shiir — Choose your mode</title>
+  <meta name="description" content="ميدان الشعر — منصة أدبية للشعر العربي: ميدان المساجلة، ديوان الشعر، مشكاة العروض، ومنبر الشعراء.">
+  <title>ميدان الشعر — Maidan al-Shi'r</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <main class="home-shell">
-    <header class="home-nav">
-      <a class="brand" href="index.html" aria-label="Maidan Al-Shiir home">
-        <span class="brand-mark" aria-hidden="true">م</span>
-        <span>Maidan Al-Shiir</span>
+  <div class="page-shell">
+    <header class="site-nav" aria-label="التنقل الرئيسي">
+      <a class="brand-link" href="index.html">
+        <span class="brand-emblem" aria-hidden="true">م</span>
+        <span class="brand-text">
+          <span class="brand-ar">ميدان الشعر</span>
+          <span class="brand-en">Maidan al-Shi'r</span>
+        </span>
       </a>
-      <span class="nav-note">A home for poetic play</span>
+
+      <nav class="nav-links">
+        <a class="nav-item" href="battle.html">ميدان <span class="nav-en-sub">Maydan</span></a>
+        <a class="nav-item" href="collection.html">ديوان <span class="nav-en-sub">Diwan</span></a>
+        <a class="nav-item" href="learn.html">مشكاة <span class="nav-en-sub">Mishkah</span></a>
+        <a class="nav-item" href="submit.html">منبر <span class="nav-en-sub">Minbar</span></a>
+      </nav>
     </header>
 
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <p class="eyebrow">ميدان الشعر <span>/</span> MAIDAN AL-SHIIR</p>
-        <h1 id="home-title">Choose your mode<span class="title-dot">.</span></h1>
-        <p class="hero-lede">Enter a living space for Arabic poetry, one experience at a time.</p>
-      </div>
-      <div class="hero-script" aria-hidden="true">ومن الشعر<br>ما يفتح الطريق</div>
-    </section>
-
-    <section class="mode-section" aria-labelledby="modes-title">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">01 <span>/</span> NOW PLAYING</p>
-          <h2 id="modes-title">Pick a mode</h2>
+    <main>
+      <section class="hero-panel" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-kicker">منصة أدبية تفاعلية للشعر العربي • Maidan al-Shi'r</p>
+          <h1 id="hero-title">ميدان الشعر<span class="gold-dot">.</span></h1>
+          <p class="hero-subtitle">
+            فضاءٌ رقمي يجمع بين المساجلة الشعرية، ومكتبة الدواوين، وتعلّم العروض، ومشاركة النظم.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-lit btn-lit-gold" href="battle.html">ادخل الميدان <span>←</span></a>
+            <a class="btn-lit btn-lit-outline hero-btn-light" href="collection.html">تصفّح الديوان</a>
+          </div>
         </div>
-        <p class="section-aside">The first room is ready.<br>More are on the way, inshaallah.</p>
-      </div>
 
-      <div class="mode-grid">
-        <a class="mode-card mode-card-active" href="battle.html">
-          <div class="mode-card-topline">
-            <span class="mode-number">01</span>
-            <span class="mode-status"><span class="status-dot"></span>Available now</span>
+        <aside class="hero-verse-card" aria-label="بيت افتتاحي">
+          <span class="hero-verse-label">من مختارات الديوان</span>
+          <div class="hero-verse-lines">
+            <p>الخيلُ والليلُ والبيداءُ تعرفُني</p>
+            <p>والسيفُ والرمحُ والقرطاسُ والقلمُ</p>
           </div>
-          <div class="mode-glyph" aria-hidden="true">ص<br><span>ض</span></div>
-          <div class="mode-card-content">
-            <p class="mode-label">Poetry battle</p>
-            <h3>ميدان المساجلة</h3>
-            <p>Write a bayt. Face the reply. Let the meaning and the meter speak.</p>
-            <span class="mode-action">Enter the arena <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
+          <p class="hero-verse-poet">المتنبي — بحر البسيط</p>
+        </aside>
+      </section>
 
-        <a class="mode-card mode-card-active" href="generator.html">
-          <div class="mode-card-topline">
-            <span class="mode-number">02</span>
-            <span class="mode-status"><span class="status-dot"></span>Available now</span>
+      <section class="sections-area" aria-labelledby="sections-heading">
+        <div class="section-intro">
+          <div>
+            <p class="section-tag">أركان المنصة الأربعة</p>
+            <h2 id="sections-heading">اختر وجهتك</h2>
           </div>
-          <div class="mode-card-content">
-            <p class="mode-label">Random verse</p>
-            <h3>بيت عشوائي</h3>
-            <p>Wander through classical Arabic verse one bayt at a time.</p>
-            <span class="mode-action">Open generator <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-      </div>
-    </section>
+        </div>
 
-    <footer class="home-footer">
-      <span>ميدان الشعر</span>
-      <span>Poetry, with room to grow.</span>
+        <div class="portal-grid">
+          <!-- 1. Maydan -->
+          <a class="portal-card portal-primary" href="battle.html">
+            <div class="card-top">
+              <span class="card-index">01</span>
+              <span class="status-badge live"><span class="status-dot-live"></span>متاح للتجربة</span>
+            </div>
+            <div class="card-body">
+              <p class="card-en-label">Maydan</p>
+              <h3>ميدان</h3>
+              <p>
+                ساحة المساجلات الشعرية التفاعلية: واجه خصمًا آليًا عبر ثلاث جولات، وانظم ردّك بالشطرين ليُعرض أمام التحكيم الأدبي وفق الموازين الستة.
+              </p>
+            </div>
+            <div class="card-foot">
+              <span class="card-cta">دخول الميدان ←</span>
+              <span class="card-tag-sub">مساجلة من 3 جولات</span>
+            </div>
+          </a>
+
+          <!-- 2. Diwan -->
+          <a class="portal-card" href="collection.html">
+            <div class="card-top">
+              <span class="card-index">02</span>
+              <span class="status-badge live"><span class="status-dot-live"></span>متاح</span>
+            </div>
+            <div class="card-body">
+              <p class="card-en-label">Diwan</p>
+              <h3>ديوان</h3>
+              <p>
+                مكتبة الشعر العربي: تصفّح الشعراء، وافتح صفحاتهم، واقرأ القصائد والمقتطفات بتنسيق الصدر والعجز الكلاسيكي.
+              </p>
+            </div>
+            <div class="card-foot">
+              <span class="card-cta">فتح الديوان ←</span>
+              <span class="card-tag-sub">22 شاعرًا • قراءة ثنائية الشطر</span>
+            </div>
+          </a>
+
+          <!-- 3. Mishkah -->
+          <a class="portal-card" href="learn.html">
+            <div class="card-top">
+              <span class="card-index">03</span>
+              <span class="status-badge prototype"><span class="status-dot-proto"></span>تمهيدي — قيد التطوير</span>
+            </div>
+            <div class="card-body">
+              <p class="card-en-label">Mishkah</p>
+              <h3>مشكاة</h3>
+              <p>
+                القسم التعليمي لتذوق الشعر العربي: بنية البيت، وبحور الشعر، وعلم العروض، والقافية، والعصور الأدبية.
+              </p>
+            </div>
+            <div class="card-foot">
+              <span class="card-cta">دخول مشكاة ←</span>
+              <span class="card-tag-sub">دروس تمهيدية</span>
+            </div>
+          </a>
+
+          <!-- 4. Minbar -->
+          <a class="portal-card" href="submit.html">
+            <div class="card-top">
+              <span class="card-index">04</span>
+              <span class="status-badge prototype"><span class="status-dot-proto"></span>نموذج أولي</span>
+            </div>
+            <div class="card-body">
+              <p class="card-en-label">Minbar</p>
+              <h3>منبر</h3>
+              <p>
+                واجهة تجريبية لمشاركة الشعراء قصائدهم ومعاينتها بتنسيق الصدر والعجز ضمن الجلسة المحلية.
+              </p>
+            </div>
+            <div class="card-foot">
+              <span class="card-cta">دخول منبر ←</span>
+              <span class="card-tag-sub">معاينة محلية</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>ميدان الشعر — Maidan al-Shi'r</span>
+      <span><a href="generator.html">بيت عشوائي</a></span>
     </footer>
-  </main>
+  </div>
 </body>
 </html>

@@ -1,0 +1,39 @@
+{
+  "policy": "docs/diwan-acceptance-policy.md",
+  "baselineScreen": {
+    "scannedPublic": 34281,
+    "automatedPass": 29030,
+    "contextualReview": 5251,
+    "technicalFailures": 0,
+    "rightsBlockers": 0,
+    "restricted": 5251,
+    "reasonCounts": {
+      "sensitive_explicit_sexual": 3856,
+      "sensitive_wine": 1727
+    }
+  },
+  "postImportScreen": {
+    "scannedPublic": 29435,
+    "automatedPass": 29378,
+    "contextualReview": 57,
+    "technicalFailures": 0,
+    "rightsBlockers": 0,
+    "restricted": 57,
+    "reasonCounts": {
+      "sensitive_explicit_sexual": 30,
+      "sensitive_wine": 28
+    }
+  },
+  "finalPublicCounts": {
+    "poems": 29378,
+    "complete": 27711,
+    "excerpts": 1667,
+    "verses": 303298,
+    "poets": 228
+  },
+  "limitations": [
+    "Automated passes are not expert literary verification.",
+    "Sensitive signals require contextual review and are not final content decisions.",
+    "No records were deleted or text rewritten."
+  ]
+}

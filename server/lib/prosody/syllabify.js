@@ -8,6 +8,9 @@ const SHORT_VOWELS = new Set(['\u064E', '\u064F', '\u0650']);
 const TANWIN = new Set(['\u064B', '\u064C', '\u064D']);
 const SHADDA = '\u0651';
 const SUKUN = '\u0652';
+const SUN_LETTERS = new Set([
+  'ت', 'ث', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ل', 'ن'
+]);
 
 function addWarning(warnings, message) {
   if (!warnings.includes(message)) warnings.push(message);
@@ -39,24 +42,50 @@ function tokenize(text, warnings) {
     const wordTokens = tokenizeWord(word);
     if (!wordTokens.length) continue;
 
-    // docs/arud-rules.md section 1.5: drop the definite article's alif.
-    if (wordIndex === 0 && wordTokens[0]?.char === 'ا' && wordTokens[1]?.char === 'ل') {
-      // At the start of a half-verse, retain the pronounced article onset.
-      wordTokens[0].marks = ['\u064E'];
-      if (!wordTokens[1].marks.length) wordTokens[1].marks = [SUKUN];
+    let articleLamIndex = -1;
+    const hasConjunction = ['و', 'ف'].includes(wordTokens[0]?.char);
+    if (hasConjunction && wordTokens[1]?.char === 'ا') {
+      if (wordTokens[0].marks.some(mark => SHORT_VOWELS.has(mark))) {
+        wordTokens.splice(1, 1);
+        if (wordTokens[1]?.char === 'ل') articleLamIndex = 1;
+      } else {
+        addWarning(warnings, 'همزة الوصل بعد حرف عطف غير مشكول تحتاج مراجعة');
+        if (wordTokens[2]?.char === 'ل') articleLamIndex = 2;
+      }
     } else if (wordTokens[0]?.char === 'ا' && wordTokens[1]?.char === 'ل') {
-      wordTokens.shift();
-    } else if (wordTokens[0]?.char === 'و' && wordTokens[1]?.char === 'ا' && wordTokens[2]?.char === 'ل') {
-      wordTokens.splice(1, 1);
+      const previousToken = tokens[tokens.length - 1];
+      const followsVowel = previousToken && (
+        previousToken.marks.some(mark => SHORT_VOWELS.has(mark))
+        || (['ا', 'و', 'ي', 'ى'].includes(previousToken.char) && !previousToken.marks.length)
+      );
+
+      if (wordIndex === 0) {
+        if (!wordTokens[0].marks.length) wordTokens[0].marks = ['\u064E'];
+        articleLamIndex = 1;
+      } else if (followsVowel) {
+        wordTokens.shift();
+        articleLamIndex = 0;
+      } else {
+        addWarning(warnings, 'همزة الوصل بعد كلمة غير منتهية بحركة تحتاج مراجعة');
+        articleLamIndex = 1;
+      }
     }
 
-    // docs/arud-rules.md section 1.5: a sun-letter article drops its lam;
-    // the following letter is already doubled in fully vowelled input.
-    const articleLamIndex = wordTokens[0]?.char === 'و' && wordTokens[1]?.char === 'ل' ? 1 : 0;
-    if (wordTokens[articleLamIndex]?.char === 'ل' && !wordTokens[articleLamIndex].marks.length && wordTokens[articleLamIndex + 1]?.marks.includes(SHADDA)) {
-      wordTokens.splice(articleLamIndex, 1);
-    } else if (wordTokens[articleLamIndex]?.char === 'ل' && !wordTokens[articleLamIndex].marks.length) {
-      wordTokens[articleLamIndex].marks = [SUKUN];
+    if (articleLamIndex >= 0) {
+      const lam = wordTokens[articleLamIndex];
+      const following = wordTokens[articleLamIndex + 1];
+      if (lam?.char === 'ل' && following && SUN_LETTERS.has(following.char)) {
+        if (!following.marks.includes(SHADDA)) {
+          if (following.marks.some(mark => SHORT_VOWELS.has(mark))) {
+            following.marks.push(SHADDA);
+          } else {
+            addWarning(warnings, 'إدغام لام التعريف يحتاج حرفًا مشددًا ومشكولًا');
+          }
+        }
+        wordTokens.splice(articleLamIndex, 1);
+      } else if (lam?.char === 'ل' && !lam.marks.length) {
+        lam.marks = [SUKUN];
+      }
     }
 
     tokens.push(...wordTokens);
@@ -80,7 +109,14 @@ function tokenPattern(tokens, warnings) {
     if (hasShadda) {
       // docs/arud-rules.md section 1.2: فك الإدغام إلى ساكن ثم متحرك.
       letterPattern.push('o');
-      letterPattern.push(hasSukun ? 'o' : '/');
+      if (tanwin) {
+        letterPattern.push('/');
+        letterPattern.push('o');
+      } else {
+        if (hasSukun) addWarning(warnings, 'الشدة والسكون لا يجتمعان في الحرف نفسه');
+        if (!vowel) addWarning(warnings, 'حركة الحرف المشدد غير محددة');
+        letterPattern.push('/');
+      }
     } else if (hasSukun) {
       // docs/arud-rules.md section 1.7: الساكن يرمز له بـ o.
       letterPattern.push('o');
@@ -136,11 +172,8 @@ function syllabify(vowelledText) {
   }
 
   const tokens = tokenize(vowelledText, warnings);
-  if (/(?:^|\s)ال/.test(vowelledText.trim())) {
-    addWarning(warnings, 'همزة الوصل واللام الشمسية تحتاج معالجة سياقية');
-  }
-  if (/^[\u0627\u0623\u0625\u0622]/.test(vowelledText.trim()) && !/^ال/.test(vowelledText.trim())) {
-    addWarning(warnings, 'همزة الوصل أو الألف الابتدائية تحتاج مراجعة سياقية');
+  if (/(?:^|\s)ا(?!ل)/.test(vowelledText.trim())) {
+    addWarning(warnings, 'الألف الابتدائية تحتاج مراجعة سياقية');
   }
 
   let letterPattern = tokenPattern(tokens, warnings);

@@ -1,0 +1,18 @@
+{
+  "scanned": 29378,
+  "automatedPass": 29378,
+  "contextualReview": 0,
+  "technicalFailures": 0,
+  "rightsBlockers": 0,
+  "recordsRestricted": 0,
+  "reasonCounts": {
+    "automated_policy_pass": 29378
+  },
+  "samples": {
+    "contextualReview": [],
+    "technicalFailures": [],
+    "rightsBlockers": []
+  },
+  "applied": false,
+  "screenedAt": "2026-12-25T11:49:15.935Z"
+}

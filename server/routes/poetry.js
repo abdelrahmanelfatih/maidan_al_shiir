@@ -22,9 +22,9 @@ function getPublicVerses() {
   return publishedSeedEntries().filter(isPublicVerse);
 }
 
-async function loadPublicVerses() {
+async function loadPublicVerses(options) {
   if (!usePostgres()) return getPublicVerses();
-  return require('../repositories/poetryRepository').listPublicVerses();
+  return require('../repositories/poetryRepository').listPublicVerses(options);
 }
 
 function getBaytParts(v) {
@@ -129,7 +129,7 @@ async function getChallenge(options) {
 // GET /api/poetry/random
 router.get('/random', async (req, res, next) => {
   let verses;
-  try { verses = await loadPublicVerses(); } catch (err) { return next(err); }
+  try { verses = await loadPublicVerses({ standaloneOnly: true }); } catch (err) { return next(err); }
   const verse = selectRandomVerse({ excludeId: req.query.excludeId || null, verses });
   if (!verse) {
     return res.status(404).json({

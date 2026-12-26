@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تعلّم الشعر العربي — مسار تمهيدي في علم العروض، البحور الشعرية، القافية، والعصور الأدبية.">
+  <title>ميدان الشعر — مشكاة (Mishkah)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .learn-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .learn-tab {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--charcoal);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .learn-tab.active {
+      background: var(--olive-deep);
+      color: #fcfbf7;
+      border-color: var(--olive-deep);
+    }
+
+    .lesson-panel {
+      display: none;
+      margin-bottom: 28px;
+    }
+
+    .lesson-panel.active {
+      display: block;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .lesson-box {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .lesson-box h3 {
+      margin: 0 0 8px;
+      font-family: "Amiri", serif;
+      font-size: 1.42rem;
+      color: var(--emerald-deep);
+    }
+
+    .lesson-box p {
+      margin: 0 0 12px;
+      color: var(--charcoal);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .tafila-chip {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(15, 76, 58, 0.08);
+      color: var(--olive-deep);
+      font-family: "Amiri", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .example-verse {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #f5f2ea;
+      border-right: 3px solid var(--gold);
+      font-family: "Amiri", serif;
+      font-size: 1.2rem;
+      line-height: 1.9;
+    }
+
+    .scansion-demo {
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f5f2ea;
+      font-family: "Amiri", serif;
+      font-size: 1.18rem;
+    }
+
+    .scansion-symbols {
+      font-family: monospace;
+      font-size: 1rem;
+      direction: ltr;
+      text-align: right;
+      color: var(--emerald-deep);
+      font-weight: 700;
+    }
+
+    @media (max-width: 780px) {
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-nav" aria-label="التنقل الرئيسي">
+      <a class="brand-link" href="index.html">
+        <span class="brand-emblem" aria-hidden="true">م</span>
+        <span class="brand-text">
+          <span class="brand-ar">ميدان الشعر</span>
+          <span class="brand-en">Maidan al-Shi'r</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-item" href="battle.html">ميدان <span class="nav-en-sub">Maydan</span></a>
+        <a class="nav-item" href="collection.html">ديوان <span class="nav-en-sub">Diwan</span></a>
+        <a class="nav-item active" href="learn.html">مشكاة <span class="nav-en-sub">Mishkah</span></a>
+        <a class="nav-item" href="submit.html">منبر <span class="nav-en-sub">Minbar</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header-block">
+        <div class="page-header-top">
+          <h1 class="page-title">مشكاة — تعلّم الشعر العربي</h1>
+          <span class="status-badge prototype"><span class="status-dot-proto"></span>محتوى تعليمي تمهيدي — قيد التطوير</span>
+        </div>
+        <p class="page-subtitle">
+          نموذج للمسار التعليمي المخطط في ميدان الشعر: مدخل إلى بنية القصيدة العربية، وبحور الشعر، وعلم العروض، والقافية، وتقطيع الأبيات، والعصور الأدبية.
+        </p>
+      </section>
+
+      <div class="proto-notice">
+        <span class="status-badge prototype">منهجية علمية</span>
+        <div>
+          <strong>ملاحظة حول التحليل العروضي:</strong> تمثل البطاقات التالية معاينات تعليمية تمهيدية.
+          لا يزال محرك التقطيع العروضي الآلي في المشروع في مرحلة البحث التجريبي، ولا يُعتمد عليه كأداة قياس عروضي نهائية أو في تحكيم المساجلات التنافسية.
+        </div>
+      </div>
+
+      <nav class="learn-tabs" aria-label="أقسام التعلم">
+        <button type="button" class="learn-tab active" data-tab="intro">مقدمة في الشعر وبنية البيت</button>
+        <button type="button" class="learn-tab" data-tab="buhur">بحور الشعر العربي</button>
+        <button type="button" class="learn-tab" data-tab="arud">علم العروض وتقطيع الأبيات</button>
+        <button type="button" class="learn-tab" data-tab="rhyme">القافية وحرف الروي</button>
+        <button type="button" class="learn-tab" data-tab="eras">العصور الأدبية</button>
+      </nav>
+
+      <!-- 1. Intro -->
+      <section class="lesson-panel active" id="tab-intro">
+        <div class="lit-card">
+          <h2 style="margin-top:0; font-family:'Amiri', serif; color: var(--olive-deep);">مقدمة في الشعر العربي الفصيح</h2>
+          <p>
+            يقوم الشعر العربي الكلاسيكي (العمودي) على وحدة <strong>البيت الشعري</strong>، وهو كلام موزون مقفى يدل على معنى.
+            وينقسم كل بيت إلى شطرين متعادلين في الوزن: <strong>الصدر</strong> (الشطر الأول) و<strong>العجز</strong> (الشطر الثاني).
+          </p>
+          <div class="lesson-grid">
+            <article class="lesson-box">
+              <h3>بنية البيت: الصدر والعجز</h3>
+              <p>يُكتب الصدر في المطلع، ويُكمل العجز المعنى والوزن وينتهي بالقافية التي تلتزمها القصيدة.</p>
+              <div class="example-verse">
+                <div><strong>الصدر:</strong> على قدرِ أهلِ العزمِ تأتي العزائمُ</div>
+                <div><strong>العجز:</strong> وتأتي على قدرِ الكرامِ المكارمُ</div>
+              </div>
+            </article>
+            <article class="lesson-box">
+              <h3>الفرق بين العمودي وشعر التفعيلة</h3>
+              <p>يلتزم الشعر العمودي بتساوي الشطرين ووحدة القافية، بينما يعتمد شعر التفعيلة الحديث على تكرار تفعيلة واحدة بعدد غير مقيد في السطر الشعري.</p>
+              <div class="example-verse">
+                العمودي: نظام الشطرين المتناظرين • التفعيلة: وحدة موسيقية مرنة.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Buhur -->
+      <section class="lesson-panel" id="tab-buhur">
+        <div class="lit-card">
+          <h2 style="margin-top:0; font-family:'Amiri', serif; color: var(--olive-deep);">بحور الشعر العربي (نماذج مختارة)</h2>
+          <p>وضع الخليل بن أحمد الفراهيدي أوزان الشعر العربي في خمسة عشر بحرًا (زاد عليها الأخفش بحر المتدارك لتصبح ستة عشر). فيما يلي نماذج من أشهر البحور تداولًا:</p>
+          <div class="lesson-grid">
+            <article class="lesson-box">
+              <h3>بحر الطويل</h3>
+              <div class="tafila-chip">فعولن مفاعيلن فعولن مفاعيلن</div>
+              <p>من أفخم البحور العربية وأكثرها حضورًا في القصائد الجاهلية والعباسية.</p>
+              <div class="example-verse">قِفا نَبكِ مِن ذِكرى حَبيبٍ ومَنزِلِ — بِسِقطِ اللِّوى بَينَ الدَّخولِ فَحَومَلِ</div>
+            </article>
+            <article class="lesson-box">
+              <h3>بحر البسيط</h3>
+              <div class="tafila-chip">مستفعلن فاعلن مستفعلن فاعلن</div>
+              <p>بحر واسع الإيقاع يجمع بين الرصانة والوضوح، اشتُهر في المديح والحكمة.</p>
+              <div class="example-verse">الخَيلُ وَاللَيلُ وَالبَيداءُ تَعرِفُني — وَالسَيفُ وَالرُمحُ وَالقِرطاسُ وَالقَلَمُ</div>
+            </article>
+            <article class="lesson-box">
+              <h3>بحر الكامل</h3>
+              <div class="tafila-chip">متفاعلن متفاعلن متفاعلن</div>
+              <p>سمي كاملًا لاكتمال حركاته وتنوع إيقاعه بين الجلال والرقة.</p>
+              <div class="example-verse">وَإِذا صَحَوتُ فَما أُقَصِّرُ عَن نَدىً — وَكَما عَلِمتِ شَمائِلي وَتَكَرُّمي</div>
+            </article>
+            <article class="lesson-box">
+              <h3>بحر الوافر</h3>
+              <div class="tafila-chip">مفاعلتن مفاعلتن فعولن</div>
+              <p>بحر رشيق متدفق النغم، كثير الاستعمال في الفخر والغزل والحماسة.</p>
+              <div class="example-verse">سَلوا قَلبي غَداةَ سَلا وَثابا — لَعَلَّ عَلى الجَمالِ لَهُ عِتابا</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Arud & Scansion -->
+      <section class="lesson-panel" id="tab-arud">
+        <div class="lit-card">
+          <h2 style="margin-top:0; font-family:'Amiri', serif; color: var(--olive-deep);">علم العروض وتقطيع الأبيات</h2>
+          <p>
+            يرتكز علم العروض على قاعدة أساسية: <strong>«ما يُنطق يُكتب، وما لا يُنطق لا يُكتب»</strong>.
+            تُترجم الحركات والسكنات إلى مقاطع صوتية تُشكّل التفعيلات.
+          </p>
+          <div class="lesson-grid">
+            <article class="lesson-box">
+              <h3>الكتابة العروضية (القاعدة الذهبية)</h3>
+              <p>يُفكّ الحرف المشدد إلى ساكن فمتحرك، ويُكتب التنوين نونًا ساكنة، وتُحذف همزة الوصل عند درج الكلام.</p>
+              <div class="scansion-demo">
+                <div>مثال: <strong>عِلْمٌ</strong> ← عِلْمُنْ (حركة + سكون + حركة + سكون)</div>
+                <div><strong>الشَّمسُ</strong> ← أَشْ شَمْ سُ (في الابتداء)</div>
+              </div>
+            </article>
+            <article class="lesson-box">
+              <h3>معاينة توضيحية لتقطيع شطر</h3>
+              <p>تمثيل تعليمي بسيط للحركة (/) والسكون (0) أو التفعيلة، مع الإشارة إلى أن التقطيع الآلي في المنصة لا يزال تجريبيًا.</p>
+              <div class="scansion-demo">
+                <div>قِفا نَبكِ مِن ذِكرى حَبيبٍ ومَنزِلِ</div>
+                <div class="scansion-symbols">u - - | u - - - | u - - | u - u -</div>
+                <div>فعولن مفاعيلن فعولن مفاعلن</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Rhyme -->
+      <section class="lesson-panel" id="tab-rhyme">
+        <div class="lit-card">
+          <h2 style="margin-top:0; font-family:'Amiri', serif; color: var(--olive-deep);">القافية وحرف الروي</h2>
+          <p>
+            <strong>القافية</strong> هي المقاطع الصوتية في آخر البيت من آخر ساكن إلى أول ساكن يليه مع المتحرك الذي قبله،
+            بينما <strong>حرف الروي</strong> هو الحرف الأساسي الذي تُبنى عليه القصيدة وتُسمى به (مثل: اللامية، الميمية، البائية).
+          </p>
+          <div class="lesson-grid">
+            <article class="lesson-box">
+              <h3>حرف الروي الموحد</h3>
+              <p>تُشترط وحدة الروي في القصيدة العمودية؛ فلا تتغير حركة الروي المطلق دون علة عروضية معروفة.</p>
+              <div class="example-verse">«تعرفني / والقلمُ» — الروي هنا هو الميم المضمومة (مُ).</div>
+            </article>
+            <article class="lesson-box">
+              <h3>دور القافية في ساحة المساجلة</h3>
+              <p>في وضع المساجلة الودية، تُعرض القافية المقترحة كتلميح تعليمي لمساعدة المتعلم على مواصلة النسق الصوتي للبيت.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Literary Eras -->
+      <section class="lesson-panel" id="tab-eras">
+        <div class="lit-card">
+          <h2 style="margin-top:0; font-family:'Amiri', serif; color: var(--olive-deep);">العصور الأدبية للشعر العربي</h2>
+          <div class="lesson-grid">
+            <article class="lesson-box">
+              <h3>1. العصر الجاهلي</h3>
+              <p>عصر المعلقات والفصاحة الفطرية، ومن أعلامه: امرؤ القيس، زهير بن أبي سلمى، عنترة بن شداد، وطرفة بن العبد.</p>
+            </article>
+            <article class="lesson-box">
+              <h3>2. صدر الإسلام والعصر الأموي</h3>
+              <p>تأثر الشعر بالمعاني الإسلامية، وازدهرت النقائض والغزل العذري، ومن أعلامه: حسان بن ثابت، جرير، والفرزدق.</p>
+            </article>
+            <article class="lesson-box">
+              <h3>3. العصر العباسي والأندلسي</h3>
+              <p>عصر النضج الفني والبديع والفلسفة الشعرية؛ ومن أبرز أعلامه: أبو تمام، البحتري، المتنبي، المعري، وابن زيدون.</p>
+            </article>
+            <article class="lesson-box">
+              <h3>4. العصر الحديث</h3>
+              <p>شهد إحياء الكلاسيكية ثم نشوء مدرسة المهجر وشعر التفعيلة، ومن رواده: الشابي، جبران، نزار قباني، ومحمود درويش.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>مشكاة — مسار تعليمي تمهيدي قيد التطوير</span>
+      <span><a href="collection.html">تطبيق عملي في ديوان</a></span>
+    </footer>
+  </div>
+
+  <script src="learn.js"></script>
+</body>
+</html>

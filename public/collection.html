@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e3126'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='22' fill='%23d8b566'%3Eم%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ديوان — مكتبة الشعر العربي في ميدان الشعر: تصفح العصور والشعراء واقرأ القصائد الكاملة والمقتطفات.">
+  <title>ميدان الشعر — ديوان (Diwan)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .diwan-controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .period-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--charcoal);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--olive-deep);
+      color: #fcfbf7;
+      border-color: var(--olive-deep);
+    }
+
+    .search-input,
+    .sort-select {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--charcoal);
+    }
+
+    .search-input {
+      width: 100%;
+    }
+
+    /* ── Poets Grid ── */
+    .poets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .poet-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: right;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .poet-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald-mid);
+    }
+
+    .poet-card-ar {
+      margin: 0 0 2px;
+      font-family: "Amiri", serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--olive-deep);
+    }
+
+    .poet-card-en {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      color: var(--muted-ink);
+    }
+
+    .poet-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--emerald-deep);
+      font-weight: 600;
+    }
+
+    /* ── Pagination Bar ── */
+    .pagination-bar[hidden] { display: none; }
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+
+    .pagination-info {
+      font-size: 0.9rem;
+      color: var(--muted-ink);
+    }
+
+    /* ── Poet Page ── */
+    .diwan-breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .poet-header-card {
+      margin-bottom: 20px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .poet-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .poet-name-lg {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+      color: var(--olive-deep);
+    }
+
+    .poet-note {
+      margin: 8px 0 0;
+      color: var(--muted-ink);
+      font-size: 0.92rem;
+    }
+
+    .poems-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .poem-entry-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .poem-entry-title {
+      margin: 0 0 4px;
+      font-family: "Amiri", serif;
+      font-size: 1.4rem;
+      color: var(--olive-deep);
+    }
+
+    .poem-entry-preview {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: 1.12rem;
+      color: var(--muted-ink);
+    }
+
+    .poem-entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(15, 76, 58, 0.09);
+      color: var(--emerald-deep);
+      border: 1px solid rgba(15, 76, 58, 0.22);
+    }
+
+    /* ── Literary Stacked Poem Reading View ── */
+    .reading-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--charcoal);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      background: rgba(30, 49, 38, 0.07);
+    }
+
+    .book-page {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      padding: 40px 44px;
+      background: #fcf5e5;
+      overflow-wrap: anywhere;
+      color: #30261c;
+      border: 1px solid rgba(200, 155, 60, 0.36);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 32px rgba(24, 36, 29, 0.06);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .book-page.dark-reading {
+      background: #171d1a;
+      color: #ede8dc;
+      border-color: rgba(200, 155, 60, 0.28);
+    }
+
+    .book-head {
+      text-align: center;
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(200, 155, 60, 0.35);
+    }
+
+    .book-title {
+      margin: 0 0 8px;
+      font-family: "Amiri", serif;
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+      line-height: 1.35;
+      color: inherit;
+    }
+
+    .book-poet {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--emerald-deep);
+    }
+
+    .book-page.dark-reading .book-poet {
+      color: #d8b566;
+    }
+
+    .book-meta {
+      font-size: 0.86rem;
+      color: var(--muted-ink);
+    }
+
+    .book-page.dark-reading .book-meta {
+      color: #a9b4ae;
+    }
+
+    .poem-body {
+      --verse-font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+      font-family: "Amiri", "Noto Naskh Arabic", serif;
+      direction: rtl;
+    }
+
+    /* Each bayt: two stacked lines, sadr right-aligned, ajuz left-aligned */
+    .bayt-unit {
+      display: block;
+      padding-block: clamp(1.25rem, 3vw, 1.8rem);
+    }
+
+    .poem-body > * + * {
+      border-top: 1px solid rgba(165, 134, 84, 0.27);
+    }
+
+    .bayt-unit > p, .stanza-unit {
+      display: block;
+      margin: 0;
+      font-size: var(--verse-font-size);
+      line-height: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .bayt-unit > .bayt-sadr { margin-bottom: 0.45em; }
+    .bayt-unit > .bayt-ajuz { text-align: left; }
+    .stanza-unit { padding-block: 1rem; }
+
+    .book-source {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(120, 128, 122, 0.25);
+      font-size: 0.82rem;
+      color: var(--muted-ink);
+      text-align: center;
+    }
+
+    .book-page.dark-reading .book-source {
+      color: #a9b4ae;
+    }
+
+    .poem-nav-footer {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted-ink);
+    }
+
+    @media (max-width: 900px) {
+      .poets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .diwan-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .poets-grid {
+        grid-template-columns: 1fr;
+      }
+      .book-page {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-nav" aria-label="التنقل الرئيسي">
+      <a class="brand-link" href="index.html">
+        <span class="brand-emblem" aria-hidden="true">م</span>
+        <span class="brand-text">
+          <span class="brand-ar">ميدان الشعر</span>
+          <span class="brand-en">Maidan al-Shi'r</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-item" href="battle.html">ميدان <span class="nav-en-sub">Maydan</span></a>
+        <a class="nav-item active" href="collection.html">ديوان <span class="nav-en-sub">Diwan</span></a>
+        <a class="nav-item" href="learn.html">مشكاة <span class="nav-en-sub">Mishkah</span></a>
+        <a class="nav-item" href="submit.html">منبر <span class="nav-en-sub">Minbar</span></a>
+      </nav>
+    </header>
+
+    <main id="diwan-root" aria-live="polite"></main>
+
+    <footer class="site-footer">
+      <span>ديوان — مكتبة الشعر العربي في ميدان الشعر</span>
+      <span><a href="generator.html">بيت عشوائي</a> • <a href="battle.html">ميدان</a></span>
+    </footer>
+  </div>
+
+  <script src="collection.js"></script>
+</body>
+</html>

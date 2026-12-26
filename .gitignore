@@ -5,3 +5,4 @@ server/data/personal-poems.json
 server/data/matches.json
 node_modules/
 repomix-output.xml
+server/data/corpus/raw/
