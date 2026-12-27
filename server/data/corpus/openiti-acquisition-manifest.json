@@ -5618,6 +5618,68 @@
     }
   },
   "additionalSources": {
+    "focusedAcquisition20261227": {
+      "status": "closed_no_eligible_imports",
+      "report": "docs/diwan-sources.md#2026-12-27-final-focused-acquisition",
+      "publicAdded": 0,
+      "pendingResolved": 0,
+      "qnlArabicOcr": {
+        "version": "10.57945/manara.26984785.v2",
+        "license": "CC0 1.0 for the OCR release; verify each printed edition separately",
+        "catalogueFileId": 49137445,
+        "catalogueSha256": "4f60c27cf4bb738786f249ad210601e43101b8d364a0d371f435c31372b06755",
+        "ocrZipFileId": 50403846,
+        "catalogueItems": 2894,
+        "poetryTitleHits": 202,
+        "earlyPoetryTitleHits": 94,
+        "status": "sampled_ocr_not_import_ready",
+        "sampledFiles": {
+          "i23446171-00055792.txt": "a356f8da16374a3aff87cd5e1f4f43329d2539ac183f7c94768880ddd56915be",
+          "i15730761-00023002.txt": "37a79174af7db67cc810af2f5d108f00a9e13f2ac8d470d1e57f2c1d4db04242",
+          "i15826934-00005638.txt": "16cea3914c8aea9962a07c35484cd235260ef03617d7b9d9f31d56cbdd739fdc",
+          "i10030220-00005152.txt": "770eeaf98322e5256a61ce7914f805bcdb442ef95b46f14af075273fe49b3e85",
+          "i11374287-00033727.txt": "99a704b1201f789f0233a3048acf5cd0575ac1778be8488a3d90fbbc3a8657fd",
+          "i15786791-00005643.txt": "0b06e6022771ccde02cc7f27fbba81a335c4323667daaff657c2eecbdcd68275",
+          "i15812169-00005513.txt": "c863b5fd3e882878e8a08089353499f109b44da9387ba21fcb48bb435f832cdd"
+        },
+        "resumeWhen": "A page-aligned, proofread transcription is available for a documented edition, with attribution, poem boundaries and two hemistichs independently verified."
+      },
+      "openArabicPEMuqtabas": {
+        "version": "511f9df763d541ea7afcbdfea2cc68e67e07780f",
+        "archiveSha256": "6bf770cb9e9a71213948fe1d5dbd8bc38a7ea44b91dee428fe67a8e23377b67d",
+        "status": "held_upstream_transcription_and_facsimile_verification",
+        "issuesInArchive": 96,
+        "malformedIssues": [42],
+        "verseGroupsInParseableIssues": 2505,
+        "explicitVerseDivisions": 22,
+        "structuralShortlist": 44,
+        "publicOpeningPairMatches": 4,
+        "privateOpeningPairMatches": 3,
+        "singleOpeningLineSignals": 6,
+        "noExactOpeningSignal": 31,
+        "resumeWhen": "Resolve original-author and upstream text rights and collate shortlisted bylined items with printed pages. No exact opening signal is not proof of novelty."
+      },
+      "freytagHamasa": {
+        "edition": "Bonn 1828, Arabic part",
+        "archiveItem": "bub_gb_hxySvlw41jAC",
+        "ocrSha256": "e537fa938841211aa57c430b11031be3207fbfbf7db6e93a11feb2241409de26",
+        "status": "facsimile_only_latin_ocr_unusable",
+        "resumeWhen": "An Arabic transcription preserves quotation, authorship and anthology entry boundaries."
+      },
+      "muntahaTalab": {
+        "openitiWork": "0597IbnMubarakBaghdadi.MuntahaTalab",
+        "independentCatalogueWitness": "https://kiqp.net/ar/bibliography/123093",
+        "status": "manuscript_catalogued_no_cleared_transcription",
+        "resumeWhen": "Obtain a reusable independent transcription of an identified witness, or documented rights for an exact edited version, with attribution and boundary review."
+      },
+      "rightsOrProvenanceHolds": {
+        "abuDhabiPoetryEncyclopaedia": "written permission required for database extraction and republication",
+        "noorBayanDiwanAndMana": "dataset notices do not clear upstream editions poem by poem",
+        "ksucca": "Shamela is a principal input; no independently cleared poetry edition identified",
+        "classicalArabicCorpus": "published file list does not provide a reusable edition-level payload",
+        "stAndrewsAnalyticalDatabase": "publisher pages do not establish text redistribution permission"
+      }
+    },
     "hallberg": {
       "version": "10.5878/7rbh-gy93:v1",
       "books": {

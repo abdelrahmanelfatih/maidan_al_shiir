@@ -3,6 +3,8 @@ const router = express.Router();
 const { usePostgres } = require('../db/config');
 const diwanRepo = require('../repositories/diwanRepository');
 const preview = require('../lib/diwanPreview');
+const { normalizeText } = require('../lib/textSearch');
+const { acquireVerseSearch } = require('../lib/diwanSearchAdmission');
 
 router.use((req, res, next) => {
   if (!usePostgres()) {
@@ -76,6 +78,41 @@ router.get('/poems', async (req, res, next) => {
     res.json(result);
   } catch (err) {
     next(err);
+  }
+});
+
+// Full text search is public only, even when a local preview is enabled.
+router.get('/verse-search', async (req, res, next) => {
+  const string = (key, fallback = '') => typeof req.query[key] === 'string' ? req.query[key] : fallback;
+  const q = string('q');
+  const term = normalizeText(q);
+  if (!term || [...q].length > 256) {
+    return res.status(400).json({ error: { code: 'INVALID_VERSE_QUERY',
+      message: 'أدخل عبارة بحث لا تتجاوز ٢٥٦ حرفًا.', retryable: false } });
+  }
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  res.once('close', abort);
+  let release;
+  try {
+    release = await acquireVerseSearch(term, controller.signal);
+    if (controller.signal.aborted || res.destroyed) return;
+    if (!release) {
+      return res.set('Retry-After', '2').status(503).json({ error: {
+        code: 'VERSE_SEARCH_BUSY', message: 'البحث مشغول الآن. حاول مرة أخرى بعد قليل.', retryable: true
+      } });
+    }
+    const results = await diwanRepo.searchDiwanVerses({
+      q, period: string('period', 'all'), poet: string('poet'), meter: string('meter', 'all'),
+      page: req.query.page, limit: req.query.limit, matchLimit: req.query.matchLimit
+    });
+    if (!res.destroyed) res.json(results);
+  } catch (err) {
+    if (!res.destroyed) next(err);
+  } finally {
+    res.off('close', abort);
+    // Keep the slot occupied until an already-running PostgreSQL query settles.
+    release?.();
   }
 });
 

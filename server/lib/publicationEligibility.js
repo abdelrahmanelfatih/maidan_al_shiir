@@ -6,7 +6,7 @@ const VERIFIED_PROVENANCE_STATUSES = Object.freeze([
 ]);
 const CLEARED_COPYRIGHT_STATUSES = Object.freeze(['public_domain', 'licensed']);
 
-const PUBLIC_POEM_ELIGIBILITY_SQL = `
+const PUBLIC_POEM_STATUS_SQL = `
   p.visibility = 'public'
   AND p.publication_status = 'published'
   AND p.moderation_approved IS TRUE
@@ -14,7 +14,9 @@ const PUBLIC_POEM_ELIGIBILITY_SQL = `
   AND p.provenance_status IN ('verified_historical', 'attributed', 'anonymous', 'dataset_import')
   AND p.copyright_status IN ('public_domain', 'licensed')
   AND COALESCE(p.acceptance_status, 'accepted') = 'accepted'
-  AND p.source_id IS NOT NULL
+  AND p.source_id IS NOT NULL`;
+
+const PUBLIC_POEM_ELIGIBILITY_SQL = `${PUBLIC_POEM_STATUS_SQL}
   AND COALESCE(NULLIF(BTRIM(p.source_url), ''), NULLIF(BTRIM(s.source_url), '')) IS NOT NULL
   AND NULLIF(BTRIM(s.attribution_information), '') IS NOT NULL
   AND COALESCE(NULLIF(BTRIM(p.notes), ''), NULLIF(BTRIM(s.notes), '')) IS NOT NULL
@@ -61,6 +63,7 @@ module.exports = {
   VERIFIED_PROVENANCE_STATUSES,
   CLEARED_COPYRIGHT_STATUSES,
   PUBLIC_POEM_ELIGIBILITY_SQL,
+  PUBLIC_POEM_STATUS_SQL,
   getPublicationEligibilityFailures,
   isPublicationEligible
 };

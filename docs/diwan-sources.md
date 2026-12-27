@@ -222,3 +222,108 @@ contextual content review with documented sources. Other review dimensions
 overlap these categories; the counts cannot be added again. A dry recalibration
 found no eligible restorations.
 
+## 2026-12-27 final focused acquisition
+
+The dedicated acquisition phase closed at **38,150 public poems** (36,440
+complete, 1,710 excerpts), 426,965 verses and 281 poets. This session published
+**0** new poems and resolved **0** existing holds. No candidate met all of the
+edition, transcription, boundary, attribution and uniqueness requirements.
+The 11,850-poem gap is not a reason to relax those requirements.
+
+### Independent historical editions and OCR
+
+The [Qatar National Library Arabic OCR Corpus v2](https://doi.org/10.57945/manara.26984785.v2)
+is an independent digitization route, not a repackaging of the blocked OpenITI
+texts. The release records CC0 for the digital corpus; [QNL's copyright
+policy](https://gcloud.qnl.qa/en/policies/copyright-policy) distinguishes the
+reproduction from rights in the underlying edition. The catalogue CSV actually
+contains 2,894 item rows. Of those, 202 matched broad poetry-title terms and 94
+started with a diwan, verse or poems title term and contained an 1800–1931
+Gregorian year in the publication field. Those are catalogue leads, not counts of
+usable works or evidence of public-domain status. Multiple copies, volumes and
+commentaries are represented.
+
+Seven selected texts were read from the versioned ZIP by HTTP range and checked
+against its own `checksums.sha256`. Sampling found:
+
+| Independent witness | QNL item | Disposition |
+| --- | --- | --- |
+| [Bahāʾ al-Dīn Zuhayr, ed. E. H. Palmer (1876)](https://ediscovery.qnl.qa/islandora/object/QNL:00055792) | i23446171 | In the first rhyme section, meter rubrics survive only approximately and verse halves concatenate with corrupt readings. The print witness does not clear the indexed OpenITI text. |
+| [Al-Ḥamāsah, al-Tibrīzī commentary, Būlāq (1873)](https://ediscovery.qnl.qa/islandora/object/QNL:00005638) and [al-Rāfiʿī's abridged commentary (1913)](https://ediscovery.qnl.qa/islandora/object/QNL:00023002) | i15826934, i15730761 | OCR interleaves verses, commentary, notes and continuation pages; some separators and words are damaged. Compiler names cannot be used as poem attributions. |
+| [Al-Mufaḍḍaliyyāt (1906)](https://ediscovery.qnl.qa/islandora/object/QNL:00005152) and [Lyall edition (1920)](https://ediscovery.qnl.qa/islandora/object/QNL:00033727) | i10030220, i11374287 | Half-lines run together in the first witness; the second interleaves variants, quotations and commentary with verses. Both require page-level proofing. |
+| [Nāṣīf al-Yāzijī's diwan (1903)](https://ediscovery.qnl.qa/islandora/object/QNL:00005643) | i15786791 | Rubrics can be located, but page interruptions, concatenated halves and OCR errors prevent unattended extraction. |
+| [Abū Tammām's diwan, ed. Muṣṭafā Wahbī (1875)](https://ediscovery.qnl.qa/islandora/object/QNL:00005513) | i15812169 | Some half-line markers survive, but words and side commentary enter the verse lines; separator presence does not establish integrity. |
+
+The distinct [Freytag 1828 al-Ḥamāsah Arabic part](https://archive.org/details/bub_gb_hxySvlw41jAC)
+is marked public domain. Its downloadable OCR was run with the Latin model
+and contains **zero basic Arabic letters** (U+0621–063A and U+0641–064A).
+The page images remain useful. For the highest-ranked outstanding anthology,
+the [1586 manuscript catalogue record for *Muntahā al-ṭalab*](https://kiqp.net/ar/bibliography/123093)
+provides an independent volume-one witness, not a machine-readable transcription.
+A [modern electronic edition record](https://thahabi.org/book/28374) identifies
+its modern editor and a missing volume; it does not clear the previously held
+OpenITI witnesses. No OpenITI edition was promoted.
+
+### Structured academic editions and bulk datasets
+
+- [OpenArabicPE's Digital Muqtabas](https://github.com/OpenArabicPE/journal_al-muqtabas)
+  publishes its TEI edition under CC BY-SA 4.0 and identifies Shamela as the
+  upstream transcription. Its facsimile links support independent verification,
+  not automatic clearance of the transcription or individual poems. The pinned
+  archive contains 96 issue files; 95 parsed (issue 42 did not). They contain
+  2,505 verse groups, mostly not independently delimited works, and 22 explicitly
+  verse-labelled divisions, including some embedded material. A separate
+  structural shortlist found 44 divisions with a byline containing one marked
+  name, direct verse groups, at least two lines, two segments on every direct
+  line, and no direct prose, quotation or nested division. The read-only
+  opening check found 4 public and 3 private two-line matches, 6 additional
+  one-line overlap signals and 31 with no exact opening signal. This is triage,
+  not a uniqueness finding. Initials, stanzas, fragments and reprints can all
+  survive this shortlist. No item was cleared for import. The
+  [al-Zuhūr edition](https://github.com/OpenArabicPE/journal_al-zuhur) documents
+  the same anonymous-transcription dependency.
+- [KSUCCA's methods paper](https://eprints.whiterose.ac.uk/id/eprint/81860/1/TheDesignConstruction50MillionWordKSUCCA.pdf#page=3)
+  identifies Shamela as a principal source. No independently cleared poetry
+  edition was identified there. The separate [Classical Arabic Corpus file
+  listing](https://sourceforge.net/projects/classical-arabic-corpus/files/)
+  offers a README, not an edition-level poetry payload to verify.
+- [NoorBayan Diwan](https://github.com/NoorBayan/Diwan) describes mixed web and
+  book sources and reports unavailable dataset files in its current repository.
+  Neither its repository license nor [Mana's corpus and annotation
+  license](https://github.com/NoorBayan/Mana) establishes reuse rights for the
+  underlying editions individually. Neither dataset was imported.
+- Abu Dhabi's [Poetry Encyclopaedia](https://poetry.dct.gov.ae/) is a large
+  partnership lead, but its [terms](https://poetry.dct.gov.ae/terms-and-conditions)
+  require prior written permission for systematic extraction and republication.
+  No bulk payload was fetched. The [St Andrews project bibliography](https://www.arabicpoetry.ac.uk/bib.php)
+  is useful for locating individual editions, but its publisher pages did not
+  establish redistribution permission for the TEI text.
+
+### Closeout and resume points
+
+- **Pending review (9,080):** 6,962 FannOrFlop rights holds, 39 records with
+  no source, and 2,079 documented-source contextual content holds. Seven
+  private drafts and seven excluded records are outside this queue. The new
+  witnesses did not resolve a blocker for any existing record.
+- **Publication preflight:** 38,150 checked, 38,150 eligible, zero ineligible.
+  The focused acceptance, extraction and eligibility tests passed 22/22.
+  The full JavaScript suite passed 66/67; the existing
+  `scansion fixtures use only owner-verified entries` check failed. The
+  prosody fixtures were not changed.
+- **Resume:** `additionalSources.focusedAcquisition20261227` in the
+  [acquisition manifest](../server/data/corpus/openiti-acquisition-manifest.json)
+  records the source versions, exact checksums, holds, and conditions for
+  reopening. Source bytes and opening-audit JSON are cached under the ignored
+  corpus raw directory. Existing OpenITI checkpoints are intact (129 processed
+  out of 431 version entries), as are Hallberg's 17 processed and 59 held books.
+  No acquisition checkpoint was advanced to processed.
+- **Remaining credible opportunities:** prioritize page-aligned, proofread
+  transcriptions for the named QNL witnesses, starting with standalone diwans
+  before anthologies; pursue explicit redistribution permission for structured
+  collections; use the pinned Digital Muqtabas shortlist for smaller, individually
+  attributed facsimile checks if upstream rights are resolved. Manuscript and
+  print witnesses can support future acquisition, but none of these is a
+  verified bulk import or an estimate of net new poems. Use the existing
+  extraction, deduplication, acceptance and publication checks when new evidence
+  is available.
+

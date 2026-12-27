@@ -65,6 +65,7 @@ class HallbergExtraction(unittest.TestCase):
         self.assertEqual(len(candidates), 2)
         for block, *_ in hallberg.blocks(root):
             self.assertIn(id(block), candidates)
+            self.assertEqual(candidates[id(block)][0], 'الكامل')
             reason, (title, _) = hallberg.extract_block(block, None, use_incipit=True)
             self.assertIsNone(reason)
             self.assertEqual(title, 'بيت صحيح')
@@ -73,7 +74,7 @@ class HallbergExtraction(unittest.TestCase):
                           '<p>وقال من قصيدة: (من الكامل)</p>' + VERSE_BLOCK,
                           '<p>وقيل: (من الكامل)</p>' + VERSE_BLOCK):
             root = hallberg.Tree('<html><body>' + header + ambiguous + next_chapter + '</body></html>').root
-            self.assertEqual(hallberg.barudi_boundaries(root), set())
+            self.assertEqual(hallberg.barudi_boundaries(root), {})
 
 
 if __name__ == '__main__':

@@ -62,7 +62,7 @@
     "expectedPatternSadr": "--u--u---u--u-",
     "expectedPatternAjuz": "--u--u---u-uu-",
     "expectedLetterStringSadr": "/o/o//o/o//o/o/o//o//o",
-    "expectedLetterStringAjuz": "/o/o//o/o//o/o/o//o///o",
+      "expectedLetterStringAjuz": "/o/o//o/o//o/o/o//o///o",
     "bahr": "basit",
     "expectedMeterResult": "fail",
     "explanation": "Mutation replacing الكتب with الجبَل breaks the final tafʿīla structure in the sadr.",

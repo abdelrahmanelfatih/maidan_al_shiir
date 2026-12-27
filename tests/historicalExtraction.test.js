@@ -39,6 +39,8 @@ PageV01P001
 # 1 منازل المجد من سكانها دثر %~% قد عثرتهم صروف بالفتى عثر
 # 2 هب الديانة لا ترعى فما لهم %~% حق المروءة لم يرعوا وإن كثروا ؟`, options);
   assert.deepEqual(result.poems.map(p => p.corpusSlug), ["test-00003", "test-00007"]);
+  assert.deepEqual(result.poems[0].sourceMeter, { label: "بسيط تام", line: 3 });
+  assert.equal(result.poems[0].bahr, null);
   assert.equal(result.poems[0].verses[1].ajuz, "سنا النهار ويفني شرخه الكبر");
   assert.equal(result.poems[0].verses[0].ajuz, "هل عند ذي الدار من سكانها خبر ؟");
   assert.equal(result.rejected.length, 0);
@@ -53,6 +55,7 @@ test("legacy JK page wrapping and an explicit terminal heading preserve numbered
 # % حلت تماضر بعدنا رببا % فالغمر فالمرين فالشعبا % 2
 # % حلت شآمية وحل قسا % أهلي فكان طلابها نصبا % 3`, options);
   assert.deepEqual(result.poems.map(p => p.verses.length), [2, 2]);
+  assert.deepEqual(result.poems[1].sourceMeter, { label: "كامل تام", line: 7 });
   assert.equal(result.poems[0].verses[1].ajuz, "شفيع إلى بيض الخدور مدرب");
   assert.equal(result.rejected.length, 0);
 });

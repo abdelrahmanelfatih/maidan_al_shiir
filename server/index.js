@@ -58,7 +58,7 @@ if (require.main === module) {
 
   const { usePostgres } = require('./db/config');
   Promise.resolve().then(() => usePostgres()
-    ? require('./db/pool').getPool().query('SELECT 1')
+    ? require('./db/pool').preparePostgres()
     : undefined
   ).then(() => startServer(PORT)).catch(err => {
     const reason = typeof err.message === 'string'

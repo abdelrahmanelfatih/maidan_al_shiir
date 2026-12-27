@@ -1,6 +1,34 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { acquireVerseSearch } = require('../server/lib/diwanSearchAdmission');
 const { adapt, opening } = require('../server/db/import-bayanat');
+
+test('verse search bounds broad work, bypasses broad waiters for phrases, and cancels abandoned waits', async () => {
+  const controllers = Array.from({ length: 8 }, () => new AbortController());
+  const signal = new AbortController().signal;
+  const releaseShort = await acquireVerseSearch('من', signal);
+  const releaseOtherShort = await acquireVerseSearch('في', signal);
+  const queued = controllers.map(controller => acquireVerseSearch('من', controller.signal));
+  let releasePhrase;
+  let releaseWord;
+  try {
+    assert.equal(await acquireVerseSearch('عن', signal), null);
+    releaseWord = await acquireVerseSearch('الليل', signal);
+    assert.equal(typeof releaseWord, 'function');
+    releasePhrase = await acquireVerseSearch('يا ليل', signal);
+    assert.equal(typeof releasePhrase, 'function');
+    for (const controller of controllers.slice(0, -1)) controller.abort();
+    assert.deepEqual(await Promise.all(queued.slice(0, -1)), Array(7).fill(null));
+  } finally {
+    releasePhrase?.();
+    releaseWord?.();
+    releaseShort();
+    releaseOtherShort();
+    controllers.at(-1).abort();
+    const releaseLast = await queued.at(-1);
+    releaseLast?.();
+  }
+});
 
 test('Bayanat retains original halves, order, source revision and excerpt status', () => {
   const row = {

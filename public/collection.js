@@ -4,6 +4,9 @@
   let filterPeriod = 'all';
   let sortMode = 'poems';
   let searchQuery = '';
+  let searchAllVerses = false;
+  let submittedVerseQuery = '';
+  let directoryRequest;
   let currentPage = 1;
   let searchTimer = null;
   let requestId = 0;
@@ -41,8 +44,8 @@
       .replace(/'/g, '&#39;');
   }
 
-  async function fetchJson(url) {
-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  async function fetchJson(url, signal) {
+    const res = await fetch(url, { headers: { Accept: 'application/json' }, signal });
     if (!res.headers.get('content-type')?.includes('application/json')) {
       throw new Error(`تعذر الاتصال بواجهة الديوان (${res.status}). تأكد من تشغيل النسخة الحالية من الخادم.`);
     }
@@ -84,6 +87,8 @@
 
       <section class="diwan-controls" aria-label="البحث والترتيب">
         <input type="search" id="poet-search" class="search-input" value="${escapeHtml(searchQuery)}" placeholder="ابحث باسم الشاعر، عنوان القصيدة، أو مطلع البيت...">
+        <label><input type="checkbox" id="search-all-verses" ${searchAllVerses ? 'checked' : ''}> بحث في جميع الأبيات</label>
+        <span ${searchAllVerses ? '' : 'hidden'}><button type="button" id="submit-verse-search" class="btn-lit btn-lit-primary">ابحث في الأبيات</button></span>
         <select id="sort-select" class="sort-select" aria-label="ترتيب الشعراء">
           <option value="poems" ${sortMode === 'poems' ? 'selected' : ''}>الأكثر قصائد</option>
           <option value="alpha" ${sortMode === 'alpha' ? 'selected' : ''}>ترتيب أبجدي</option>
@@ -143,11 +148,36 @@
     });
 
     const searchEl = document.getElementById('poet-search');
+    const submitSearch = document.getElementById('submit-verse-search');
+    function submitVerseSearch() {
+      clearTimeout(searchTimer);
+      submittedVerseQuery = searchQuery.trim();
+      currentPage = 1;
+      loadDirectoryResults();
+    }
+    submitSearch.addEventListener('click', submitVerseSearch);
+    searchEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && searchAllVerses && !event.isComposing) {
+        event.preventDefault();
+        submitVerseSearch();
+      }
+    });
     searchEl.addEventListener('input', () => {
       ++requestId;
+      directoryRequest?.abort();
       searchQuery = searchEl.value;
+      submittedVerseQuery = '';
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => { currentPage = 1; loadDirectoryResults(); }, 250);
+    });
+
+    document.getElementById('search-all-verses').addEventListener('change', (e) => {
+      clearTimeout(searchTimer);
+      searchAllVerses = e.target.checked;
+      submittedVerseQuery = '';
+      submitSearch.parentElement.hidden = !searchAllVerses;
+      currentPage = 1;
+      loadDirectoryResults();
     });
 
     document.getElementById('sort-select').addEventListener('change', (e) => {
@@ -160,6 +190,8 @@
       filterPeriod = 'all';
       sortMode = 'poems';
       searchQuery = '';
+      searchAllVerses = false;
+      submittedVerseQuery = '';
       navigateTo(null, null, 1);
     });
 
@@ -168,20 +200,26 @@
 
   async function loadDirectoryResults(matchPage = 1, scrollToMatches = false) {
     const id = ++requestId;
+    directoryRequest?.abort();
+    directoryRequest = new AbortController();
+    const { signal } = directoryRequest;
     const grid = document.getElementById('poets-grid');
     const paginationEl = document.getElementById('poets-pagination');
     const matchesSection = document.getElementById('poem-matches-section');
     const matchesList = document.getElementById('poem-matches-list');
+    const matchesPager = document.getElementById('matches-pagination');
+    const query = searchQuery.trim();
+    const fullVerseRequest = searchAllVerses && query && submittedVerseQuery === query;
     if (!grid) return;
     matchesSection.hidden = true;
     paginationEl.hidden = true;
 
     try {
-      const qParam = encodeURIComponent(searchQuery.trim());
+      const qParam = encodeURIComponent(query);
       const perParam = encodeURIComponent(filterPeriod);
       const sortParam = encodeURIComponent(sortMode);
 
-      const data = await fetchJson(`/api/diwan/poets?q=${qParam}&period=${perParam}&sort=${sortParam}&page=${currentPage}&limit=36`);
+      const data = await fetchJson(`/api/diwan/poets?q=${qParam}&period=${perParam}&sort=${sortParam}&page=${currentPage}&limit=36`, signal);
       if (id !== requestId) return;
       const poets = data.poets || [];
 
@@ -222,8 +260,14 @@
         }
       }
 
-      if (searchQuery.trim()) {
-        const poemSearch = await fetchJson(`/api/diwan/poems?q=${qParam}&period=${perParam}&page=${matchPage}&limit=15`);
+      if (query && (!searchAllVerses || fullVerseRequest)) {
+        const endpoint = fullVerseRequest ? 'verse-search' : 'poems';
+        if (fullVerseRequest) {
+          matchesSection.hidden = false;
+          matchesPager.hidden = true;
+          matchesList.textContent = 'جاري البحث في جميع الأبيات…';
+        }
+        const poemSearch = await fetchJson(`/api/diwan/${endpoint}?q=${qParam}&period=${perParam}&page=${matchPage}&limit=15`, signal);
         if (id !== requestId) return;
         const pager = document.getElementById('matches-pagination');
         pager.hidden = poemSearch.totalPages <= 1;
@@ -239,11 +283,13 @@
           matchesList.innerHTML = '';
           poems.forEach(poem => {
             const card = document.createElement('article');
+            const matchingVerse = poem.matches?.[0];
             card.className = 'poem-entry-card';
             card.innerHTML = `
               <div>
                 <h3 class="poem-entry-title">${escapeHtml(poem.title)} — <span style="font-size:0.95rem; color:var(--emerald-deep);">${escapeHtml(poem.poetName)}</span></h3>
-                <p class="poem-entry-preview">${escapeHtml(poem.openingSadr || '')}</p>
+                <p class="poem-entry-preview">${escapeHtml(matchingVerse
+                  ? `البيت ${matchingVerse.verseOrder}: ${matchingVerse.text}` : poem.openingSadr || '')}</p>
               </div>
               <div class="poem-entry-meta">
                 <span class="meta-chip">${poem.completenessStatus === 'complete' ? 'قصيدة كاملة' : 'مقتطف'} (${poem.verseCount} بيتًا)</span>
@@ -255,13 +301,21 @@
           });
           if (scrollToMatches) matchesSection.scrollIntoView();
         } else {
-          matchesSection.hidden = true;
+          matchesSection.hidden = !searchAllVerses;
+          matchesList.textContent = searchAllVerses ? 'لا توجد قصائد تطابق البحث في الأبيات.' : '';
         }
       } else {
         matchesSection.hidden = true;
       }
     } catch (err) {
-      if (id === requestId) grid.innerHTML = `<div class="lit-card empty-state" style="grid-column:1/-1;">${escapeHtml(err.message)}</div>`;
+      if (id !== requestId || signal.aborted) return;
+      if (fullVerseRequest) {
+        matchesSection.hidden = false;
+        matchesPager.hidden = true;
+        matchesList.textContent = err.message;
+      } else {
+        grid.innerHTML = `<div class="lit-card empty-state" style="grid-column:1/-1;">${escapeHtml(err.message)}</div>`;
+      }
     }
   }
 
@@ -438,6 +492,7 @@
 
   function render() {
     clearTimeout(searchTimer);
+    directoryRequest?.abort();
     ++requestId;
     const { poetId, poemId, page } = getRouteFromUrl();
     if (poemId) {

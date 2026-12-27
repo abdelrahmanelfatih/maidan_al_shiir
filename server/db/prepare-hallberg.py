@@ -8,6 +8,7 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import zipfile
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -31,7 +32,7 @@ CHAPTER_ANCHOR = re.compile(r'chapter-\d+(?:-\d+)*\.xhtml')
 BARUDI_BOOK = '41969168'
 BARUDI_CUE = re.compile(
     r'^(?P<description>و?قال(?:\s+.*?)?)\s*:\s*\(من\s+(?:(?:مجزوء|مشطور|منهوك)\s+)?'
-    r'(?:الطويل|المديد|البسيط|الوافر|الكامل|الهزج|الرجز|الرمل|السريع|المنسرح|الخفيف|المضارع|'
+    r'(?P<meter>الطويل|المديد|البسيط|الوافر|الكامل|الهزج|الرجز|الرمل|السريع|المنسرح|الخفيف|المضارع|'
     r'المقتضب|المجتث|المتقارب|المتدارك)\)\s*$'
 )
 INCOMPLETE = re.compile(r'(?:^|[\s(])(?:مقتطف(?:ات)?|مجزوء|[أا]بيات مختارة|من قصيدة|بعض [أا]بياتها)(?:$|[\s:)])')
@@ -147,11 +148,11 @@ def blocks(root, context=None, filtered=False):
 
 
 def barudi_boundaries(root):
-    """In this edition only, each verse block is introduced by a metrical rubric."""
+    """Map each independently bounded al-Barudi block to its printed rubric."""
     body = next((node for html in root.elements() if html.tag == 'html'
                  for node in html.elements() if node.tag == 'body'), None)
     if body is None:
-        return set()
+        return {}
 
     def chapter_marker(node):
         children = node.elements()
@@ -163,7 +164,7 @@ def barudi_boundaries(root):
 
     direct = body.elements()
     in_rhyme_chapter = False
-    confirmed = set()
+    confirmed = {}
     for index, node in enumerate(direct):
         if node.tag == 'h1':
             in_rhyme_chapter = bool(index and chapter_marker(direct[index - 1])
@@ -176,8 +177,38 @@ def barudi_boundaries(root):
         # An adjacent verse block or intervening prose might be a continuation.
         following = direct[index + 1] if index + 1 < len(direct) else None
         if following is None or chapter_marker(following) or rubric(following):
-            confirmed.add(id(node))
+            confirmed[id(node)] = (previous_rubric['meter'], clean(direct[index - 1].text(strip_refs=True)))
     return confirmed
+
+
+def print_barudi_meter_evidence():
+    """Read the already approved archive member, without staging or importing poems."""
+    manifest = json.loads((ROOT.parent / 'openiti-acquisition-manifest.json').read_text(encoding='utf8'))
+    book = manifest['additionalSources']['hallberg']['books'][BARUDI_BOOK]
+    if book['status'] != 'processed':
+        raise ValueError('Hallberg witness has not been approved')
+    with zipfile.ZipFile(ROOT / 'hallberg-2024-145-html.zip') as archive:
+        payload = archive.read(f'corpus-html/{BARUDI_BOOK}.html')
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest != book['sourceSha256']:
+        raise ValueError('Hallberg witness checksum differs from the acquisition manifest')
+    root = Tree(payload.decode('utf8')).root
+    rubrics = barudi_boundaries(root)
+    evidence = []
+    for index, (block, chapter, title, _) in enumerate(blocks(root), start=1):
+        if id(block) not in rubrics or not chapter or not key(title or '').startswith('قافية '):
+            continue
+        reason, extracted = extract_block(block, None, use_incipit=True)
+        if not reason:
+            meter, label = rubrics[id(block)]
+            _, verses = extracted
+            evidence.append({
+                'slug': f'hallberg-hindawi-{BARUDI_BOOK}-block-{index:04d}',
+                'meter': meter, 'label': label, 'sha256': digest,
+                'locator': f'{book["sourceUrl"]}#{chapter}; block {index:04d}',
+                'verses': verses
+            })
+    print(json.dumps(evidence))
 
 
 def extract_block(block, title, *, use_incipit=False):
@@ -303,7 +334,7 @@ def prepare_book(book, rights, archive, authorities):
     rejections = Counter()
     chapter_counts = Counter()
     identified_blocks = list(blocks(root))
-    barudi_blocks = barudi_boundaries(root) if book_id == BARUDI_BOOK else set()
+    barudi_blocks = barudi_boundaries(root) if book_id == BARUDI_BOOK else {}
     for _, chapter, _, reason in identified_blocks:
         if chapter and reason is None:
             chapter_counts[chapter] += 1
@@ -356,5 +387,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--barudi-meter-evidence']:
+        print_barudi_meter_evidence()
+    else:
+        main()
 

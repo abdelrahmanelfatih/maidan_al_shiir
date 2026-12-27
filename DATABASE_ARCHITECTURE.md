@@ -8,6 +8,73 @@
 
 ## 1. Architectural Principles
 
+### Product vision (internal)
+
+Maidan al-Shi'r is one Arabic-first, noncommercial educational gathering place
+for poetry, inspired by Arabic literary marketplaces and the traditions of
+recitation, exchange, competition and learning. Its four literary spaces are
+complementary entry points, not separate applications:
+
+| Space | Role |
+| --- | --- |
+| Diwan | Reading, listening, literary discovery and research |
+| Minbar | Writing, publishing, recitation, discussion and community participation |
+| Maidan | Poetic challenges, musajala and competition |
+| Mishkah | Open, interactive poetry education |
+
+A reader should eventually be able to move from a Diwan verse to an explanation
+in Mishkah, an eligible Maidan challenge, or a related discussion in Minbar,
+without duplicating the text. This is product direction, not a commitment to
+build those integrations in the current Diwan metadata phase.
+
+### Module boundaries and shared literary identity
+
+Keep a modular monolith on Node.js, Express and PostgreSQL. Each space owns its
+routes and feature behavior; shared repository and service interfaces own
+literary identity, normalization, provenance and publication rules. Do not
+add microservices, a second database, an external search engine or paid
+infrastructure without a measured need. Prefer incremental changes over rewrites.
+
+- Use existing poem, verse and poet UUIDs for references. Treat public poem
+  slugs as stable addresses, not identity; preserve old links when correcting
+  labels or merging aliases. Verse order is presentation, not identity.
+- Use stable lookup IDs and controlled slugs for periods and meters, and apply
+  the same principle to future genres and collections. Use relationships for
+  multiple labels and collection memberships; retain evidence, distinguish
+  literary genre from theme, and leave unknowns unknown. Do not merge poets
+  solely on normalized names or overwrite source spelling or wording.
+- User-authored poetry uses the same literary entities with separate ownership,
+  draft, moderation and publication states. References do not transfer access,
+  republication rights or battle eligibility. Public links, search, counts and
+  caches must apply the same eligibility rules as their underlying records.
+- Future recitations should have their own IDs and link to the canonical poem
+  or verse. Keep performer, recording rights, permitted uses, attribution and
+  availability separate from the text. Load audio on demand and use efficient
+  media delivery without exposing private or withdrawn recordings. Do not add
+  audio storage, playback, or future modules during this phase.
+
+### Performance and publication
+
+Design for growth beyond 38,150 publicly eligible poems and 426,965 verses, and
+for concurrent readers. Paginate large lists on the server and retrieve only the
+needed fields. Never send a full corpus to the browser. Use pooled connections,
+indexed Arabic search over derived normalized text, and query-shaped indexes
+verified with real plans. Avoid N+1 access, repeated correlated work and
+unnecessary full-table scans on common interactive paths.
+
+Cache measured hot public reads or precompute expensive public aggregates where
+useful. Invalidate affected keys when publication, rights, moderation, sources
+or metadata change; isolate private and preview data and fail closed when public
+eligibility can no longer be established. Keep imports, metadata processing and
+sitemap generation outside interactive request paths. Keep published poem pages
+independently indexable with stable addresses. Lazy-load nonessential content,
+cancel obsolete searches and keep response payloads small.
+
+Use the [Diwan performance baseline](docs/diwan-performance.md) to compare
+changes. Initial targets are typical poem API p95 ≤150 ms, typical search API
+p95 ≤300 ms, LCP ≤2.5 s and INP ≤200 ms. These are targets, not measured
+guarantees; functional test results are not evidence of scalability.
+
 All poetry belongs to **one unified poetry system** (`poems` + `verses`) rather than separate databases or isolated schemas for classical, modern, contemporary, anonymous, and user-submitted works.
 
 Five properties of every poem remain **strictly independent**:
@@ -177,7 +244,9 @@ Battle history. `id` is `TEXT`. `data JSONB` holds the complete original record 
 - `server/repositories/userRepository.js`, `poetRepository.js` — what the import needs; extend with auth.
 - `server/lib/publicationPolicy.js` — closed-by-default publication policy with explicit per-entry review overrides.
 
-`DATA_BACKEND=file` (default) is the pre-cutover mode. `postgres` is the source of truth after a verified import. There is no automatic fallback.
+`DATA_BACKEND=postgres` is the default and the source of truth. `DATA_BACKEND=file`
+is an explicit compatibility mode; Diwan requires PostgreSQL. There is no
+automatic fallback.
 
 ---
 

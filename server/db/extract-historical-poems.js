@@ -140,7 +140,7 @@ function parseNumberedOpenitiDiwan(text, options = {}) {
       }
       finish();
       sections += 1;
-      current = { sourceLine, verses: [], failure: null };
+      current = { sourceLine, verses: [], failure: null, meter: cleanArabic(heading[1].replace(/\s1$/, "")) };
       current.firstOrder = /(?:^|\s)1$/.test(heading[1]) ? 2 : 1;
       const headingLayout = current.firstOrder === 2 ? "trailing" : (options.unnumbered ? "unnumbered" : "leading");
       layout ||= headingLayout;
@@ -202,6 +202,7 @@ function parseNumberedOpenitiDiwan(text, options = {}) {
       finish();
       sections += 1;
       current = { sourceLine, firstOrder: 2, verses: [],
+        meter: cleanArabic(METER.exec(nextHeading)?.[1]?.replace(/\s1$/, "")),
         failure: /\s1$/.test(nextHeading) ? null : "unrecognized_meter_heading" };
     }
   }
@@ -267,6 +268,7 @@ function formatPoems(poems, rejected, options) {
       poetTransliteration: options.poetTransliteration || null,
       literaryPeriod: options.literaryPeriod || "abbasid",
       bahr: null,
+      ...(poem.meter ? { sourceMeter: { label: poem.meter, line: poem.sourceLine } } : {}),
       completenessStatus: "complete",
       sourceName: options.sourceName,
       sourceUrl: options.sourceUrl,
