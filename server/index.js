@@ -6,6 +6,13 @@ const path = require('path');
 const app = express();
 app.use(express.json());
 
+const { publicSite } = require('./lib/diwanPublicUrls');
+app.use((req, res, next) => {
+  if (!publicSite().indexable) res.set('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+app.use(require('./routes/diwanPublic'));
+
 // Serve only the approved frontend assets.
 app.use(express.static(path.join(__dirname, '..', 'public')));
 

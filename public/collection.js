@@ -83,6 +83,7 @@
         <p class="page-subtitle">
           مكتبة رقمية مفتوحة للشعر العربي عبر العصور: تصفح العصور الأدبية والشعراء واقرأ القصائد الكاملة والمقتطفات.
         </p>
+        <p><a href="/diwan">تصفح صفحات الشعراء</a></p>
       </section>
 
       <section class="diwan-controls" aria-label="البحث والترتيب">
@@ -284,6 +285,8 @@
           poems.forEach(poem => {
             const card = document.createElement('article');
             const matchingVerse = poem.matches?.[0];
+            const permanentHref = fullVerseRequest ? '/diwan/poems/' + encodeURIComponent(poem.id) +
+              (matchingVerse ? '#verse-' + encodeURIComponent(matchingVerse.id) : '') : '';
             card.className = 'poem-entry-card';
             card.innerHTML = `
               <div>
@@ -293,10 +296,12 @@
               </div>
               <div class="poem-entry-meta">
                 <span class="meta-chip">${poem.completenessStatus === 'complete' ? 'قصيدة كاملة' : 'مقتطف'} (${poem.verseCount} بيتًا)</span>
-                <button type="button" class="btn-lit btn-lit-primary">قراءة القصيدة ←</button>
+                ${permanentHref
+                  ? `<a href="${escapeHtml(permanentHref)}" class="btn-lit btn-lit-primary">قراءة القصيدة ←</a>`
+                  : '<button type="button" class="btn-lit btn-lit-primary">قراءة القصيدة ←</button>'}
               </div>
             `;
-            card.querySelector('button').addEventListener('click', () => navigateTo(poem.poetId, poem.corpusSlug || poem.id));
+            card.querySelector('button')?.addEventListener('click', () => navigateTo(poem.poetId, poem.corpusSlug || poem.id));
             matchesList.appendChild(card);
           });
           if (scrollToMatches) matchesSection.scrollIntoView();

@@ -119,12 +119,20 @@ async function listDiwanPoets({ q = "", period = "all", sort = "poems", page = 1
   return paginated("poets", rows, paging);
 }
 
-async function getDiwanPoetWithPoems(poetId, { page = 1, limit = 30 } = {}, preview = false) {
+async function getDiwanPoetWithPoems(poetId, { page = 1, limit = 30, publicPage = false } = {}, preview = false) {
   const paging = pagination(page, limit, 30);
   const { rows: [row] } = await getPool().query(`
     WITH poet AS MATERIALIZED (
       SELECT po.id, po.name, po.transliterated_name AS "transliteratedName", po.biography,
              lp.slug AS "periodSlug", lp.name_ar AS "periodAr", lp.broad_category AS "broadCategory"
+             ${publicPage ? `, po.alternative_names AS aliases, (
+               SELECT json_build_object('id', canonical.id, 'name', canonical.name)
+               FROM poet_identity_links link JOIN poets canonical ON canonical.id = link.canonical_poet_id
+               WHERE link.variant_poet_id = po.id AND EXISTS (
+                 SELECT 1 FROM poems p JOIN sources s ON s.id = p.source_id
+                 WHERE p.poet_id = canonical.id AND ${PUBLIC_POEM_ELIGIBILITY_SQL}
+               )
+             ) AS "canonicalIdentity"` : ""}
       FROM poets po JOIN literary_periods lp ON lp.id = po.literary_period_id
       WHERE po.id::text = $1 OR po.name = $1 LIMIT 1
     ), eligible AS MATERIALIZED (
@@ -353,10 +361,11 @@ async function searchDiwanVerses({ q, period = "all", poet = "", meter = "all", 
   return paginated("poems", [row], paging);
 }
 
-async function getDiwanPoemById(poemIdentifier, preview = false) {
+async function getDiwanPoemById(poemIdentifier, preview = false, { publicPage = false } = {}) {
   const identifier = String(poemIdentifier);
   const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(identifier);
-  const params = uuid ? [identifier, identifier] : [identifier];
+  const params = uuid && !publicPage ? [identifier, identifier] : [identifier];
+  const match = uuid && publicPage ? "p.id = $1::uuid" : `(p.corpus_slug = $1 ${uuid ? "OR p.id = $2::uuid" : ""})`;
   const { rows: [row] } = await getPool().query(`
     WITH chosen AS MATERIALIZED (
       SELECT p.id, p.corpus_slug AS "corpusSlug", p.title,
@@ -366,10 +375,15 @@ async function getDiwanPoemById(poemIdentifier, preview = false) {
              p.reuse_permission AS "reusePermission", po.id AS "poetId", po.name AS "poetName",
              po.transliterated_name AS "poetTransliteratedName", lp.slug AS "periodSlug",
              lp.name_ar AS "periodAr", lp.broad_category AS "broadCategory", s.source_name AS "sourceName"
+             ${publicPage ? `, p.copyright_status AS "copyrightStatus",
+               s.license_information AS "sourceLicense", s.attribution_information AS "sourceAttribution",
+               COALESCE(NULLIF(BTRIM(p.source_url), ''), NULLIF(BTRIM(s.source_url), '')) AS "editionUrl",
+               (SELECT m.arabic_name FROM poem_meter_evidence e JOIN meters m ON m.id = e.meter_id
+                WHERE e.poem_id = p.id AND e.source_id = p.source_id) AS "sourceMeter"` : ""}
       FROM poems p JOIN poets po ON po.id = p.poet_id
       JOIN literary_periods lp ON lp.id = p.literary_period_id
       JOIN sources s ON s.id = p.source_id
-      WHERE (p.corpus_slug = $1 ${uuid ? "OR p.id = $2::uuid" : ""}) AND ${diwanEligibility(preview)}
+      WHERE ${match} AND ${diwanEligibility(preview)}
       LIMIT 1
     ), siblings AS (
       SELECT p.id, lag(row_to_json(item)) OVER ordering AS previous,
@@ -391,11 +405,39 @@ async function getDiwanPoemById(poemIdentifier, preview = false) {
   return row || null;
 }
 
+async function listPublicSitemapPoems(prefix) {
+  const scope = directoryScope(false);
+  const uuidBound = digit => {
+    const hex = prefix.padEnd(32, digit);
+    return hex.replace(/^(........)(....)(....)(....)(............)$/, "$1-$2-$3-$4-$5");
+  };
+  const { rows } = await getPool().query(`
+    WITH ${directorySources}
+    SELECT p.id FROM poems p ${scope.join}
+    WHERE p.id BETWEEN $1 AND $2 AND p.poet_id IS NOT NULL AND ${scope.where}
+    ORDER BY p.id LIMIT 50001
+  `, [uuidBound("0"), uuidBound("f")]);
+  return rows.map(row => row.id);
+}
+
+async function listPublicSitemapPoets() {
+  const scope = directoryScope(false);
+  const { rows } = await getPool().query(`
+    WITH ${directorySources}
+    SELECT p.poet_id AS id FROM poems p ${scope.join}
+    WHERE p.poet_id IS NOT NULL AND ${scope.where}
+    GROUP BY p.poet_id ORDER BY p.poet_id LIMIT 50001
+  `);
+  return rows.map(row => row.id);
+}
+
 module.exports = {
   listDiwanPeriods,
   listDiwanPoets,
   getDiwanPoetWithPoems,
   searchDiwanPoems,
   searchDiwanVerses,
-  getDiwanPoemById
+  getDiwanPoemById,
+  listPublicSitemapPoems,
+  listPublicSitemapPoets
 };

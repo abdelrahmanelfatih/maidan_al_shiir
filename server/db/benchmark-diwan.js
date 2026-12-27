@@ -83,7 +83,7 @@ async function describeCorpus(pool) {
     ORDER BY relname
   `);
   const { rows: [sample] } = await pool.query(`
-    SELECT corpus_slug, candidate.poet_id::text AS "poetId"
+    SELECT candidate.id AS "poemId", corpus_slug, candidate.poet_id::text AS "poetId"
     FROM (SELECT p.id, p.corpus_slug, p.poet_id ${publicPoems}
       AND p.completeness_status = 'complete' AND p.corpus_slug IS NOT NULL
       ORDER BY p.corpus_slug LIMIT 100 OFFSET 500) candidate
@@ -99,7 +99,8 @@ async function describeCorpus(pool) {
 async function request(origin, route) {
   const started = performance.now();
   try {
-    const response = await fetch(origin + "/api/diwan" + route, { signal: AbortSignal.timeout(15_000) });
+    const endpoint = route.startsWith("/diwan") ? route : "/api/diwan" + route;
+    const response = await fetch(origin + endpoint, { signal: AbortSignal.timeout(15_000) });
     const bytes = (await response.arrayBuffer()).byteLength;
     const server = Object.fromEntries((response.headers.get("server-timing") || "").split(", ")
       .filter(Boolean).map(entry => {
@@ -226,9 +227,17 @@ async function run() {
   ];
   const fullVerses = process.argv.includes("--full-verses");
   const broadVerses = process.argv.includes("--broad-verses");
-  if (fullVerses && broadVerses) throw new Error("Choose one verse benchmark workload.");
+  const publicPages = process.argv.includes("--public-pages");
+  if ([fullVerses, broadVerses, publicPages].filter(Boolean).length > 1) throw new Error("Choose one benchmark workload.");
   const verseRoute = (q, filters = {}) => "/verse-search?" + new URLSearchParams({ q, ...filters });
-  if (fullVerses) {
+  if (publicPages) {
+    scenarios = [
+      { name: "poemHtml", route: "/diwan/poems/" + sample.poemId },
+      { name: "poetHtml", route: "/diwan/poets/" + sample.poetId },
+      { name: "poetPageTwoHtml", route: "/diwan/poets/" + sample.poetId + "?page=2" },
+      { name: "libraryHtml", route: "/diwan" }
+    ];
+  } else if (fullVerses) {
     const { rows: [interior] } = await pool.query(`
       SELECT v.sadr, v.ajuz FROM poems p JOIN verses v ON v.poem_id = p.id
       WHERE p.corpus_slug = $1 AND v.verse_order > 1 AND v.sadr IS NOT NULL AND v.ajuz IS NOT NULL
