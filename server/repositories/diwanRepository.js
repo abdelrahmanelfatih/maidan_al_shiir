@@ -1,4 +1,5 @@
 const { getPool } = require("../db/pool");
+const { collectionLinks } = require("./diwanCollectionRepository");
 const { PUBLIC_POEM_ELIGIBILITY_SQL, PUBLIC_POEM_STATUS_SQL } = require("../lib/publicationEligibility");
 const { normalizeText } = require("../lib/textSearch");
 
@@ -41,10 +42,10 @@ function paginated(key, rows, { page, limit }) {
   };
 }
 
-function periodFilter(period) {
+function periodFilter(period, exact = false) {
   // Resolve period IDs once; avoid joining every candidate just to filter by slug/category.
   return period === "all" ? "AND $1::text = 'all'" : `AND p.literary_period_id = ANY(ARRAY(
-    SELECT id FROM literary_periods WHERE slug = $1 OR broad_category = $1
+    SELECT id FROM literary_periods WHERE slug = $1 ${exact ? "" : "OR broad_category = $1"}
   ))`;
 }
 
@@ -70,13 +71,15 @@ function directoryScope(preview) {
   };
 }
 
-async function listDiwanPeriods(preview = false) {
+async function listDiwanPeriods(preview = false, { slug, related = [], publicDiscovery = false } = {}) {
   const scope = directoryScope(preview);
   const { rows } = await getPool().query(`
     WITH ${scope.cte} per_poet AS (
       SELECT p.literary_period_id, p.poet_id, count(*) AS poems, sum(p.verse_count) AS verses
       FROM poems p ${scope.join}
       WHERE p.verse_count > 0 AND ${scope.where}
+        ${slug || publicDiscovery ? "AND p.poet_id IS NOT NULL" : ""}
+        ${slug ? periodFilter(slug, true) : ""}
       GROUP BY p.literary_period_id, p.poet_id
     ), counts AS (
       SELECT literary_period_id, count(poet_id)::int AS poets,
@@ -86,12 +89,21 @@ async function listDiwanPeriods(preview = false) {
     SELECT lp.slug, lp.name_ar AS "nameAr", lp.name_en AS "nameEn",
            lp.broad_category AS "broadCategory", counts.poets AS "poetCount",
            counts.poems AS "poemCount", counts.verses AS "verseCount"
+           ${slug ? `, ARRAY(
+             SELECT json_build_object('slug', other.slug, 'nameAr', other.name_ar) FROM literary_periods other
+             WHERE other.slug = ANY($2::text[]) AND EXISTS (
+               SELECT 1 FROM poems p ${scope.join}
+               WHERE p.literary_period_id = other.id AND p.verse_count > 0
+                 AND p.poet_id IS NOT NULL AND ${scope.where}
+             ) ORDER BY other.display_order
+           ) AS "relatedPeriods",
+           ${collectionLinks("p.literary_period_id = lp.id")} AS collections` : ""}
     FROM counts JOIN literary_periods lp ON lp.id = counts.literary_period_id
-    ORDER BY lp.display_order ASC`);
+    ORDER BY lp.display_order ASC`, slug ? [slug, related] : []);
   return rows;
 }
 
-async function listDiwanPoets({ q = "", period = "all", sort = "poems", page = 1, limit = 36 } = {}, preview = false) {
+async function listDiwanPoets({ q = "", period = "all", exactPeriod = false, sort = "poems", page = 1, limit = 36 } = {}, preview = false) {
   const paging = pagination(page, limit, 36);
   const raw = String(q || "").trim();
   const order = sort === "alpha" ? "name, id" : '"poemCount" DESC, name, id';
@@ -100,7 +112,8 @@ async function listDiwanPoets({ q = "", period = "all", sort = "poems", page = 1
     WITH ${scope.cte} eligible AS (
       SELECT p.poet_id, count(*)::int AS "poemCount", sum(p.verse_count)::int AS "verseCount"
       FROM poems p ${scope.join}
-      WHERE ${scope.where} ${periodFilter(period)}
+      WHERE ${scope.where} ${periodFilter(period, exactPeriod)}
+        ${exactPeriod ? "AND p.verse_count > 0" : ""}
       GROUP BY p.poet_id
     ), grouped AS MATERIALIZED (
       SELECT po.id, po.name, po.transliterated_name AS "transliteratedName",
@@ -115,7 +128,8 @@ async function listDiwanPoets({ q = "", period = "all", sort = "poems", page = 1
     )
     SELECT (SELECT count(*)::int FROM grouped) AS total,
            COALESCE(json_agg(page ORDER BY ${order}), '[]') AS items
-    FROM page`, [period, paging.limit, paging.offset, raw, `%${normalizeText(raw)}%`, `%${raw}%`]);
+    FROM page`, [period, paging.limit, paging.offset, raw,
+      searchPattern(normalizeText(raw), exactPeriod), searchPattern(raw, exactPeriod)]);
   return paginated("poets", rows, paging);
 }
 
@@ -146,6 +160,14 @@ async function getDiwanPoetWithPoems(poetId, { page = 1, limit = 30, publicPage 
            (SELECT count(*)::int FROM eligible) AS total,
            (SELECT COALESCE(sum(verse_count), 0)::int FROM eligible) AS "totalVerses",
            COALESCE(json_agg(item ORDER BY item.sort_order), '[]') AS items
+           ${publicPage ? `, COALESCE((
+             SELECT json_agg(record ORDER BY record.display_order) FROM (
+               SELECT DISTINCT lp.slug, lp.name_ar AS "nameAr", lp.display_order
+               FROM eligible e JOIN literary_periods lp ON lp.id = e.literary_period_id
+               WHERE lp.slug <> 'unknown' AND e.verse_count > 0
+             ) record
+           ), '[]') AS periods,
+           ${collectionLinks('p.poet_id = (SELECT id FROM poet)')} AS collections` : ""}
     FROM (
       SELECT p.id, p.corpus_slug AS "corpusSlug", p.title,
              p.completeness_status AS "completenessStatus", lp.name_ar AS "periodAr",
@@ -162,10 +184,15 @@ async function getDiwanPoetWithPoems(poetId, { page = 1, limit = 30, publicPage 
     ) item`, [String(poetId), paging.limit, paging.offset]);
   if (!row.poet || !row.total) return null;
   row.items = row.items.map(({ sort_order, ...item }) => item);
-  return { poet: row.poet, totalVerses: row.totalVerses, ...paginated("poems", [row], paging) };
+  return { poet: row.poet, totalVerses: row.totalVerses, ...paginated("poems", [row], paging),
+    ...(publicPage ? { periods: row.periods, collections: row.collections } : {}) };
 }
 
-async function searchDiwanPoems({ q = "", period = "all", page = 1, limit = 25 } = {}, preview = false) {
+function searchPattern(value, literal) {
+  return '%' + (literal ? value.replace(/[\\%_]/g, char => '\\' + char) : value) + '%';
+}
+
+async function searchDiwanPoems({ q = "", period = "all", exactPeriod = false, poet = "", meter = "all", purpose = "all", rhyme = "all", page = 1, limit = 25 } = {}, preview = false) {
   const paging = pagination(page, limit, 25);
   const raw = String(q || "").trim();
   const normalized = normalizeText(raw);
@@ -188,15 +215,51 @@ async function searchDiwanPoems({ q = "", period = "all", page = 1, limit = 25 }
       UNION
       SELECT poem_id FROM verses WHERE verse_order = 1 AND normalized_text LIKE $4${verseGrams}
     ),` : "";
-  if (raw) params.push(`%${normalized}%`, `%${raw}%`);
+  if (raw) params.push(searchPattern(normalized, exactPeriod), searchPattern(raw, exactPeriod));
   if (indexed) params.push(normalized, raw);
+  const poetParam = params.length + 1;
+  params.push(poet ? searchPattern(normalizeText(poet), exactPeriod) : '');
+  const meterParam = params.length + 1;
+  if (meter && meter !== 'all') params.push(meter);
+  const meterJoin = meter && meter !== 'all' && meter !== 'unknown' ? `
+    JOIN poem_meter_evidence meter_filter ON meter_filter.poem_id = p.id
+      AND meter_filter.source_id = p.source_id
+    JOIN meters meter_filter_name ON meter_filter_name.id = meter_filter.meter_id
+      AND meter_filter_name.slug = $${meterParam}` : '';
+  const meterWhere = meter === 'unknown'
+    ? `AND NOT EXISTS (SELECT 1 FROM poem_meter_evidence e
+        WHERE e.poem_id = p.id AND e.source_id = p.source_id)`
+    : '';
+  const purposeParam = params.length + 1;
+  if (purpose && purpose !== 'all') params.push(purpose);
+  const purposeWhere = purpose === 'unknown'
+    ? `AND NOT EXISTS (SELECT 1 FROM poem_purpose_evidence e WHERE e.poem_id = p.id AND e.source_id = p.source_id)`
+    : purpose && purpose !== 'all'
+      ? `AND EXISTS (SELECT 1 FROM poem_purpose_evidence e JOIN purpose_taxonomy pt ON pt.id=e.purpose_id
+          WHERE e.poem_id = p.id AND e.source_id = p.source_id AND pt.slug = $${purposeParam})`
+      : '';
+  const rhymeParam = params.length + 1;
+  if (rhyme && rhyme !== 'all') params.push(rhyme);
+  const rhymeWhere = rhyme === 'unknown'
+    ? `AND NOT EXISTS (SELECT 1 FROM poem_rhyme_evidence e WHERE e.poem_id=p.id AND e.status IN ('verified','probable'))`
+    : rhyme && rhyme !== 'all'
+      ? `AND EXISTS (SELECT 1 FROM poem_rhyme_evidence e JOIN rawi_taxonomy rt ON rt.id=e.rawi_id
+          WHERE e.poem_id=p.id AND rt.slug=$${rhymeParam} AND e.status IN ('verified','probable'))`
+      : '';
   const scope = raw ? { cte: "", join: "JOIN sources s ON s.id = p.source_id", where: diwanEligibility(preview) }
     : directoryScope(preview);
   const orderedBrowsing = !raw && !(preview && enabled());
   const eligibleFrom = `
     FROM poems p ${scope.join}
     ${raw ? "JOIN candidates c ON c.id = p.id" : ""}
-    WHERE p.poet_id IS NOT NULL AND ${scope.where} ${periodFilter(period)}`;
+    ${meterJoin}
+    WHERE p.poet_id IS NOT NULL AND ${scope.where} ${periodFilter(period, exactPeriod)}
+      ${exactPeriod ? "AND p.verse_count > 0" : ""}
+      AND ($${poetParam} = '' OR EXISTS (
+        SELECT 1 FROM poets filter_poet WHERE filter_poet.id = p.poet_id
+          AND filter_poet.normalized_name LIKE $${poetParam}
+      ))
+      ${meterWhere} ${purposeWhere} ${rhymeWhere}`;
   const total = orderedBrowsing ? `SELECT count(*)::int ${eligibleFrom}`
     : "SELECT count(*)::int FROM eligible";
   const eligible = orderedBrowsing ? "" : `eligible AS MATERIALIZED (
@@ -212,7 +275,14 @@ async function searchDiwanPoems({ q = "", period = "all", page = 1, limit = 25 }
     CROSS JOIN LATERAL (
       SELECT p.id, p.title, CASE WHEN p.completeness_status = 'complete' THEN 0 ELSE 1 END AS form_order
       FROM poems p
+      ${meterJoin}
       WHERE p.literary_period_id = lp.id AND p.poet_id IS NOT NULL AND ${PUBLIC_POEM_STATUS_SQL}
+        ${exactPeriod ? "AND p.verse_count > 0" : ""}
+        AND ($${poetParam} = '' OR EXISTS (
+          SELECT 1 FROM poets filter_poet WHERE filter_poet.id = p.poet_id
+            AND filter_poet.normalized_name LIKE $${poetParam}
+        ))
+        ${meterWhere} ${purposeWhere} ${rhymeWhere}
         AND EXISTS (
           SELECT 1 FROM directory_sources s WHERE s.id = p.source_id
           AND (p.diwan_has_url OR s.has_url) AND (p.diwan_has_notes OR s.has_notes)
@@ -221,7 +291,7 @@ async function searchDiwanPoems({ q = "", period = "all", page = 1, limit = 25 }
       ORDER BY ${displayOrder("p")}
       LIMIT ($2::bigint + $3::bigint)
     ) ordered
-    WHERE $1 = 'all' OR lp.slug = $1 OR lp.broad_category = $1
+    WHERE $1 = 'all' OR lp.slug = $1 ${exactPeriod ? "" : "OR lp.broad_category = $1"}
     ORDER BY ordered.form_order, ordered.title, ordered.id LIMIT $2 OFFSET $3`;
   const { rows } = await getPool().query(`
     WITH ${scope.cte} ${candidates} ${eligible} page AS MATERIALIZED (
@@ -235,6 +305,8 @@ async function searchDiwanPoems({ q = "", period = "all", page = 1, limit = 25 }
              po.name AS "poetName", po.transliterated_name AS "poetTransliteratedName",
              lp.name_ar AS "periodAr", lp.broad_category AS "broadCategory",
              p.verse_count AS "verseCount", opening."openingSadr",
+             meter.slug AS "sourceMeter", evidence.source_label AS "sourceMeterLabel",
+             evidence.evidence_kind AS "meterEvidenceKind",
              row_number() OVER (ORDER BY ${displayOrder("p")}) AS sort_order
       FROM page JOIN poems p ON p.id = page.id JOIN poets po ON po.id = p.poet_id
       JOIN literary_periods lp ON lp.id = p.literary_period_id
@@ -242,9 +314,99 @@ async function searchDiwanPoems({ q = "", period = "all", page = 1, limit = 25 }
         SELECT COALESCE(v.sadr, v.text) AS "openingSadr"
         FROM verses v WHERE v.poem_id = p.id AND v.verse_order = 1 LIMIT 1
       ) opening ON true
+      LEFT JOIN poem_meter_evidence evidence ON evidence.poem_id = p.id AND evidence.source_id = p.source_id
+      LEFT JOIN meters meter ON meter.id = evidence.meter_id
     ) item`, params);
   rows[0].items = rows[0].items.map(({ sort_order, ...item }) => item);
   return paginated("poems", rows, paging);
+}
+
+async function listDiwanMeters(preview = false) {
+  const scope = directoryScope(preview);
+  const { rows } = await getPool().query(`
+    WITH ${scope.cte} counts AS (
+      SELECT e.meter_id, count(*)::int AS "poemCount", count(DISTINCT p.poet_id)::int AS "poetCount",
+             sum(p.verse_count)::int AS "verseCount"
+      FROM poem_meter_evidence e JOIN poems p ON p.id=e.poem_id ${scope.join.replace('JOIN directory_sources s', 'JOIN directory_sources s')}
+      WHERE ${scope.where} AND e.source_id=p.source_id GROUP BY e.meter_id
+    )
+    SELECT m.slug, m.arabic_name AS "arabicName", m.transliterated_name AS "transliteratedName",
+      COALESCE(c."poemCount",0)::int AS "poemCount", COALESCE(c."poetCount",0)::int AS "poetCount",
+      COALESCE(c."verseCount",0)::int AS "verseCount"
+    FROM meters m LEFT JOIN counts c ON c.meter_id=m.id ORDER BY m.id`, []);
+  return rows;
+}
+
+async function getDiwanMeter(slug, { q = '', poet = '', period = 'all', page = 1, limit = 25 } = {}, preview = false) {
+  const meter = String(slug || '').toLowerCase();
+  const [meters, poems] = await Promise.all([
+    listDiwanMeters(preview),
+    searchDiwanPoems({ q, poet, period, meter, page, limit }, preview)
+  ]);
+  const detail = meters.find(item => item.slug === meter);
+  if (!detail) return null;
+  return { meter: detail, poems };
+}
+
+async function listDiwanPurposes(preview = false) {
+  const scope = directoryScope(preview);
+  const { rows } = await getPool().query(`
+    WITH ${scope.cte} purpose_poems AS (
+      SELECT e.purpose_id, p.id, p.poet_id, max(p.verse_count)::int AS verse_count,
+        bool_or(e.evidence_scope='poem') AS poem_scope,
+        bool_or(e.evidence_scope='collection_selection') AS selection_scope
+      FROM poem_purpose_evidence e JOIN poems p ON p.id=e.poem_id ${scope.join}
+      WHERE ${scope.where} AND e.source_id=p.source_id GROUP BY e.purpose_id,p.id,p.poet_id
+    ), counts AS (
+      SELECT purpose_id, count(*)::int AS "poemCount", count(DISTINCT poet_id)::int AS "poetCount",
+        sum(verse_count)::int AS "verseCount", count(*) FILTER (WHERE poem_scope)::int AS "poemScopeCount",
+        count(*) FILTER (WHERE selection_scope)::int AS "selectionScopeCount"
+      FROM purpose_poems GROUP BY purpose_id
+    )
+    SELECT t.slug, t.arabic_name AS "arabicName", t.transliterated_name AS "transliteratedName",
+      t.description, t.reference_url AS reference, COALESCE(c."poemCount",0)::int AS "poemCount",
+      COALESCE(c."poetCount",0)::int AS "poetCount", COALESCE(c."verseCount",0)::int AS "verseCount",
+      COALESCE(c."poemScopeCount",0)::int AS "poemScopeCount", COALESCE(c."selectionScopeCount",0)::int AS "selectionScopeCount"
+    FROM purpose_taxonomy t LEFT JOIN counts c ON c.purpose_id=t.id ORDER BY t.display_order`);
+  return rows;
+}
+
+async function getDiwanPurpose(slug, { q = '', poet = '', period = 'all', meter = 'all', page = 1, limit = 25 } = {}, preview = false) {
+  const purpose = String(slug || '').toLowerCase();
+  const [purposes, poems] = await Promise.all([
+    listDiwanPurposes(preview),
+    searchDiwanPoems({ q, poet, period, meter, purpose, page, limit }, preview)
+  ]);
+  const detail = purposes.find(item => item.slug === purpose);
+  return detail ? { purpose: detail, poems } : null;
+}
+
+async function listDiwanRhymes(preview = false) {
+  const scope = directoryScope(preview);
+  const { rows } = await getPool().query(`
+    WITH ${scope.cte} counts AS (
+      SELECT e.rawi_id, count(DISTINCT p.id)::int AS "poemCount", count(DISTINCT p.poet_id)::int AS "poetCount",
+        sum(DISTINCT p.verse_count)::int AS "verseCount",
+        count(DISTINCT p.id) FILTER (WHERE e.classification_kind='explicit_source')::int AS "documentedCount",
+        count(DISTINCT p.id) FILTER (WHERE e.classification_kind='validated_computational')::int AS "inferredCount"
+      FROM poem_rhyme_evidence e JOIN poems p ON p.id=e.poem_id ${scope.join}
+      WHERE ${scope.where} AND e.source_id=p.source_id AND e.status IN ('verified','probable') GROUP BY e.rawi_id
+    )
+    SELECT r.slug, r.arabic_name AS "arabicName", r.transliterated_name AS "transliteratedName", r.description,
+      COALESCE(c."poemCount",0)::int AS "poemCount", COALESCE(c."poetCount",0)::int AS "poetCount",
+      COALESCE(c."verseCount",0)::int AS "verseCount", COALESCE(c."documentedCount",0)::int AS "documentedCount",
+      COALESCE(c."inferredCount",0)::int AS "inferredCount"
+    FROM rawi_taxonomy r LEFT JOIN counts c ON c.rawi_id=r.id ORDER BY r.display_order`);
+  return rows;
+}
+
+async function getDiwanRhyme(slug, { q = '', poet = '', period = 'all', meter = 'all', purpose = 'all', page = 1, limit = 25 } = {}, preview = false) {
+  const rhyme = String(slug || '').toLowerCase();
+  const [rhymes, poems] = await Promise.all([
+    listDiwanRhymes(preview), searchDiwanPoems({ q, poet, period, meter, purpose, rhyme, page, limit }, preview)
+  ]);
+  const detail = rhymes.find(item => item.slug === rhyme);
+  return detail ? { rhyme: detail, poems } : null;
 }
 
 async function searchDiwanVerses({ q, period = "all", poet = "", meter = "all", page = 1,
@@ -379,7 +541,17 @@ async function getDiwanPoemById(poemIdentifier, preview = false, { publicPage = 
                s.license_information AS "sourceLicense", s.attribution_information AS "sourceAttribution",
                COALESCE(NULLIF(BTRIM(p.source_url), ''), NULLIF(BTRIM(s.source_url), '')) AS "editionUrl",
                (SELECT m.arabic_name FROM poem_meter_evidence e JOIN meters m ON m.id = e.meter_id
-                WHERE e.poem_id = p.id AND e.source_id = p.source_id) AS "sourceMeter"` : ""}
+                WHERE e.poem_id = p.id AND e.source_id = p.source_id) AS "sourceMeter",
+               (SELECT m.slug FROM poem_meter_evidence e JOIN meters m ON m.id = e.meter_id
+                WHERE e.poem_id = p.id AND e.source_id = p.source_id) AS "sourceMeterSlug",
+               (SELECT e.source_label FROM poem_meter_evidence e
+                WHERE e.poem_id = p.id AND e.source_id = p.source_id) AS "sourceMeterLabel"` : ""}
+             ${publicPage ? `, COALESCE((SELECT json_agg(item ORDER BY item."arabicName") FROM (
+                SELECT DISTINCT pt.slug, pt.arabic_name AS "arabicName", e.source_label AS "sourceLabel",
+                  e.evidence_scope AS "evidenceScope", e.evidence_kind AS "evidenceKind"
+                FROM poem_purpose_evidence e JOIN purpose_taxonomy pt ON pt.id=e.purpose_id
+                WHERE e.poem_id=p.id AND e.source_id=p.source_id
+              ) item), '[]') AS "sourcePurposes"` : ""}
       FROM poems p JOIN poets po ON po.id = p.poet_id
       JOIN literary_periods lp ON lp.id = p.literary_period_id
       JOIN sources s ON s.id = p.source_id
@@ -401,6 +573,7 @@ async function getDiwanPoemById(poemIdentifier, preview = false, { publicPage = 
                FROM verses WHERE poem_id = c.id
              ) v
            ), '[]') AS verses
+           ${publicPage ? `, ${collectionLinks('p.id = c.id')} AS collections` : ""}
     FROM chosen c LEFT JOIN siblings ON siblings.id = c.id`, params);
   return row || null;
 }
@@ -433,6 +606,12 @@ async function listPublicSitemapPoets() {
 
 module.exports = {
   listDiwanPeriods,
+  listDiwanMeters,
+  getDiwanMeter,
+  listDiwanPurposes,
+  getDiwanPurpose,
+  listDiwanRhymes,
+  getDiwanRhyme,
   listDiwanPoets,
   getDiwanPoetWithPoems,
   searchDiwanPoems,

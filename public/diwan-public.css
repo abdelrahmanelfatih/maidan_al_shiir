@@ -28,3 +28,19 @@
 .public-verse .bayt-sadr { text-align: start; }
 .public-verse .bayt-ajuz { text-align: end; }
 .public-diwan .verse-link { position: absolute; inset-inline-end: .5rem; inset-block-start: .45rem; font-size: .9rem; }
+.library-header, .library-crumbs, .library-pagination, .period-search {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  font-size: 1rem;
+}
+.period-search { margin-block: 1.25rem; padding: .75rem 1rem; border-inline-start: 3px solid #b6a572; }
+.period-search div { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .4rem; }
+.period-search input[type="search"] {
+  font: inherit;
+  color: inherit;
+  background: #fffdf7;
+  border: 1px solid #867f6c;
+  border-radius: .25rem;
+  min-inline-size: 0;
+  flex: 1 1 13rem;
+  padding: .35rem .65rem;
+}

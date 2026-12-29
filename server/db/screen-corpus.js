@@ -19,7 +19,8 @@ async function screenCorpus({ apply = true, batchSize = 500 } = {}) {
     const { rows: poems } = await db.query(`
       SELECT p.id, p.title, po.name AS poet, p.completeness_status AS "completenessStatus",
              p.provenance_status AS "provenanceStatus", p.copyright_status AS "copyrightStatus",
-             p.source_id AS "sourceId", p.source_url AS "sourceUrl",
+             p.source_id AS "sourceId",
+             COALESCE(NULLIF(BTRIM(p.source_url), ''), NULLIF(BTRIM(s.source_url), '')) AS "sourceUrl",
              s.attribution_information AS "attributionEvidence",
              s.license_information AS "licenseEvidence"
       FROM poems p
@@ -53,14 +54,20 @@ async function screenCorpus({ apply = true, batchSize = 500 } = {}) {
     if (decision.acceptanceStatus === "pending_review" && report.samples.contextualReview.length < 10) report.samples.contextualReview.push(sample);
     if (decision.technicalCodes.length && report.samples.technicalFailures.length < 10) report.samples.technicalFailures.push(sample);
     if (decision.rightsCodes.length && report.samples.rightsBlockers.length < 10) report.samples.rightsBlockers.push(sample);
-    return { poem, decision };
+    const contextOnly = decision.sensitiveCodes.length > 0 &&
+      [decision.technicalStatus, decision.rightsStatus, decision.authenticityStatus, decision.boundaryStatus]
+        .every(status => status === "accepted");
+    return { poem, decision, contextOnly };
   });
 
   if (apply) {
     for (let start = 0; start < decisions.length; start += batchSize) {
       const batch = decisions.slice(start, start + batchSize);
       await withTransaction(async db => {
-        for (const { poem, decision } of batch) {
+        for (const { poem, decision, contextOnly } of batch) {
+          // A lexical signal alone never withdraws an existing public poem.
+          // Preserve recorded decisions rather than replacing them with an automated pass.
+          if (contextOnly || decision.acceptanceStatus === "accepted") continue;
           const restricted = decision.acceptanceStatus !== "accepted";
           if (restricted) report.recordsRestricted += 1;
           await db.query(`

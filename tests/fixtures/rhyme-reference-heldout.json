@@ -1,0 +1,5 @@
+[
+  {"id":"ambiguous-unvocalized","verses":[{"text":"على العهد نبقى"}],"expectedFinal":"ا","expectedStatus":"ambiguous"},
+  {"id":"multiple-patterns","verses":[{"text":"هذا ختام"},{"text":"ثم ابتداء"}],"expectedStatus":"multiple"},
+  {"id":"excerpt","verses":[{"text":"بيت ناقص"}],"expectedFinal":"ص","expectedStatus":"ambiguous"}
+]

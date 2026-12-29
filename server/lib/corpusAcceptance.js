@@ -47,7 +47,7 @@ function contentSignals(title, verses) {
   return [...signals];
 }
 
-function classifyPoemForAcceptance(poem, verses = []) {
+function classifyPoemForAcceptance(poem, verses = [], { archivalContextReviewed = false } = {}) {
   const reasons = [];
   const technical = [];
   const rights = [];
@@ -85,23 +85,30 @@ function classifyPoemForAcceptance(poem, verses = []) {
   const uniqueSensitive = [...new Set(sensitive)];
   const hasTechnicalFailure = uniqueTechnical.length > 0;
   const hasRightsIssue = uniqueRights.length > 0;
-  const hasContextualIssue = uniqueSensitive.length > 0;
+  // Only an editorial decision, not a poet name, genre or keyword, resolves
+  // a context signal. It cannot change source, attribution or text checks.
+  const hasContextualIssue = uniqueSensitive.length > 0 && !archivalContextReviewed;
+  const attributionUnresolved = !["verified_historical", "attributed", "anonymous", "dataset_import"]
+    .includes(poem.provenanceStatus);
+  const boundariesUnresolved = poem.completenessStatus === "unknown";
   const acceptanceStatus = hasTechnicalFailure
     ? "excluded"
-    : (hasRightsIssue || hasContextualIssue ? "pending_review" : "accepted");
+    : (hasRightsIssue || hasContextualIssue || attributionUnresolved || boundariesUnresolved ? "pending_review" : "accepted");
 
   if (hasTechnicalFailure) reasons.push(...uniqueTechnical.map(code => `technical_${code}`));
   if (hasRightsIssue) reasons.push(...uniqueRights);
-  reasons.push(...uniqueSensitive);
+  if (attributionUnresolved) reasons.push("attribution_unresolved");
+  if (boundariesUnresolved) reasons.push("boundaries_unresolved");
+  if (hasContextualIssue) reasons.push(...uniqueSensitive);
+  if (archivalContextReviewed) reasons.push("archival_context_reviewed");
 
   return {
     acceptanceStatus,
     reasonCodes: reasons.length ? [...new Set(reasons)] : ["automated_policy_pass"],
     technicalStatus: hasTechnicalFailure ? "excluded" : "accepted",
     contentStatus: hasContextualIssue ? "pending_review" : "accepted",
-    authenticityStatus: poem.provenanceStatus === "disputed" || poem.provenanceStatus === "unknown"
-      ? "pending_review" : "accepted",
-    boundaryStatus: poem.completenessStatus === "unknown" ? "pending_review" : "accepted",
+    authenticityStatus: attributionUnresolved ? "pending_review" : "accepted",
+    boundaryStatus: boundariesUnresolved ? "pending_review" : "accepted",
     rightsStatus: hasRightsIssue ? "pending_review" : "accepted",
     sensitiveCodes: uniqueSensitive,
     technicalCodes: uniqueTechnical,

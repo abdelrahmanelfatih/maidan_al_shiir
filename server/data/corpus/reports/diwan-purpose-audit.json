@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-29T13:56:22.602Z",
+  "eligible": [
+    {
+      "count": 38896
+    }
+  ],
+  "evidenceRows": [
+    {
+      "count": 2
+    }
+  ],
+  "classifiedPoems": [
+    {
+      "count": 2
+    }
+  ],
+  "selectionScope": [
+    {
+      "count": 2
+    }
+  ],
+  "poemScope": [
+    {
+      "count": 0
+    }
+  ],
+  "distribution": [
+    {
+      "slug": "madh",
+      "arabicName": "المدح",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "hija",
+      "arabicName": "الهجاء",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "ritha",
+      "arabicName": "الرثاء",
+      "evidenceRows": 1,
+      "poems": 1,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 1
+    },
+    {
+      "slug": "ghazal",
+      "arabicName": "الغزل",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "fakhr",
+      "arabicName": "الفخر",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "hamasa",
+      "arabicName": "الحماسة",
+      "evidenceRows": 1,
+      "poems": 1,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 1
+    },
+    {
+      "slug": "hikma",
+      "arabicName": "الحكمة",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "wasf",
+      "arabicName": "الوصف",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "zuhd",
+      "arabicName": "الزهد",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "itab",
+      "arabicName": "العتاب",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "hanin",
+      "arabicName": "الحنين",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    },
+    {
+      "slug": "khamriyyat",
+      "arabicName": "الخمريات",
+      "evidenceRows": 0,
+      "poems": 0,
+      "poemScopePoems": 0,
+      "selectionScopePoems": 0
+    }
+  ],
+  "sourceLabels": [
+    {
+      "source_label": "باب الحماسة",
+      "evidence_kind": "collection_chapter",
+      "evidence_scope": "collection_selection",
+      "count": 1
+    },
+    {
+      "source_label": "باب المراثي",
+      "evidence_kind": "collection_chapter",
+      "evidence_scope": "collection_selection",
+      "count": 1
+    }
+  ]
+}

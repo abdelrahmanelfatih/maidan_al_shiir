@@ -5,6 +5,30 @@ gate, not an assertion that an automated process has established literary merit.
 The implementation is in [`server/lib/corpusAcceptance.js`](../server/lib/corpusAcceptance.js)
 and [`server/db/screen-corpus.js`](../server/db/screen-corpus.js).
 
+## Literary preservation
+
+Preserving and presenting an authentic historical literary work does not
+endorse its contents. Diwan is an archive for reading and research.
+Classical romance and sensuality, wine and khamriyyāt, tribal rivalry,
+invective, warfare, and historical religious beliefs or practices are
+not disqualifying in themselves. Review what the passage does in the
+work and in its historical setting; do not judge it by keywords,
+celebrity, or genre. Where it helps readers, prefer a neutral contextual
+note to removal or rewriting.
+
+Independently check attribution, documented reuse rights, textual
+integrity, and boundaries. A publishing decision does not override
+these gates or admit fabricated attributions, corrupt text, or
+nonliterary abusive material. Unknown or disputed attribution requires
+resolution or a documented attribution that accurately reflects the
+evidence. Do not fabricate missing text or silently correct variants.
+
+Archival publication is separate from standalone recommendations and
+casual or ranked battles. Archive approval does not confer those
+permissions, eligibility for future educational exercises, or permission
+for future user submissions. Education and user-generated publication
+are out of scope for this workflow.
+
 ## Decision states
 
 - `accepted`: deterministic provenance, rights, text-structure and conservative
@@ -52,12 +76,27 @@ second sample found additional drinking cues across neighboring verses and
 left those readings in review. The samples are diagnostic, not a corpus-wide
 precision or recall estimate.
 
-Run `node server/db/recalibrate-corpus.js` for a dry run, or add `--apply`.
-Restoration is limited to records held by the exact previous automated screen
-for content only. The script rechecks text integrity, boundaries, provenance,
-rights, and the public eligibility predicate. It does not release drafts,
-unrelated moderation decisions or unresolved rights holds. Existing public
-records matching the improved contextual rules are routed to review.
+The legacy calibration command `node server/db/recalibrate-corpus.js`
+is now report-only. Use `node server/db/audit-archival-backlog.js` to
+group current private pending records. An unreproduced signal is a
+review candidate, not an approved restoration.
+
+For each candidate with independent gates satisfied, read the matched
+passage in its literary context and document the decision, edition,
+source locator, and remaining uncertainties. Ordinary historical
+literary content alone should be cleared after review; never leave it
+held merely because a tool can still reproduce the signal. Prioritize
+false positives first, then historically contextual signals. Escalate
+ambiguous authenticity, rights, corrupt passages, and genuinely
+unsuitable nonliterary material rather than resolving them by keyword.
+
+Approval records the reviewer’s authorization, rationale, source and a
+fingerprint of the exact reviewed witness in the archival ledger.
+The publisher rechecks the record and updates publication and
+recommendation flags in the same transaction. Approval is not copied
+to different versions or unreviewed batches. The automated public
+screen reports contextual matches but does not withdraw an existing
+public poem solely for a lexical hit; objective gates still apply.
 The screen does not censor, rewrite or delete verses, and does not reject whole
 poets or genres. Warfare, grief, religion, politics and romance without a high-
 confidence signal remain eligible for automated publication review.

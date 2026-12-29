@@ -1,0 +1,60 @@
+{
+  "schema": "diwan.archival-reconciliation.final.v1",
+  "generatedAt": "2026-12-29T03:54:46.202Z",
+  "policyVersion": "docs/diwan-acceptance-policy.md@2026-12-29",
+  "authorization": "Project owner: conditional authorization for qualifying historical literary witnesses",
+  "completion": {
+    "originalManifestRecords": 2078,
+    "assessed": 2078,
+    "group_a": 2,
+    "group_b": 738,
+    "group_c": 1312,
+    "group_d": 26,
+    "accepted": 740,
+    "unresolved": 1312,
+    "blocked": 26,
+    "remainingUnassessed": 0
+  },
+  "archivalLedger": {
+    "decisions": 746,
+    "approved": 746,
+    "policy_versioned": 746
+  },
+  "corpus": {
+    "public_poems": 38896,
+    "public_verses": 443843,
+    "contextual_private": 1338,
+    "blocked_assessments": 26,
+    "unresolved_assessments": 1312,
+    "accepted_with_game_flags": 0,
+    "restored_poems": 740,
+    "restored_verses": 16352
+  },
+  "isolation": {
+    "violations": 0,
+    "blocked_exposed": 0
+  },
+  "remainingBlockerCodes": [
+    {
+      "code": "boundaries_or_integrity_unresolved",
+      "total": 3
+    },
+    {
+      "code": "unremoved_editorial_marker",
+      "total": 26
+    }
+  ],
+  "methodology": {
+    "deterministicLocalProcessing": true,
+    "externalAiCalls": 0,
+    "batchSize": 100,
+    "passageEvidence": "signal-bearing verse orders, whole-witness SHA-256, source and rights evidence stored per assessment",
+    "unresolvedC": "specific curator or subject-matter expert question stored; not represented as rejection",
+    "independentD": "source, rights, attribution, boundary, or text-integrity blockers retained private"
+  },
+  "safeguards": {
+    "originalPoetryModified": false,
+    "fannOrFlopRightsReopened": false,
+    "meterClassificationStarted": false
+  }
+}

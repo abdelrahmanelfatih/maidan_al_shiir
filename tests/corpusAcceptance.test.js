@@ -77,3 +77,27 @@ test("corrupt or incomplete structure is excluded from publication but remains r
   assert.ok(decision.reasonCodes.includes("technical_non_contiguous_verse_order"));
   assert.ok(decision.reasonCodes.includes("technical_incomplete_hemistich"));
 });
+
+test("an individual archival review resolves context without overriding independent gates", () => {
+  const verses = [{ verseOrder: 1, unitType: "bayt", sadr: "فسقنيها سلافاً سلسلا", ajuz: "حجبت في دنها حقبا" }];
+  const options = { archivalContextReviewed: true };
+  const reviewed = classifyPoemForAcceptance(basePoem, verses, options);
+  assert.equal(reviewed.acceptanceStatus, "accepted");
+  assert.deepEqual(reviewed.reasonCodes, ["archival_context_reviewed"]);
+  assert.deepEqual(reviewed.sensitiveCodes, ["sensitive_wine_context"]);
+  assert.equal(classifyPoemForAcceptance({ ...basePoem, licenseEvidence: "" }, verses, options).acceptanceStatus, "pending_review");
+  assert.equal(classifyPoemForAcceptance({ ...basePoem, provenanceStatus: "disputed" }, verses, options).acceptanceStatus, "pending_review");
+  assert.equal(classifyPoemForAcceptance({ ...basePoem, completenessStatus: "unknown" }, verses, options).acceptanceStatus, "pending_review");
+  assert.equal(classifyPoemForAcceptance(basePoem, [{ ...verses[0], ajuz: "" }], options).acceptanceStatus, "excluded");
+});
+
+test("pinned recovery keeps one source representation and does not skip Zuhayr’s first parameter", () => {
+  const { sourceBlocks, recovered } = require("../server/db/publish-reviewed-muallaqat");
+  const [labid, zuhayr] = recovered.map(sourceBlocks);
+  assert.deepEqual(labid.map(block => block.length), [88, 88]);
+  assert.notEqual(labid[0][12].ajuz, labid[1][12].ajuz);
+  assert.ok(labid[0][12].ajuz.includes("وق"));
+  assert.equal(zuhayr[0].length, 62);
+  assert.equal(zuhayr[0][0].verseOrder, 1);
+  assert.match(zuhayr[0][0].sadr, /^أَمِنْ أُمِّ أَوْفَى/);
+});

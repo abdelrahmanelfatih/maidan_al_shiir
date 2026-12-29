@@ -67,14 +67,16 @@ router.get('/poets/:poetId', async (req, res, next) => {
   }
 });
 
-// GET /api/diwan/poems?q=&period=all&page=1&limit=25
+// GET /api/diwan/poems?q=&period=all&poet=&meter=all&page=1&limit=25
 router.get('/poems', async (req, res, next) => {
   try {
     const q = typeof req.query.q === 'string' ? req.query.q : '';
     const period = typeof req.query.period === 'string' ? req.query.period : 'all';
+    const poet = typeof req.query.poet === 'string' ? req.query.poet : '';
+    const meter = typeof req.query.meter === 'string' ? req.query.meter : 'all';
     const page = parseInt(req.query.page, 10) || 1;
     const limit = parseInt(req.query.limit, 10) || 25;
-    const result = await diwanRepo.searchDiwanPoems({ q, period, page, limit }, res.locals.preview);
+    const result = await diwanRepo.searchDiwanPoems({ q, period, poet, meter, page, limit }, res.locals.preview);
     res.json(result);
   } catch (err) {
     next(err);

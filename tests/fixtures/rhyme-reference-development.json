@@ -1,0 +1,5 @@
+[
+  {"id":"plain-ra","verses":[{"text":"سَلامٌ على الدنيا ورَحْمَةُ رَبِّنا"}],"expectedFinal":"ا","expectedStatus":"ambiguous"},
+  {"id":"long-vowel","verses":[{"text":"دعاني الهوى فاستجبتُ لهُ"}],"expectedFinal":"ه","expectedStatus":"ambiguous"},
+  {"id":"suffix","verses":[{"text":"وما زلتُ أذكرُ عهدَهُ"}],"expectedFinal":"ه","expectedStatus":"ambiguous"}
+]

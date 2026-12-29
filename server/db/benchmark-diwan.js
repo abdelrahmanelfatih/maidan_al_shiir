@@ -228,9 +228,48 @@ async function run() {
   const fullVerses = process.argv.includes("--full-verses");
   const broadVerses = process.argv.includes("--broad-verses");
   const publicPages = process.argv.includes("--public-pages");
-  if ([fullVerses, broadVerses, publicPages].filter(Boolean).length > 1) throw new Error("Choose one benchmark workload.");
+  const periodPages = process.argv.includes("--period-pages");
+  const collectionPages = process.argv.includes("--collection-pages");
+  const meterPages = process.argv.includes("--meter-pages");
+  const purposePages = process.argv.includes("--purpose-pages");
+  const summaryOnly = process.argv.includes("--summary-only");
+  if ([fullVerses, broadVerses, publicPages, periodPages, collectionPages, meterPages, purposePages].filter(Boolean).length > 1) {
+    throw new Error("Choose one benchmark workload.");
+  }
   const verseRoute = (q, filters = {}) => "/verse-search?" + new URLSearchParams({ q, ...filters });
-  if (publicPages) {
+  if (collectionPages) {
+    const collection = "/diwan/collections/muallaqat-al-zawzani";
+    const hamasa = "/diwan/collections/hamasa-al-marzuqi";
+    scenarios = [
+      { name: "collectionDirectoryHtml", route: "/diwan/collections" },
+      { name: "collectionHtml", route: collection },
+      { name: "collectionFilteredHtml", route: collection + "?q=" + encodeURIComponent("زهير") },
+      { name: "hamasaHtml", route: hamasa },
+      { name: "hamasaPassageSearchHtml", route: hamasa + "?q=" + encodeURIComponent("العيس") },
+      { name: "mufaddaliyyatHtml", route: "/diwan/collections/mufaddaliyyat-shakir-harun" },
+      { name: "khansaEditionHtml", route: "/diwan/collections/al-khansa-diwan-jk007532" }
+    ];
+  } else if (periodPages) {
+    scenarios = [
+      { name: "periodDirectoryHtml", route: "/diwan/periods" },
+      { name: "abbasidHtml", route: "/diwan/periods/abbasid" },
+      { name: "abbasidPage20Html", route: "/diwan/periods/abbasid?page=20" },
+      { name: "abbasidPoetsHtml", route: "/diwan/periods/abbasid?view=poets" },
+      { name: "abbasidSearchHtml", route: "/diwan/periods/abbasid?q=" + search }
+    ];
+  } else if (meterPages) {
+    scenarios = [
+      { name: "meterDirectoryHtml", route: "/diwan/meters" },
+      { name: "meterDetailHtml", route: "/diwan/meters/tawil" },
+      { name: "meterCombinedFilterHtml", route: "/diwan/meters/tawil?q=" + search + "&period=abbasid" }
+    ];
+  } else if (purposePages) {
+    scenarios = [
+      { name: "purposeDirectoryHtml", route: "/diwan/purposes" },
+      { name: "purposeDetailHtml", route: "/diwan/purposes/hamasa" },
+      { name: "purposeCombinedFilterHtml", route: "/diwan/purposes/hamasa?q=" + search + "&period=abbasid&meter=tawil" }
+    ];
+  } else if (publicPages) {
     scenarios = [
       { name: "poemHtml", route: "/diwan/poems/" + sample.poemId },
       { name: "poetHtml", route: "/diwan/poets/" + sample.poetId },
@@ -291,7 +330,8 @@ async function run() {
       environment: {
         node: process.version, os: os.platform() + " " + os.release(), arch: os.arch(),
         logicalCpus: os.cpus().length, memoryGiB: Math.round(os.totalmem() / 2 ** 30),
-        poolMax: pool.options.max, transport: "local loopback HTTP, uncompressed JSON, preview disabled"
+        poolMax: pool.options.max,
+        transport: `local loopback HTTP, uncompressed ${publicPages || periodPages || collectionPages || meterPages || purposePages ? "HTML" : "JSON"}, preview disabled`
       },
       corpus: info,
       postgresTableStats: stats,
@@ -303,9 +343,9 @@ async function run() {
       serial: { concurrency: 1, results: serial },
       mixed: { concurrency: CONCURRENCY, poolBeforeMixed, poolAfterMixed, results: mixed },
       repeatedMixed: repeatedMixed && { concurrency: CONCURRENCY, results: repeatedMixed },
-      plans: await explain(pool, origin, scenarios)
+      plans: summaryOnly ? undefined : await explain(pool, origin, scenarios)
     };
-    console.log(JSON.stringify(report, null, 2));
+    console.log(JSON.stringify(summaryOnly ? { measuredAt: report.measuredAt, serial: report.serial, mixed: report.mixed, repeatedMixed: report.repeatedMixed } : report, null, 2));
     if ([...Object.values(serial), ...Object.values(mixed), ...Object.values(repeatedMixed || {})]
       .some(result => result.errorRate > 0)) {
       process.exitCode = 1;

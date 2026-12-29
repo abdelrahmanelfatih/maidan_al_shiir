@@ -136,7 +136,6 @@ npm run db:publication-preflight
 The local ignored report `server/data/corpus/raw/diwan-public-html-final.json`
 contains unrounded measurement context and captured SQL plans.
 
-Next: build the library discovery experience on top of the existing
-stable URLs, starting with literary-period browsing and documented
-collections. Verify production crawlability after the real origin is
-configured rather than claiming indexing or rankings from local tests.
+The [literary-period discovery phase](./diwan-literary-periods.md) extends
+these stable URLs. Verify production crawlability after the real origin
+is configured rather than claiming indexing or rankings from local tests.

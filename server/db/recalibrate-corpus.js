@@ -1,21 +1,18 @@
 require("dotenv").config();
-const fs = require("node:fs");
-const path = require("node:path");
 const { withTransaction, closePool } = require("./pool");
-const { assertAdminTarget } = require("./config");
 const { classifyPoemForAcceptance, LEGACY_SCREEN_EVIDENCE } = require("../lib/corpusAcceptance");
 const { isPublicationEligible } = require("../lib/publicationEligibility");
 
 const LEGACY_REASONS = ["sensitive_explicit_sexual", "sensitive_wine"];
 
 async function recalibrate({ apply = false } = {}) {
-  const report = { apply, legacyCandidates: 0, eligibleToRestore: 0, stillHeld: 0,
+  if (apply) throw new Error("Recalibration is report-only; archival restoration requires a recorded individual decision.");
+  const report = { apply: false, legacyCandidates: 0, eligibleToRestore: 0, stillHeld: 0,
     nonContentBlockers: 0, restored: 0, publicScanned: 0, newlyFlagged: 0, restricted: 0,
     retainedReasons: {}, newReasons: {} };
   let cursor = null;
   while (true) {
     const last = await withTransaction(async db => {
-      if (apply && cursor === null) await assertAdminTarget(db);
       const { rows } = await db.query(
         "SELECT p.id, p.title, po.name AS poet, p.visibility, " +
         "p.completeness_status AS \"completenessStatus\", p.provenance_status AS \"provenanceStatus\", " +
@@ -30,7 +27,7 @@ async function recalibrate({ apply = false } = {}) {
         "(p.visibility = 'private' AND p.publication_status = 'pending_review' AND p.acceptance_status = 'pending_review' " +
         "AND p.content_suitability_status = 'pending_review' AND p.moderation_approved IS FALSE AND p.needs_verification IS TRUE " +
         "AND p.acceptance_evidence = $2 AND cardinality(p.acceptance_reason_codes) > 0 " +
-        "AND p.acceptance_reason_codes <@ $3::text[])) ORDER BY p.id LIMIT 500" + (apply ? " FOR UPDATE OF p" : ""),
+        "AND p.acceptance_reason_codes <@ $3::text[])) ORDER BY p.id LIMIT 500",
         [cursor, LEGACY_SCREEN_EVIDENCE, LEGACY_REASONS]);
       if (!rows.length) return null;
       const { rows: verses } = await db.query(
@@ -46,14 +43,6 @@ async function recalibrate({ apply = false } = {}) {
           if (!decision.sensitiveCodes.length) continue;
           report.newlyFlagged += 1;
           tally(report.newReasons, decision.sensitiveCodes);
-          if (apply) {
-            await db.query("UPDATE poems SET visibility = 'private', publication_status = 'pending_review', " +
-              "moderation_approved = false, needs_verification = true, acceptance_status = $2, " +
-              "content_suitability_status = 'pending_review', acceptance_reason_codes = $3, " +
-              "acceptance_evidence = $4, text_integrity_status = $5, updated_at = now() WHERE id = $1",
-              [poem.id, decision.acceptanceStatus, decision.reasonCodes, decision.evidence, decision.technicalStatus]);
-            report.restricted += 1;
-          }
           continue;
         }
         report.legacyCandidates += 1;
@@ -69,14 +58,6 @@ async function recalibrate({ apply = false } = {}) {
           continue;
         }
         report.eligibleToRestore += 1;
-        if (apply) {
-          await db.query("UPDATE poems SET visibility = 'public', publication_status = 'published', " +
-            "moderation_approved = true, needs_verification = false, acceptance_status = 'accepted', " +
-            "content_suitability_status = 'accepted', acceptance_reason_codes = ARRAY['legacy_content_signal_resolved_v2'], " +
-            "acceptance_evidence = $2, updated_at = now() WHERE id = $1",
-            [poem.id, decision.evidence + " Restored after an exclusive legacy content hold."]);
-          report.restored += 1;
-        }
       }
       return rows.at(-1).id;
     });
@@ -97,14 +78,7 @@ function tally(counts, reasons) {
 
 if (require.main === module) {
   recalibrate({ apply: process.argv.includes("--apply") })
-    .then(report => {
-      if (report.apply) {
-        const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-        const reportPath = path.join(__dirname, "../data/corpus/reports", `acceptance-calibration-v2-${timestamp}.json`);
-        fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
-      }
-      console.log(JSON.stringify(report, null, 2));
-    })
+    .then(report => console.log(JSON.stringify(report, null, 2)))
     .catch(error => { console.error(error.message); process.exitCode = 1; })
     .finally(closePool);
 }

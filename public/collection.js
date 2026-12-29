@@ -83,7 +83,10 @@
         <p class="page-subtitle">
           مكتبة رقمية مفتوحة للشعر العربي عبر العصور: تصفح العصور الأدبية والشعراء واقرأ القصائد الكاملة والمقتطفات.
         </p>
-        <p><a href="/diwan">تصفح صفحات الشعراء</a></p>
+        <nav class="diwan-breadcrumb" aria-label="تصفّح الديوان">
+          <a href="/diwan/periods">العصور والتقاليد الأدبية</a>
+          <a href="/diwan">صفحات الشعراء</a>
+        </nav>
       </section>
 
       <section class="diwan-controls" aria-label="البحث والترتيب">
